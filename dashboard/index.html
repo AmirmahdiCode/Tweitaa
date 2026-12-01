@@ -1281,7 +1281,13 @@
                         iconEl.className = 'bi bi-heart';
                     }
                 } else {
-                    iconEl.className = wasLiked ? 'bi bi-heart-fill' : 'bi bi-heart';
+                    if (wasLiked) {
+                        btn.classList.add('liked');
+                        iconEl.className = 'bi bi-heart-fill';
+                    } else {
+                        btn.classList.remove('liked');
+                        iconEl.className = 'bi bi-heart';
+                    }
                     countEl.textContent = oldCount;
                     showToast('خطا در لایک');
                 }
