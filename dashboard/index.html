@@ -63,7 +63,6 @@
             overflow-x: hidden;
             transition: background 0.3s ease, color 0.3s ease;
             padding-bottom: 80px;
-            overscroll-behavior-y: contain;
         }
 
         body::before {
@@ -110,40 +109,6 @@
             background: linear-gradient(90deg, var(--primary), var(--primary-light));
             transition: width 0.3s ease;
             box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
-        }
-
-        /* Pull to Refresh */
-        .ptr-indicator {
-            position: fixed;
-            top: 52px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-60px);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            border: 1.5px solid var(--bg3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 101;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-            opacity: 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        .ptr-indicator.visible {
-            opacity: 1;
-        }
-        .ptr-indicator.spinning {
-            animation: ptrSpin 0.8s linear infinite;
-        }
-        .ptr-indicator i {
-            font-size: 18px;
-            color: var(--primary);
-            transition: transform 0.2s ease;
-        }
-        @keyframes ptrSpin {
-            to { transform: translateX(-50%) rotate(360deg); }
         }
 
         .header {
@@ -962,11 +927,6 @@
 
     <div class="bg-animation"></div>
     <div class="top-progress" id="topProgress"><div class="top-progress-fill" id="topProgressFill"></div></div>
-    
-    <div class="ptr-indicator" id="ptrIndicator">
-        <i class="bi bi-arrow-clockwise"></i>
-    </div>
-    
     <div class="toast-container" id="toastContainer"></div>
 
     <header class="header">
@@ -976,7 +936,7 @@
         </div>
     </header>
 
-    <main class="main-container" id="mainContainer">
+    <main class="main-container">
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-fire"></i> داغ‌ترین توئیت‌ها</div>
         </div>
@@ -1056,7 +1016,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbzwKJ2G2kmlOVw3lYeDnaiBPre2m_hl_KYrlHv-UgEvPgwz-lweBgi__m609f4tAsJa3g/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbwf7TwH6ZW7JmStY4B8wezDsiaY1H4cRhhe6D7QpYhdKCDigrZ6XDGPCa18C5a2ZODXlg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var trendingScroll = document.getElementById('trendingScroll');
@@ -1075,8 +1035,6 @@
             var composeSubmitBtn = document.getElementById('composeSubmitBtn');
             var composeTitle = document.getElementById('composeTitle');
             var composeCloseBtn = document.getElementById('composeCloseBtn');
-            var ptrIndicator = document.getElementById('ptrIndicator');
-            var mainContainer = document.getElementById('mainContainer');
 
             var currentTheme = 'light';
             var currentUser = null;
@@ -1089,12 +1047,6 @@
             var dropdownEl = null;
             var composeMode = 'create';
             var composeTweetId = null;
-            
-            // Pull to refresh state
-            var ptrStartY = 0;
-            var ptrPulling = false;
-            var ptrRefreshing = false;
-            var PTR_THRESHOLD = 80;
 
             function showProgress() { topProgressFill.style.width = '70%'; }
             function finishProgress() {
@@ -1465,6 +1417,13 @@
 
                 currentOpenTweet = t;
 
+                apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
+                    if (vres && vres.ok && vres.data) {
+                        var viewSpan = modalBody.querySelector('.tweet-actions .view-btn span');
+                        if (viewSpan) viewSpan.textContent = vres.data.views;
+                    }
+                });
+
                 var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
                 var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
@@ -1514,7 +1473,7 @@
                             '<button class="tweet-action-btn">' +
                                 '<i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span>' +
                             '</button>' +
-                            '<button class="tweet-action-btn">' +
+                            '<button class="tweet-action-btn view-btn">' +
                                 '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
                             '</button>' +
                         '</div>' +
@@ -1729,7 +1688,10 @@
                     if (composeMode === 'create') {
                         closeComposeModal();
                         showToast('توئیت شما ثبت شد', 'success');
-                        resetFeed();
+                        feedOffset = 0;
+                        feedSeed = Math.floor(Math.random() * 999999);
+                        feedList.innerHTML = '';
+                        hasMoreFeed = true;
                         loadFeedPage();
                     } else {
                         var savedId = composeTweetId;
@@ -1744,86 +1706,11 @@
                 }
             });
 
-            function resetFeed() {
-                feedOffset = 0;
-                feedSeed = Math.floor(Math.random() * 999999);
-                feedList.innerHTML = '';
-                feedEnd.style.display = 'none';
-                hasMoreFeed = true;
-            }
-
             window.addEventListener('scroll', function() {
                 if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 400) {
                     loadFeedPage();
                 }
             });
-
-            // Pull to Refresh
-            function initPullToRefresh() {
-                document.addEventListener('touchstart', function(e) {
-                    if (window.scrollY === 0 && !ptrRefreshing) {
-                        ptrStartY = e.touches[0].clientY;
-                        ptrPulling = true;
-                    }
-                }, { passive: true });
-
-                document.addEventListener('touchmove', function(e) {
-                    if (!ptrPulling || ptrRefreshing) return;
-                    var currentY = e.touches[0].clientY;
-                    var diff = currentY - ptrStartY;
-                    
-                    if (diff > 0 && window.scrollY === 0) {
-                        var pullDistance = Math.min(diff, PTR_THRESHOLD * 1.5);
-                        var rotation = (pullDistance / PTR_THRESHOLD) * 360;
-                        
-                        ptrIndicator.classList.add('visible');
-                        ptrIndicator.style.transform = 'translateX(-50%) translateY(' + (pullDistance - 60) + 'px)';
-                        ptrIndicator.querySelector('i').style.transform = 'rotate(' + rotation + 'deg)';
-                        
-                        if (pullDistance >= PTR_THRESHOLD) {
-                            ptrIndicator.querySelector('i').className = 'bi bi-arrow-up-circle';
-                        } else {
-                            ptrIndicator.querySelector('i').className = 'bi bi-arrow-down-circle';
-                        }
-                    }
-                }, { passive: true });
-
-                document.addEventListener('touchend', async function() {
-                    if (!ptrPulling || ptrRefreshing) return;
-                    ptrPulling = false;
-                    
-                    var currentTransform = ptrIndicator.style.transform;
-                    var match = currentTransform.match(/translateY\((-?\d+)px\)/);
-                    var currentY = match ? parseInt(match[1]) : -60;
-                    var pullDistance = currentY + 60;
-                    
-                    if (pullDistance >= PTR_THRESHOLD) {
-                        ptrRefreshing = true;
-                        ptrIndicator.querySelector('i').className = 'bi bi-arrow-clockwise';
-                        ptrIndicator.classList.add('spinning');
-                        ptrIndicator.style.transform = 'translateX(-50%) translateY(-10px)';
-                        
-                        await refreshAll();
-                        
-                        setTimeout(function() {
-                            ptrIndicator.classList.remove('spinning', 'visible');
-                            ptrIndicator.style.transform = 'translateX(-50%) translateY(-60px)';
-                            ptrRefreshing = false;
-                        }, 300);
-                    } else {
-                        ptrIndicator.classList.remove('visible');
-                        ptrIndicator.style.transform = 'translateX(-50%) translateY(-60px)';
-                    }
-                }, { passive: true });
-            }
-
-            async function refreshAll() {
-                showProgress();
-                resetFeed();
-                await Promise.all([loadTrending(), loadSuggestions(), loadFeedPage()]);
-                finishProgress();
-                showToast('صفحه رفرش شد', 'success');
-            }
 
             async function init() {
                 var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
@@ -1851,8 +1738,6 @@
                     userProfile = profRes.data;
                 }
 
-                initPullToRefresh();
-                
                 loadTrending();
                 loadSuggestions();
                 loadFeedPage();
