@@ -6,6 +6,7 @@
     <title>توئیتا - داشبورد</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <style>
         @font-face {
             font-family: 'Kamva';
@@ -149,10 +150,9 @@
             max-width: 600px;
             width: 100%;
             margin: 0 auto;
-            padding: 12px 0 100px;
+            padding: 60px 0 100px;
         }
 
-        /* Premium Banner */
         .premium-banner {
             margin: 16px 12px 0;
             background: linear-gradient(135deg, var(--premium-gold) 0%, #ff8c42 50%, var(--premium-gold-dark) 100%);
@@ -515,7 +515,10 @@
             color: var(--text-light);
             flex-shrink: 0;
             overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
         }
+        .tweet-avatar:hover { transform: scale(1.08); }
         .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .tweet-info { flex: 1; min-width: 0; }
         .tweet-name-row {
@@ -526,7 +529,9 @@
             font-weight: 800;
             color: var(--dark);
             flex-wrap: wrap;
+            cursor: pointer;
         }
+        .tweet-name-row:hover .tweet-display-name { text-decoration: underline; }
         .tweet-meta {
             font-size: 10px;
             color: var(--text-light);
@@ -890,6 +895,7 @@
             color: var(--text-light);
             flex-shrink: 0;
             overflow: hidden;
+            cursor: pointer;
         }
         .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .comment-body { flex: 1; min-width: 0; }
@@ -906,7 +912,9 @@
             display: flex;
             align-items: center;
             gap: 3px;
+            cursor: pointer;
         }
+        .comment-name:hover { text-decoration: underline; }
         .comment-time {
             font-size: 9.5px;
             color: var(--text-light);
@@ -1017,6 +1025,129 @@
         }
         .compose-submit-btn:active { transform: scale(0.98); box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3); }
         .compose-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+        .share-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .share-option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg2);
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: right;
+            width: 100%;
+        }
+        .share-option-btn:hover { border-color: var(--primary); background: rgba(249, 115, 22, 0.05); }
+        .share-option-btn:active { transform: scale(0.98); }
+        .share-option-btn i {
+            font-size: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .share-option-text { flex: 1; }
+        .share-option-sub {
+            font-size: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        #shareCardWrapper {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+        }
+        .share-card {
+            width: 380px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border-radius: 20px;
+            padding: 24px;
+            direction: rtl;
+            font-family: 'Kamva', Tahoma, sans-serif;
+        }
+        .share-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .share-card-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .share-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .share-card-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .share-card-meta {
+            font-size: 11px;
+            color: #9ca3af;
+            direction: ltr;
+            text-align: right;
+        }
+        .share-card-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #374151;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .share-card-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .share-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid #e0e0e0;
+            direction: ltr;
+        }
+        .share-card-stats {
+            display: flex;
+            gap: 14px;
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 700;
+        }
+        .share-card-stats span { display: flex; align-items: center; gap: 4px; }
+        .share-card-stats i { color: #f97316; }
+        .share-card-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #f97316;
+        }
+        .share-card-logo img { width: 22px; height: 22px; border-radius: 50%; }
     </style>
 </head>
 <body>
@@ -1119,6 +1250,42 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-box" style="max-width:420px;">
+            <div class="modal-header">
+                <div class="modal-title">اشتراک‌گذاری</div>
+                <button class="modal-close" id="shareCloseBtn"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option-btn" id="shareDownloadBtn">
+                        <i class="bi bi-image"></i>
+                        <div class="share-option-text">
+                            <div>دانلود تصویر</div>
+                            <div class="share-option-sub">توئیت رو به صورت عکس ذخیره کن</div>
+                        </div>
+                    </button>
+                    <button class="share-option-btn" id="shareCopyBtn">
+                        <i class="bi bi-link-45deg"></i>
+                        <div class="share-option-text">
+                            <div>کپی لینک</div>
+                            <div class="share-option-sub">لینک توئیت رو کپی کن</div>
+                        </div>
+                    </button>
+                    <button class="share-option-btn" id="shareEitaaBtn">
+                        <i class="bi bi-send"></i>
+                        <div class="share-option-text">
+                            <div>ارسال به ایتا</div>
+                            <div class="share-option-sub">توئیت رو با دوستات به اشتراک بذار</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shareCardWrapper"></div>
+
     <script>
         (function() {
             'use strict';
@@ -1143,6 +1310,12 @@
             var composeTitle = document.getElementById('composeTitle');
             var composeCloseBtn = document.getElementById('composeCloseBtn');
             var premiumBanner = document.getElementById('premiumBanner');
+            var shareModal = document.getElementById('shareModal');
+            var shareCloseBtn = document.getElementById('shareCloseBtn');
+            var shareDownloadBtn = document.getElementById('shareDownloadBtn');
+            var shareCopyBtn = document.getElementById('shareCopyBtn');
+            var shareEitaaBtn = document.getElementById('shareEitaaBtn');
+            var shareCardWrapper = document.getElementById('shareCardWrapper');
 
             var currentTheme = 'light';
             var currentUser = null;
@@ -1155,6 +1328,8 @@
             var dropdownEl = null;
             var composeMode = 'create';
             var composeTweetId = null;
+            var shareTweetId = null;
+            var tweetsCache = {};
 
             function showProgress() { topProgressFill.style.width = '70%'; }
             function finishProgress() {
@@ -1219,7 +1394,14 @@
                 }
             }
 
+            function cacheTweet(t) {
+                if (t && t.message_number) {
+                    tweetsCache[t.message_number] = t;
+                }
+            }
+
             function renderTweetCard(t) {
+                cacheTweet(t);
                 var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
                 var owner = t.owner || {};
                 var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
@@ -1231,12 +1413,15 @@
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
+                var profileLink = t.is_user_tweet ? '../profile/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
 
                 return '<div class="tweet-card" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '">' +
                     '<div class="tweet-head">' +
-                        '<div class="tweet-avatar">' + avatar + '</div>' +
+                        '<div class="tweet-avatar" data-profile="' + escapeHtml(profileLink) + '">' + avatar + '</div>' +
                         '<div class="tweet-info">' +
-                            '<div class="tweet-name-row">' + escapeHtml(displayName) + badgesHtml + '</div>' +
+                            '<div class="tweet-name-row" data-profile="' + escapeHtml(profileLink) + '">' +
+                                '<span class="tweet-display-name">' + escapeHtml(displayName) + '</span>' + badgesHtml +
+                            '</div>' +
                             '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
                         '</div>' +
                         '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
@@ -1265,6 +1450,7 @@
                         return;
                     }
                     trendingScroll.innerHTML = res.data.map(function(t) {
+                        cacheTweet(t);
                         var owner = t.owner || {};
                         var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
                         var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
@@ -1400,6 +1586,10 @@
                         btn.classList.remove('liked');
                         iconEl.className = 'bi bi-heart';
                     }
+                    if (tweetsCache[id]) {
+                        tweetsCache[id].liked_by_me = res.data.liked;
+                        tweetsCache[id].likes_count = res.data.likes_count;
+                    }
                 } else {
                     if (wasLiked) {
                         btn.classList.add('liked');
@@ -1462,7 +1652,7 @@
                         ev.stopPropagation();
                         var action = item.dataset.action;
                         closeDropdown();
-                        if (action === 'share') shareTweet(tweetId);
+                        if (action === 'share') openShareModal(tweetId);
                         else if (action === 'edit') editTweet(tweetId);
                         else if (action === 'delete') deleteTweet(tweetId);
                         else if (action === 'report') reportTweet(tweetId);
@@ -1479,12 +1669,142 @@
                 }, 100);
             }
 
-            function shareTweet(tweetId) {
-                if (webApp && webApp.openEitaaLink) {
-                    var shareUrl = 'https://eitaa.com/share/url?url=' + encodeURIComponent('https://eitaa.com/tweitaa_app/?startapp=' + tweetId);
-                    webApp.openEitaaLink(shareUrl);
+            function openShareModal(tweetId) {
+                shareTweetId = tweetId;
+                shareModal.classList.add('show');
+            }
+
+            function closeShareModal() {
+                shareModal.classList.remove('show');
+                shareTweetId = null;
+            }
+
+            function getShareUrl(tweetId) {
+                return 'https://eitaa.com/tweitaa_app/?startapp=' + tweetId;
+            }
+
+            function buildShareCard(tweet) {
+                var owner = tweet.owner || {};
+                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (tweet.is_user_tweet ? 'کاربر' : tweet.channel_id);
+                var username = owner.username || (tweet.is_user_tweet ? 'user' : tweet.channel_id);
+                var avatar = owner.profile_image
+                    ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">'
+                    : '<i class="bi bi-person-fill" style="font-size:22px;color:#9ca3af;"></i>';
+                var badgesHtml = renderBadges(owner.badges || (tweet.is_official_channel ? 'official' : ''));
+                var imageHtml = tweet.image_link ? '<img class="share-card-image" src="' + escapeHtml(tweet.image_link) + '" alt="">' : '';
+                
+                return '<div class="share-card">' +
+                    '<div class="share-card-header">' +
+                        '<div class="share-card-avatar">' + avatar + '</div>' +
+                        '<div>' +
+                            '<div class="share-card-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
+                            '<div class="share-card-meta">@' + escapeHtml(username) + ' · ' + timeAgo(tweet.iso_time) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="share-card-text">' + escapeHtml(tweet.text) + '</div>' +
+                    imageHtml +
+                    '<div class="share-card-footer">' +
+                        '<div class="share-card-stats">' +
+                            '<span><i class="bi bi-heart-fill"></i> ' + (tweet.likes_count || 0) + '</span>' +
+                            '<span><i class="bi bi-chat-fill"></i> ' + (tweet.comments_count || 0) + '</span>' +
+                            '<span><i class="bi bi-eye-fill"></i> ' + (tweet.views || 0) + '</span>' +
+                        '</div>' +
+                        '<div class="share-card-logo">' +
+                            '<img src="../images/logo.png" alt="توئیتا">' +
+                            'توئیتا' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            async function downloadShareImage() {
+                if (!shareTweetId) return;
+                var tweet = tweetsCache[shareTweetId];
+                if (!tweet) {
+                    showToast('اطلاعات توئیت موجود نیست');
+                    return;
+                }
+
+                shareDownloadBtn.disabled = true;
+                var originalHtml = shareDownloadBtn.innerHTML;
+                shareDownloadBtn.innerHTML = '<i class="bi bi-hourglass-split"></i><div class="share-option-text"><div>در حال ساخت تصویر...</div></div>';
+
+                try {
+                    shareCardWrapper.innerHTML = buildShareCard(tweet);
+                    var card = shareCardWrapper.querySelector('.share-card');
+                    
+                    var images = card.querySelectorAll('img');
+                    await Promise.all(Array.from(images).map(function(img) {
+                        return new Promise(function(resolve) {
+                            if (img.complete) resolve();
+                            else {
+                                img.onload = resolve;
+                                img.onerror = resolve;
+                            }
+                        });
+                    }));
+
+                    var canvas = await html2canvas(card, {
+                        scale: 2,
+                        backgroundColor: null,
+                        useCORS: true,
+                        allowTaint: true,
+                        logging: false
+                    });
+
+                    var link = document.createElement('a');
+                    link.download = 'tweitaa-' + shareTweetId + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    showToast('تصویر ذخیره شد', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('خطا در ساخت تصویر');
+                }
+
+                shareCardWrapper.innerHTML = '';
+                shareDownloadBtn.disabled = false;
+                shareDownloadBtn.innerHTML = originalHtml;
+            }
+
+            function copyShareLink() {
+                if (!shareTweetId) return;
+                var url = getShareUrl(shareTweetId);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('لینک کپی شد', 'success');
+                    }).catch(function() {
+                        fallbackCopy(url);
+                    });
                 } else {
-                    showToast('اشتراک‌گذاری فقط در ایتا', 'success');
+                    fallbackCopy(url);
+                }
+            }
+
+            function fallbackCopy(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('لینک کپی شد', 'success');
+                } catch (e) {
+                    showToast('خطا در کپی لینک');
+                }
+                document.body.removeChild(ta);
+            }
+
+            function shareViaEitaa() {
+                if (!shareTweetId) return;
+                var url = getShareUrl(shareTweetId);
+                if (webApp && webApp.openEitaaLink) {
+                    webApp.openEitaaLink('https://eitaa.com/share/url?url=' + encodeURIComponent(url));
+                } else {
+                    fallbackCopy(url);
                 }
             }
 
@@ -1501,6 +1821,7 @@
                     showToast('توئیت حذف شد', 'success');
                     var card = feedList.querySelector('[data-id="' + tweetId + '"]');
                     if (card) card.remove();
+                    delete tweetsCache[tweetId];
                     if (tweetModal.classList.contains('show')) closeModal();
                 } else {
                     showToast('خطا در حذف');
@@ -1523,33 +1844,50 @@
                 }
             }
 
+            function goToProfile(e, link) {
+                e.stopPropagation();
+                if (link && link !== '#') {
+                    window.location.href = link;
+                }
+            }
+
             async function openTweetModal(tweetId) {
                 if (!tweetId) return;
                 tweetModal.classList.add('show');
-                modalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
-                showProgress();
 
-                var postRes = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
-                if (!postRes || !postRes.ok || !postRes.data) {
-                    modalBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>توئیت پیدا نشد</p></div>';
+                var t = tweetsCache[tweetId];
+                
+                if (!t) {
+                    modalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
+                    showProgress();
+                    var postRes = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
                     finishProgress();
-                    return;
+                    if (!postRes || !postRes.ok || !postRes.data) {
+                        modalBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>توئیت پیدا نشد</p></div>';
+                        return;
+                    }
+                    t = postRes.data;
+                    cacheTweet(t);
                 }
-
-                var t = postRes.data;
-                var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
-                var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
-                finishProgress();
 
                 currentOpenTweet = t;
 
+                renderTweetModal(t, null);
+
                 apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
                     if (vres && vres.ok && vres.data) {
+                        t.views = vres.data.views;
                         var viewSpan = modalBody.querySelector('.tweet-actions .view-btn span');
                         if (viewSpan) viewSpan.textContent = vres.data.views;
                     }
                 });
 
+                var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
+                var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
+                renderComments(comments);
+            }
+
+            function renderTweetModal(t, comments) {
                 var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
                 var owner = t.owner || {};
@@ -1559,34 +1897,16 @@
                 var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
-
-                var commentsHtml = comments.length === 0
-                    ? '<div class="empty-state" style="padding:20px;"><i class="bi bi-chat" style="font-size:30px;"></i><p>هنوز کامنتی نیست. اولین نفر باش!</p></div>'
-                    : comments.map(function(c) {
-                        var cu = c.user || {};
-                        var cAvatar = cu.profile_image ? '<img src="' + escapeHtml(cu.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
-                        var cBadges = renderBadges(cu.badges || '');
-                        var cIsOwn = currentUser && String(c.eitaa_id) === String(currentUser.id);
-                        return '<div class="comment-item" data-comment-id="' + escapeHtml(c.comment_id) + '">' +
-                            '<div class="comment-avatar">' + cAvatar + '</div>' +
-                            '<div class="comment-body">' +
-                                '<div class="comment-head">' +
-                                    '<div class="comment-name">' + escapeHtml(cName) + cBadges + '</div>' +
-                                    '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
-                                    (cIsOwn ? '<button class="comment-menu-btn" data-comment-id="' + escapeHtml(c.comment_id) + '" data-message-id="' + escapeHtml(tweetId) + '"><i class="bi bi-three-dots"></i></button>' : '') +
-                                '</div>' +
-                                '<div class="comment-text">' + escapeHtml(c.text) + '</div>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
+                var profileLink = t.is_user_tweet ? '../profile/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
 
                 modalBody.innerHTML =
                     '<div class="modal-tweet-full">' +
                         '<div class="tweet-head">' +
-                            '<div class="tweet-avatar">' + avatar + '</div>' +
+                            '<div class="tweet-avatar" data-profile="' + escapeHtml(profileLink) + '">' + avatar + '</div>' +
                             '<div class="tweet-info">' +
-                                '<div class="tweet-name-row">' + escapeHtml(displayName) + badgesHtml + '</div>' +
+                                '<div class="tweet-name-row" data-profile="' + escapeHtml(profileLink) + '">' +
+                                    '<span class="tweet-display-name">' + escapeHtml(displayName) + '</span>' + badgesHtml +
+                                '</div>' +
                                 '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
                             '</div>' +
                             '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
@@ -1610,11 +1930,47 @@
                                 '<textarea class="comment-input" id="commentInput" placeholder="کامنتت رو بنویس..."></textarea>' +
                                 '<button class="comment-send-btn" id="commentSendBtn">ارسال</button>' +
                             '</div>' +
-                            '<div id="commentsList">' + commentsHtml + '</div>' +
+                            '<div id="commentsList"><div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری کامنت‌ها...</span></div></div>' +
                         '</div>' +
                     '</div>';
 
-                bindModalEvents(tweetId, isOwn);
+                bindModalEvents(t.message_number, isOwn);
+            }
+
+            function renderComments(comments) {
+                var list = document.getElementById('commentsList');
+                if (!list) return;
+                
+                var html = comments.length === 0
+                    ? '<div class="empty-state" style="padding:20px;"><i class="bi bi-chat" style="font-size:30px;"></i><p>هنوز کامنتی نیست. اولین نفر باش!</p></div>'
+                    : comments.map(function(c) {
+                        var cu = c.user || {};
+                        var cAvatar = cu.profile_image ? '<img src="' + escapeHtml(cu.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                        var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
+                        var cBadges = renderBadges(cu.badges || '');
+                        var cIsOwn = currentUser && String(c.eitaa_id) === String(currentUser.id);
+                        var cProfileLink = '../profile/index.html?id=' + encodeURIComponent(c.eitaa_id);
+                        return '<div class="comment-item" data-comment-id="' + escapeHtml(c.comment_id) + '">' +
+                            '<div class="comment-avatar" data-profile="' + escapeHtml(cProfileLink) + '">' + cAvatar + '</div>' +
+                            '<div class="comment-body">' +
+                                '<div class="comment-head">' +
+                                    '<div class="comment-name" data-profile="' + escapeHtml(cProfileLink) + '">' + escapeHtml(cName) + cBadges + '</div>' +
+                                    '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
+                                    (cIsOwn ? '<button class="comment-menu-btn" data-comment-id="' + escapeHtml(c.comment_id) + '" data-message-id="' + escapeHtml(c.message_number) + '"><i class="bi bi-three-dots"></i></button>' : '') +
+                                '</div>' +
+                                '<div class="comment-text">' + escapeHtml(c.text) + '</div>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+
+                list.innerHTML = html;
+
+                list.querySelectorAll('.comment-menu-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openCommentMenu(btn, btn.dataset.commentId, btn.dataset.messageId);
+                    });
+                });
             }
 
             function bindModalEvents(tweetId, isOwn) {
@@ -1635,10 +1991,9 @@
                     sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
                 }
 
-                modalBody.querySelectorAll('.comment-menu-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        openCommentMenu(btn, btn.dataset.commentId, btn.dataset.messageId);
+                modalBody.querySelectorAll('[data-profile]').forEach(function(el) {
+                    el.addEventListener('click', function(e) {
+                        goToProfile(e, el.dataset.profile);
                     });
                 });
             }
@@ -1661,7 +2016,12 @@
                 if (res && res.ok) {
                     input.value = '';
                     showToast('کامنت ثبت شد', 'success');
-                    openTweetModal(tweetId);
+                    var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
+                    var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
+                    renderComments(comments);
+                    if (tweetsCache[tweetId]) {
+                        tweetsCache[tweetId].comments_count = comments.length;
+                    }
                 } else {
                     showToast('خطا در ارسال کامنت');
                 }
@@ -1695,7 +2055,9 @@
                     finishProgress();
                     if (res && res.ok) {
                         showToast('کامنت حذف شد', 'success');
-                        openTweetModal(tweetId);
+                        var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
+                        var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
+                        renderComments(comments);
                     } else {
                         showToast('خطا در حذف');
                     }
@@ -1753,6 +2115,16 @@
             });
 
             feedList.addEventListener('click', function(e) {
+                var profileEl = e.target.closest('[data-profile]');
+                if (profileEl) {
+                    e.stopPropagation();
+                    var link = profileEl.dataset.profile;
+                    if (link && link !== '#') {
+                        window.location.href = link;
+                        return;
+                    }
+                }
+
                 var likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
 
@@ -1783,6 +2155,15 @@
             composeModal.addEventListener('click', function(e) {
                 if (e.target === composeModal) closeComposeModal();
             });
+
+            shareCloseBtn.addEventListener('click', closeShareModal);
+            shareModal.addEventListener('click', function(e) {
+                if (e.target === shareModal) closeShareModal();
+            });
+
+            shareDownloadBtn.addEventListener('click', downloadShareImage);
+            shareCopyBtn.addEventListener('click', copyShareLink);
+            shareEitaaBtn.addEventListener('click', shareViaEitaa);
 
             composeInput.addEventListener('input', function() {
                 composeCounter.textContent = composeInput.value.length + ' / 500';
@@ -1828,10 +2209,11 @@
                         var savedId = composeTweetId;
                         closeComposeModal();
                         showToast('تغییرات ذخیره شد', 'success');
+                        delete tweetsCache[savedId];
                         if (currentOpenTweet) openTweetModal(savedId);
                     }
                 } else if (res && res.error === 'content_rejected') {
-                    showToast('متن شما شامل محتوای غیرمجاز است. لطفاً بازنویسی کنید.');
+                    showToast('متن شما شامل محتوای مجاز است. لطفاً بازنویسی کنید.');
                 } else {
                     showToast('خطا در ثبت. دوباره تلاش کنید.');
                 }
@@ -1872,6 +2254,15 @@
                 loadTrending();
                 loadSuggestions();
                 loadFeedPage();
+
+                var urlParams = new URLSearchParams(window.location.search);
+                var tweetParam = urlParams.get('tweet');
+                if (tweetParam) {
+                    setTimeout(function() {
+                        openTweetModal(tweetParam);
+                    }, 600);
+                    window.history.replaceState({}, '', window.location.pathname);
+                }
             }
 
             fabCreate.addEventListener('click', openCreateTweetModal);
