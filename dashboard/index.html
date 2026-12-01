@@ -33,6 +33,8 @@
             --border: 1px solid rgba(0, 0, 0, 0.08);
             --success: #10b981;
             --danger: #ef4444;
+            --premium-gold: #ffb700;
+            --premium-gold-dark: #cc9200;
             --font: 'Kamva', Tahoma, sans-serif;
         }
 
@@ -150,6 +152,92 @@
             padding: 12px 0 100px;
         }
 
+        /* Premium Banner */
+        .premium-banner {
+            margin: 16px 12px 0;
+            background: linear-gradient(135deg, var(--premium-gold) 0%, #ff8c42 50%, var(--premium-gold-dark) 100%);
+            background-size: 200% 200%;
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: premiumBgShift 4s ease infinite, premiumBounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 24px rgba(255, 183, 0, 0.4);
+        }
+        @keyframes premiumBgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes premiumBounceIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            60% { transform: scale(1.05) translateY(-3px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .premium-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: premiumShine 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes premiumShine {
+            0% { left: -100%; }
+            60%, 100% { left: 150%; }
+        }
+        .premium-banner:active { transform: scale(0.98); }
+        .premium-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            flex-shrink: 0;
+            animation: premiumIconSpin 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+        @keyframes premiumIconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.1); }
+            75% { transform: rotate(15deg) scale(1.1); }
+        }
+        .premium-text {
+            flex: 1;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+        }
+        .premium-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 2px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .premium-cta {
+            font-size: 10px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .premium-arrow {
+            color: #fff;
+            font-size: 20px;
+            animation: premiumArrowMove 1.5s ease-in-out infinite;
+        }
+        @keyframes premiumArrowMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+
         .section-title-row {
             display: flex;
             align-items: center;
@@ -242,7 +330,6 @@
             align-items: center;
             gap: 3px;
         }
-        .trend-card-name .blue-tick { width: 11px; height: 11px; object-fit: contain; }
         .trend-card-text {
             font-size: 11.5px;
             line-height: 1.7;
@@ -323,12 +410,6 @@
             justify-content: center;
             gap: 2px;
         }
-        .suggest-name .blue-tick {
-            width: 11px;
-            height: 11px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
         .suggest-username {
             font-size: 9.5px;
             color: var(--text-light);
@@ -363,6 +444,18 @@
             opacity: 0.6;
             cursor: wait;
         }
+
+        .badge-icon {
+            width: 12px;
+            height: 12px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .tweet-name-row .badge-icon { width: 14px; height: 14px; }
+        .trend-card-name .badge-icon { width: 11px; height: 11px; }
+        .suggest-name .badge-icon { width: 10px; height: 10px; }
 
         .mini-spinner {
             width: 14px;
@@ -432,8 +525,8 @@
             font-size: 12.5px;
             font-weight: 800;
             color: var(--dark);
+            flex-wrap: wrap;
         }
-        .tweet-name-row .blue-tick { width: 12px; height: 12px; object-fit: contain; }
         .tweet-meta {
             font-size: 10px;
             color: var(--text-light);
@@ -810,6 +903,9 @@
             font-size: 11.5px;
             font-weight: 800;
             color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 3px;
         }
         .comment-time {
             font-size: 9.5px;
@@ -937,6 +1033,17 @@
     </header>
 
     <main class="main-container">
+        <div class="premium-banner" id="premiumBanner">
+            <div class="premium-icon">
+                <i class="bi bi-gem"></i>
+            </div>
+            <div class="premium-text">
+                <div class="premium-title">اشتراک پریمیوم توئیتا</div>
+                <div class="premium-cta">همین حالا خریداری کن!</div>
+            </div>
+            <i class="bi bi-chevron-left premium-arrow"></i>
+        </div>
+
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-fire"></i> داغ‌ترین توئیت‌ها</div>
         </div>
@@ -1016,7 +1123,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbwf7TwH6ZW7JmStY4B8wezDsiaY1H4cRhhe6D7QpYhdKCDigrZ6XDGPCa18C5a2ZODXlg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbw56D6FqM20sIUp6acJKmWqWymR0qEbglwOjQZQemhIqX0PP3dDsvX1118tL4vGsEKyyw/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var trendingScroll = document.getElementById('trendingScroll');
@@ -1035,6 +1142,7 @@
             var composeSubmitBtn = document.getElementById('composeSubmitBtn');
             var composeTitle = document.getElementById('composeTitle');
             var composeCloseBtn = document.getElementById('composeCloseBtn');
+            var premiumBanner = document.getElementById('premiumBanner');
 
             var currentTheme = 'light';
             var currentUser = null;
@@ -1085,6 +1193,18 @@
                 return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
             }
 
+            function renderBadges(badgesStr) {
+                if (!badgesStr) return '';
+                var badges = String(badgesStr).split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+                var html = '';
+                badges.forEach(function(b) {
+                    if (b === 'official') html += '<img src="../images/blueTic.png" class="badge-icon" alt="official">';
+                    else if (b === 'premium') html += '<img src="../images/premium.png" class="badge-icon" alt="premium">';
+                    else if (b === 'supporter') html += '<img src="../images/tweitaaYar.png" class="badge-icon" alt="supporter">';
+                });
+                return html;
+            }
+
             async function apiCall(action, params) {
                 try {
                     var payload = { action: action, params: params || {} };
@@ -1107,7 +1227,7 @@
                 var avatar = owner.profile_image
                     ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">'
                     : '<i class="bi bi-person-fill"></i>';
-                var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
+                var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
@@ -1116,7 +1236,7 @@
                     '<div class="tweet-head">' +
                         '<div class="tweet-avatar">' + avatar + '</div>' +
                         '<div class="tweet-info">' +
-                            '<div class="tweet-name-row">' + escapeHtml(displayName) + blueTick + '</div>' +
+                            '<div class="tweet-name-row">' + escapeHtml(displayName) + badgesHtml + '</div>' +
                             '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
                         '</div>' +
                         '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
@@ -1148,11 +1268,11 @@
                         var owner = t.owner || {};
                         var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
                         var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
+                        var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                         return '<div class="trend-card" data-id="' + escapeHtml(t.message_number) + '">' +
                             '<div class="trend-card-head">' +
                                 '<div class="trend-card-avatar">' + avatar + '</div>' +
-                                '<div class="trend-card-name">' + escapeHtml(displayName) + blueTick + '</div>' +
+                                '<div class="trend-card-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
                             '</div>' +
                             '<div class="trend-card-text">' + escapeHtml(t.text) + '</div>' +
                             '<div class="trend-card-stats">' +
@@ -1180,11 +1300,11 @@
                         var isFollowing = myFollowing.indexOf(String(u.eitaa_id)) > -1;
                         var displayName = u.type === 'channel' ? u.first_name : ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
                         var avatar = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var blueTick = u.is_official ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
+                        var badgesHtml = renderBadges(u.badges || (u.is_official ? 'official' : ''));
                         return '<div class="suggest-item" data-id="' + escapeHtml(u.eitaa_id) + '">' +
                             '<div class="suggest-avatar">' + avatar + '</div>' +
                             '<div class="suggest-info">' +
-                                '<div class="suggest-name">' + escapeHtml(displayName) + blueTick + '</div>' +
+                                '<div class="suggest-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
                                 '<div class="suggest-username">@' + escapeHtml(u.username || 'user') + '</div>' +
                             '</div>' +
                             '<button class="suggest-follow-btn' + (isFollowing ? ' following' : '') + '" data-id="' + escapeHtml(u.eitaa_id) + '">' + (isFollowing ? 'دنبال شده' : 'دنبال') + '</button>' +
@@ -1432,11 +1552,11 @@
 
                 var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
-                var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
                 var owner = t.owner || {};
                 var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
                 var username = owner.username || (t.is_user_tweet ? 'user' : t.channel_id);
                 var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
 
@@ -1446,12 +1566,13 @@
                         var cu = c.user || {};
                         var cAvatar = cu.profile_image ? '<img src="' + escapeHtml(cu.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
                         var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
+                        var cBadges = renderBadges(cu.badges || '');
                         var cIsOwn = currentUser && String(c.eitaa_id) === String(currentUser.id);
                         return '<div class="comment-item" data-comment-id="' + escapeHtml(c.comment_id) + '">' +
                             '<div class="comment-avatar">' + cAvatar + '</div>' +
                             '<div class="comment-body">' +
                                 '<div class="comment-head">' +
-                                    '<div class="comment-name">' + escapeHtml(cName) + '</div>' +
+                                    '<div class="comment-name">' + escapeHtml(cName) + cBadges + '</div>' +
                                     '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
                                     (cIsOwn ? '<button class="comment-menu-btn" data-comment-id="' + escapeHtml(c.comment_id) + '" data-message-id="' + escapeHtml(tweetId) + '"><i class="bi bi-three-dots"></i></button>' : '') +
                                 '</div>' +
@@ -1465,7 +1586,7 @@
                         '<div class="tweet-head">' +
                             '<div class="tweet-avatar">' + avatar + '</div>' +
                             '<div class="tweet-info">' +
-                                '<div class="tweet-name-row">' + escapeHtml(displayName) + blueTick + '</div>' +
+                                '<div class="tweet-name-row">' + escapeHtml(displayName) + badgesHtml + '</div>' +
                                 '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
                             '</div>' +
                             '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
@@ -1626,6 +1747,10 @@
                 composeMode = 'create';
                 composeTweetId = null;
             }
+
+            premiumBanner.addEventListener('click', function() {
+                window.location.href = '../getPremium/index.html';
+            });
 
             feedList.addEventListener('click', function(e) {
                 var likeBtn = e.target.closest('.like-btn');
