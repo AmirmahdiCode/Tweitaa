@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>توئیتا - داشبورد</title>
+    <title>توئیتا</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'Kamva';
-            src: url('../other/kamva.ttf') format('truetype');
+            src: url('other/kamva.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -62,7 +62,6 @@
             flex-direction: column;
             overflow-x: hidden;
             transition: background 0.3s ease, color 0.3s ease;
-            padding-bottom: 80px;
         }
 
         body::before {
@@ -94,21 +93,6 @@
                 radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
                 linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
-        }
-
-        .top-progress {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: transparent;
-            z-index: 999;
-        }
-        .top-progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light));
-            transition: width 0.3s ease;
-            box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
         }
 
         .header {
@@ -144,137 +128,159 @@
 
         .main-container {
             flex: 1;
-            max-width: 600px;
-            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 24px 20px 200px;
+            text-align: center;
+            max-width: 500px;
             margin: 0 auto;
-            padding: 12px 0 100px;
+            width: 100%;
         }
 
-        .section-title-row {
+        .loading-state {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 0 16px;
-            margin-bottom: 10px;
-            margin-top: 16px;
+            gap: 20px;
+            animation: fadeIn 0.4s ease;
+            margin: auto;
         }
-        .section-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--dark);
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
+        }
+        .loading-text { font-size: 15px; font-weight: 700; color: var(--text); }
+        .loading-subtext { font-size: 12px; color: var(--text-light); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-state {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+        .register-state.show { display: flex; }
+
+        .register-title { 
+            font-size: 24px; 
+            font-weight: 800; 
+            color: var(--dark); 
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .register-subtitle { font-size: 13px; color: var(--text-light); margin-bottom: 8px; }
+
+        .form-group {
             display: flex;
-            align-items: center;
+            flex-direction: column;
             gap: 6px;
+            text-align: right;
         }
-        .section-title i {
-            color: var(--primary);
-            font-size: 16px;
-            animation: iconPulse 2.5s ease-in-out infinite;
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            padding-right: 4px;
         }
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-
-        .trending-scroll {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 4px 16px 12px;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-        .trending-scroll::-webkit-scrollbar { height: 0; }
-
-        .trend-card {
-            min-width: 260px;
-            max-width: 260px;
-            background: var(--card-bg);
+        .form-input {
+            font-family: var(--font);
+            font-size: 14px;
+            padding: 12px 16px;
             border: 1.5px solid var(--bg3);
-            border-radius: 14px;
-            padding: 12px 14px;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s ease;
+            width: 100%;
         }
-        .trend-card::before {
-            content: '';
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+        .form-input::placeholder { color: var(--text-light); font-size: 12px; }
+        .form-input.invalid { border-color: var(--danger); }
+        .form-input.valid { border-color: var(--success); }
+        .form-hint {
+            font-size: 10.5px;
+            color: var(--text-light);
+            padding-right: 4px;
+            line-height: 1.7;
+        }
+        .form-hint.error { color: var(--danger); }
+        .form-hint.success { color: var(--success); }
+
+        .username-input-wrap { position: relative; }
+        .username-prefix {
             position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.1), transparent);
-            transition: left 0.6s ease;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 14px;
             pointer-events: none;
         }
-        .trend-card:active { transform: scale(0.97); }
-        .trend-card:hover::before { left: 100%; }
-        .trend-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(249, 115, 22, 0.15); }
-        .trend-card-head {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
+        .username-input-wrap .form-input {
+            padding-right: 32px;
+            direction: ltr;
+            text-align: left;
         }
-        .trend-card-avatar {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--bg3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            color: var(--text-light);
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .trend-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .trend-card-name {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--dark);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            align-items: center;
-            gap: 3px;
-        }
-        .trend-card-name .blue-tick { width: 11px; height: 11px; object-fit: contain; }
-        .trend-card-text {
-            font-size: 11.5px;
-            line-height: 1.7;
-            color: var(--text);
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            min-height: 58px;
-        }
-        .trend-card-stats {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 8px;
-            font-size: 10px;
-            color: var(--text-light);
-            font-weight: 700;
-        }
-        .trend-card-stats span { display: flex; align-items: center; gap: 3px; }
-        .trend-card-stats i { color: var(--primary); }
 
+        .input-with-btn { display: flex; gap: 8px; }
+        .input-with-btn .form-input { flex: 1; }
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+        }
+        .upload-btn:active { transform: scale(0.96); }
+        .upload-btn i { font-size: 14px; }
+
+        .suggest-follow-section { margin-top: 8px; text-align: right; }
+        .suggest-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            padding-right: 4px;
+        }
         .suggest-scroll {
             display: flex;
             gap: 10px;
             overflow-x: auto;
-            padding: 4px 16px 12px;
+            padding: 4px 2px 10px;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
         }
-        .suggest-scroll::-webkit-scrollbar { height: 0; }
-
+        .suggest-scroll::-webkit-scrollbar { height: 4px; }
+        .suggest-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
         .suggest-item {
             display: flex;
             flex-direction: column;
@@ -295,12 +301,13 @@
         .suggest-item.selected {
             border-color: var(--primary);
             background: rgba(249, 115, 22, 0.05);
+            transform: translateY(-2px);
         }
         .suggest-avatar {
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: var(--bg3);
+            background: linear-gradient(135deg, var(--bg3), var(--primary-light));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -337,281 +344,105 @@
             text-overflow: ellipsis;
             direction: ltr;
         }
-        .suggest-follow-btn {
-            margin-top: 2px;
-            padding: 4px 10px;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-family: var(--font);
-            font-size: 9.5px;
-            font-weight: 800;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.2s ease;
-            min-height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .suggest-follow-btn.following {
-            background: var(--bg3);
-            color: var(--text);
-        }
-        .suggest-follow-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-
-        .mini-spinner {
-            width: 14px;
-            height: 14px;
+        .suggest-check {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
             border: 2px solid var(--bg3);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-            display: inline-block;
-        }
-        .mini-spinner.white {
-            border-color: rgba(255,255,255,0.3);
-            border-top-color: #fff;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .feed-list {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 0 12px;
-        }
-
-        .tweet-card {
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: transparent;
             background: var(--card-bg);
-            border: 1.5px solid var(--bg3);
-            border-radius: 14px;
-            padding: 12px 14px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-            position: relative;
-            overflow: hidden;
         }
-        .tweet-card:hover {
-            border-color: rgba(249, 115, 22, 0.3);
-            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.08);
-        }
-        @keyframes cardIn {
-            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .tweet-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .tweet-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--bg3), var(--primary-light));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            color: var(--text-light);
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .tweet-info { flex: 1; min-width: 0; }
-        .tweet-name-row {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--dark);
-        }
-        .tweet-name-row .blue-tick { width: 12px; height: 12px; object-fit: contain; }
-        .tweet-meta {
-            font-size: 10px;
-            color: var(--text-light);
-            direction: ltr;
-            text-align: right;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .tweet-menu-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-light);
-            transition: all 0.2s ease;
-            flex-shrink: 0;
-        }
-        .tweet-menu-btn:active { background: var(--bg3); transform: scale(0.9); }
-        .tweet-menu-btn:hover { background: var(--bg2); color: var(--primary); }
-
-        .tweet-text {
-            font-size: 12.5px;
-            line-height: 1.85;
-            color: var(--text);
-            margin-bottom: 8px;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-        .tweet-image {
-            width: 100%;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border: 1px solid var(--bg3);
-        }
-        .tweet-actions {
-            display: flex;
-            gap: 16px;
-            padding-top: 8px;
-            border-top: 1px solid var(--bg3);
-        }
-        .tweet-action-btn {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: none;
-            border: none;
-            font-family: var(--font);
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-light);
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            min-height: 24px;
-        }
-        .tweet-action-btn:hover { background: var(--bg2); color: var(--primary); }
-        .tweet-action-btn:active { transform: scale(0.95); }
-        .tweet-action-btn i { font-size: 15px; transition: transform 0.2s ease; display: inline-block; }
-        .tweet-action-btn.liked { color: var(--danger); }
-        .tweet-action-btn.liked:hover { color: var(--danger); }
-        .tweet-action-btn.liked i { animation: heartPop 0.5s ease; }
-        .tweet-action-btn:disabled { opacity: 0.6; cursor: wait; }
-        @keyframes heartPop {
-            0% { transform: scale(1); }
-            30% { transform: scale(1.5) rotate(-10deg); }
-            60% { transform: scale(1.2) rotate(5deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        .feed-loading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 20px;
-            font-size: 12px;
-            color: var(--text-light);
-        }
-        .feed-end {
-            text-align: center;
-            padding: 20px;
-            font-size: 11px;
-            color: var(--text-light);
-            font-weight: 700;
-        }
-
-        .fab-create {
-            position: fixed;
-            bottom: 90px;
-            left: 20px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        .suggest-check i { font-size: 10px; }
+        .suggest-item.selected .suggest-check {
+            background: var(--primary);
+            border-color: var(--primary);
             color: #fff;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            cursor: pointer;
-            z-index: 150;
-            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4), 0 0 0 0 rgba(249, 115, 22, 0.4);
-            transition: all 0.25s ease;
-            animation: fabPulse 2.5s ease-in-out infinite;
+            animation: checkPop 0.3s ease;
         }
-        @keyframes fabPulse {
-            0%, 100% { box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4), 0 0 0 0 rgba(249, 115, 22, 0.4); }
-            50% { box-shadow: 0 4px 24px rgba(249, 115, 22, 0.6), 0 0 0 8px rgba(249, 115, 22, 0); }
+        @keyframes checkPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
         }
-        .fab-create:active { transform: scale(0.9) rotate(90deg); }
 
-        .bottom-nav {
+        .footer {
             position: fixed;
-            bottom: 12px;
+            bottom: 16px;
             left: 5%;
             right: 5%;
-            max-width: 500px;
+            max-width: 460px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1.5px solid var(--bg3);
-            border-radius: 22px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 6px 4px;
-            z-index: 200;
+            border-radius: 18px;
+            padding: 12px 16px;
+            z-index: 100;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
         }
-        [data-theme="dark"] .bottom-nav {
+        [data-theme="dark"] .footer {
             background: rgba(30, 41, 59, 0.75);
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
         }
-        .nav-item {
+
+        .footer-loading { display: flex; flex-direction: column; gap: 8px; }
+        .progress-info {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            gap: 2px;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--text-light);
-            padding: 6px 10px;
-            font-family: var(--font);
-            background: none;
-            border: none;
-            transition: all 0.2s ease;
-            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 700;
         }
-        .nav-item i { font-size: 18px; transition: transform 0.2s ease; }
-        .nav-item span { font-size: 9px; font-weight: 700; }
-        .nav-item:hover { color: var(--primary); }
-        .nav-item:active { transform: scale(0.92); }
-        .nav-item.active { color: var(--primary); }
-        .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
-        @keyframes navBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
+        .progress-label { color: var(--text); }
+        .progress-percent { color: var(--primary); direction: ltr; }
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-light);
+        .footer-register { display: none; }
+        .footer-register.show { display: block; }
+        .footer-loading.hide { display: none; }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .empty-state i { font-size: 40px; margin-bottom: 10px; display: block; color: var(--primary); opacity: 0.5; }
-        .empty-state p { font-size: 12px; }
+        .submit-btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .toast-container {
             position: fixed;
@@ -640,377 +471,114 @@
             pointer-events: auto;
             animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
         @keyframes toastIn {
             from { opacity: 0; transform: translateY(-20px) scale(0.9); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            z-index: 1000;
+        .error-state {
             display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.show { display: flex; }
-        .modal-box {
-            background: var(--card-bg);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 85vh;
-            display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            overflow: hidden;
-        }
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.85) translateY(30px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal-header {
-            display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--bg3);
-            flex-shrink: 0;
+            gap: 12px;
+            text-align: center;
+            margin: auto;
         }
-        .modal-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--dark);
+        .error-state.show { display: flex; }
+        .error-icon { 
+            font-size: 48px; 
+            color: var(--danger);
+            animation: shakeIcon 0.5s ease;
         }
-        .modal-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-light);
-            font-size: 20px;
-            transition: all 0.2s ease;
+        @keyframes shakeIcon {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
         }
-        .modal-close:hover { background: var(--bg2); transform: rotate(90deg); }
-        .modal-close:active { background: var(--bg3); }
-        .modal-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px 18px;
-        }
-
-        .modal-tweet-full .tweet-head { margin-bottom: 12px; }
-        .modal-tweet-full .tweet-avatar { width: 46px; height: 46px; font-size: 20px; }
-        .modal-tweet-full .tweet-name-row { font-size: 14px; }
-        .modal-tweet-full .tweet-meta { font-size: 11px; }
-        .modal-tweet-full .tweet-text { font-size: 14px; line-height: 1.9; margin: 12px 0; }
-        .modal-tweet-full .tweet-image { max-height: 500px; }
-
-        .comments-section {
-            margin-top: 20px;
-            border-top: 1px solid var(--bg3);
-            padding-top: 16px;
-        }
-        .comments-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .comments-title i { color: var(--primary); }
-
-        .comment-input-wrap {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-        .comment-input {
-            flex: 1;
-            padding: 10px 14px;
-            border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 12px;
-            background: var(--bg2);
-            color: var(--text);
-            outline: none;
-            resize: none;
-            max-height: 100px;
-            min-height: 40px;
-            transition: all 0.2s ease;
-        }
-        .comment-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
-        .comment-send-btn {
-            padding: 0 16px;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            min-width: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-        .comment-send-btn:active { transform: scale(0.95); }
-        .comment-send-btn:disabled { opacity: 0.6; cursor: wait; }
-
-        .comment-item {
-            display: flex;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--bg3);
-            animation: commentIn 0.3s ease;
-        }
-        @keyframes commentIn {
-            from { opacity: 0; transform: translateX(-10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        .comment-item:last-child { border-bottom: none; }
-        .comment-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--bg3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: var(--text-light);
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .comment-body { flex: 1; min-width: 0; }
-        .comment-head {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
-        }
-        .comment-name {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--dark);
-        }
-        .comment-time {
-            font-size: 9.5px;
-            color: var(--text-light);
-        }
-        .comment-text {
-            font-size: 12px;
-            line-height: 1.7;
-            color: var(--text);
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-        .comment-menu-btn {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            color: var(--text-light);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: auto;
-        }
-        .comment-menu-btn:active { background: var(--bg3); }
-
-        .dropdown-menu {
-            position: absolute;
-            background: var(--card-bg);
-            border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            min-width: 150px;
-            z-index: 5000;
-            overflow: hidden;
-            animation: dropIn 0.2s ease;
-            direction: rtl;
-        }
-        @keyframes dropIn {
-            from { opacity: 0; transform: translateY(-6px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-            background: none;
-            border: none;
-            font-family: var(--font);
-            width: 100%;
-            text-align: right;
-        }
-        .dropdown-item:hover { background: var(--bg2); }
-        .dropdown-item:active { background: var(--bg3); }
-        .dropdown-item i { font-size: 15px; color: var(--text-light); }
-        .dropdown-item.danger { color: var(--danger); }
-        .dropdown-item.danger i { color: var(--danger); }
-        .dropdown-item.danger:hover { background: rgba(239, 68, 68, 0.1); }
-
-        .compose-input {
-            width: 100%;
-            min-height: 150px;
-            padding: 14px;
-            border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 13px;
-            background: var(--bg2);
-            color: var(--text);
-            outline: none;
-            resize: vertical;
-            line-height: 1.8;
-            transition: all 0.2s ease;
-        }
-        .compose-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
-        .compose-counter {
-            text-align: left;
-            font-size: 10px;
-            color: var(--text-light);
-            margin-top: 6px;
-            margin-bottom: 12px;
-            direction: ltr;
-        }
-        .compose-submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 46px;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-        }
-        .compose-submit-btn:active { transform: scale(0.98); box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3); }
-        .compose-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+        .error-title { font-size: 18px; font-weight: 800; color: var(--dark); }
+        .error-desc { font-size: 13px; color: var(--text-light); line-height: 1.8; }
     </style>
 </head>
 <body>
 
     <div class="bg-animation"></div>
-    <div class="top-progress" id="topProgress"><div class="top-progress-fill" id="topProgressFill"></div></div>
     <div class="toast-container" id="toastContainer"></div>
 
     <header class="header">
         <div class="header-inner">
-            <img src="../images/logo.png" alt="توئیتا" class="header-logo">
-            <img src="../images/nameP.png" alt="توئیتا" class="header-typo">
+            <img src="images/logo.png" alt="توئیتا" class="header-logo">
+            <img src="images/nameP.png" alt="توئیتا" class="header-typo">
         </div>
     </header>
 
     <main class="main-container">
-        <div class="section-title-row">
-            <div class="section-title"><i class="bi bi-fire"></i> داغ‌ترین توئیت‌ها</div>
-        </div>
-        <div class="trending-scroll" id="trendingScroll">
-            <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
-        </div>
-
-        <div class="section-title-row">
-            <div class="section-title"><i class="bi bi-people-fill"></i> پیشنهاد برای دنبال کردن</div>
-        </div>
-        <div class="suggest-scroll" id="suggestScroll">
-            <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
+        <div class="loading-state" id="loadingState">
+            <div class="loader-spinner"></div>
+            <div class="loading-text">در حال آماده‌سازی...</div>
+            <div class="loading-subtext">لطفاً چند لحظه صبر کنید</div>
         </div>
 
-        <div class="section-title-row">
-            <div class="section-title"><i class="bi bi-collection-fill"></i> همه توئیت‌ها</div>
+        <div class="register-state" id="registerState">
+            <h1 class="register-title">خوش آمدی 👋</h1>
+            <p class="register-subtitle">برای شروع، پروفایلت رو کامل کن</p>
+
+            <div class="form-group">
+                <label class="form-label">نام نمایشی</label>
+                <input type="text" class="form-input" id="inputName" placeholder="مثلاً: علی رضایی">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">نام کاربری</label>
+                <div class="username-input-wrap">
+                    <span class="username-prefix">@</span>
+                    <input type="text" class="form-input" id="inputUsername" placeholder="username" dir="ltr" maxlength="30">
+                </div>
+                <div class="form-hint" id="usernameHint">
+                    فقط حروف انگلیسی، عدد و _ (بین ۳ تا ۳۰ کاراکتر)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">لینک تصویر پروفایل (اختیاری)</label>
+                <div class="input-with-btn">
+                    <input type="url" class="form-input" id="inputProfile" placeholder="https://cdn.imgurl.ir/uploads/xxxx.png" dir="ltr">
+                    <button class="upload-btn" id="btnUploadImg" type="button">
+                        <i class="bi bi-cloud-upload"></i>
+                        آپلود
+                    </button>
+                </div>
+                <div class="form-hint" id="profileHint">
+                    فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود. هنگام آپلود، حتماً گزینه‌ی «دائمی» را انتخاب کنید.
+                </div>
+            </div>
+
+            <div class="suggest-follow-section">
+                <div class="suggest-title">پیشنهاد برای دنبال کردن</div>
+                <div class="suggest-scroll" id="suggestList"></div>
+            </div>
         </div>
-        <div class="feed-list" id="feedList"></div>
-        <div class="feed-loading" id="feedLoading" style="display:none;">
-            <div class="mini-spinner"></div><span>در حال دریافت...</span>
+
+        <div class="error-state" id="errorState">
+            <div class="error-icon"><i class="bi bi-x-circle-fill"></i></div>
+            <div class="error-title" id="errorTitle">خطا</div>
+            <div class="error-desc" id="errorDesc"></div>
         </div>
-        <div class="feed-end" id="feedEnd" style="display:none;">به پایان رسید 🎉</div>
     </main>
 
-    <button class="fab-create" id="fabCreate" aria-label="توئیت جدید">
-        <i class="bi bi-plus-lg"></i>
-    </button>
-
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item active">
-            <i class="bi bi-house-door-fill"></i>
-            <span>داشبورد</span>
-        </a>
-        <a href="../explore/index.html" class="nav-item">
-            <i class="bi bi-compass"></i>
-            <span>اکسپلور</span>
-        </a>
-        <a href="../search/index.html" class="nav-item">
-            <i class="bi bi-search"></i>
-            <span>جستجو</span>
-        </a>
-        <a href="../profile/index.html" class="nav-item">
-            <i class="bi bi-person"></i>
-            <span>پروفایل</span>
-        </a>
-        <a href="../settings/index.html" class="nav-item">
-            <i class="bi bi-gear"></i>
-            <span>تنظیمات</span>
-        </a>
-    </nav>
-
-    <div class="modal-overlay" id="tweetModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <div class="modal-title">توئیت</div>
-                <button class="modal-close" id="modalCloseBtn"><i class="bi bi-x-lg"></i></button>
+    <footer class="footer" id="footer">
+        <div class="footer-loading" id="footerLoading">
+            <div class="progress-info">
+                <span class="progress-label" id="progressLabel">در حال بررسی...</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
             </div>
-            <div class="modal-body" id="modalBody"></div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="composeModal">
-        <div class="modal-box" style="max-height:90vh;">
-            <div class="modal-header">
-                <div class="modal-title" id="composeTitle">توئیت جدید</div>
-                <button class="modal-close" id="composeCloseBtn"><i class="bi bi-x-lg"></i></button>
-            </div>
-            <div class="modal-body">
-                <textarea class="compose-input" id="composeInput" placeholder="چی تو ذهنته؟" maxlength="500"></textarea>
-                <div class="compose-counter" id="composeCounter">0 / 500</div>
-                <button class="compose-submit-btn" id="composeSubmitBtn">ثبت توئیت</button>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
         </div>
-    </div>
+        <div class="footer-register" id="footerRegister">
+            <button class="submit-btn" id="submitBtn">ثبت‌نام و ورود به توئیتا</button>
+        </div>
+    </footer>
 
     <script>
         (function() {
@@ -1019,47 +587,53 @@
             var API_URL = 'https://script.google.com/macros/s/AKfycbwf7TwH6ZW7JmStY4B8wezDsiaY1H4cRhhe6D7QpYhdKCDigrZ6XDGPCa18C5a2ZODXlg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
-            var trendingScroll = document.getElementById('trendingScroll');
-            var suggestScroll = document.getElementById('suggestScroll');
-            var feedList = document.getElementById('feedList');
-            var feedLoading = document.getElementById('feedLoading');
-            var feedEnd = document.getElementById('feedEnd');
-            var fabCreate = document.getElementById('fabCreate');
-            var topProgressFill = document.getElementById('topProgressFill');
-            var tweetModal = document.getElementById('tweetModal');
-            var modalBody = document.getElementById('modalBody');
-            var modalCloseBtn = document.getElementById('modalCloseBtn');
-            var composeModal = document.getElementById('composeModal');
-            var composeInput = document.getElementById('composeInput');
-            var composeCounter = document.getElementById('composeCounter');
-            var composeSubmitBtn = document.getElementById('composeSubmitBtn');
-            var composeTitle = document.getElementById('composeTitle');
-            var composeCloseBtn = document.getElementById('composeCloseBtn');
+            var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
+            var USERNAME_REGEX = /^[a-zA-Z0-9_]{3,30}$/;
 
-            var currentTheme = 'light';
+            var loadingState = document.getElementById('loadingState');
+            var registerState = document.getElementById('registerState');
+            var errorState = document.getElementById('errorState');
+            var footerLoading = document.getElementById('footerLoading');
+            var footerRegister = document.getElementById('footerRegister');
+            var progressFill = document.getElementById('progressFill');
+            var progressPercent = document.getElementById('progressPercent');
+            var progressLabel = document.getElementById('progressLabel');
+            var inputName = document.getElementById('inputName');
+            var inputUsername = document.getElementById('inputUsername');
+            var usernameHint = document.getElementById('usernameHint');
+            var inputProfile = document.getElementById('inputProfile');
+            var profileHint = document.getElementById('profileHint');
+            var suggestList = document.getElementById('suggestList');
+            var submitBtn = document.getElementById('submitBtn');
+
             var currentUser = null;
-            var userProfile = null;
-            var feedOffset = 0;
-            var feedSeed = Math.floor(Math.random() * 999999);
-            var isLoadingFeed = false;
-            var hasMoreFeed = true;
-            var currentOpenTweet = null;
-            var dropdownEl = null;
-            var composeMode = 'create';
-            var composeTweetId = null;
+            var selectedFollows = [];
+            var suggestedUsers = [];
+            var currentTheme = 'light';
+            var usernameCheckTimer = null;
+            var isUsernameAvailable = false;
 
-            function showProgress() { topProgressFill.style.width = '70%'; }
-            function finishProgress() {
-                topProgressFill.style.width = '100%';
-                setTimeout(function() { topProgressFill.style.width = '0%'; }, 400);
+            function setProgress(percent, label) {
+                progressFill.style.width = percent + '%';
+                progressPercent.textContent = percent + '%';
+                if (label) progressLabel.textContent = label;
             }
 
-            function showToast(msg, type) {
+            function showError(title, desc) {
+                loadingState.style.display = 'none';
+                registerState.classList.remove('show');
+                errorState.classList.add('show');
+                document.getElementById('errorTitle').textContent = title;
+                document.getElementById('errorDesc').textContent = desc;
+                footerLoading.style.display = 'none';
+                footerRegister.classList.remove('show');
+            }
+
+            function showToast(msg) {
                 var container = document.getElementById('toastContainer');
                 var toast = document.createElement('div');
-                toast.className = 'toast' + (type === 'success' ? ' success' : '');
-                var icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
-                toast.innerHTML = '<i class="bi ' + icon + '"></i><span>' + msg + '</span>';
+                toast.className = 'toast';
+                toast.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i><span>' + msg + '</span>';
                 container.appendChild(toast);
                 setTimeout(function() { toast.remove(); }, 4000);
             }
@@ -1070,19 +644,57 @@
                 localStorage.setItem('tweitaa_theme', theme);
             }
 
-            function timeAgo(iso) {
-                var d = new Date(iso);
-                var diff = (Date.now() - d.getTime()) / 1000;
-                if (diff < 60) return 'همین حالا';
-                if (diff < 3600) return Math.floor(diff/60) + ' دقیقه';
-                if (diff < 86400) return Math.floor(diff/3600) + ' ساعت';
-                if (diff < 604800) return Math.floor(diff/86400) + ' روز';
-                return Math.floor(diff/604800) + ' هفته';
+            function isValidProfileUrl(url) {
+                if (!url) return true;
+                return IMGURL_REGEX.test(url);
             }
 
-            function escapeHtml(str) {
-                if (!str) return '';
-                return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+            function isValidUsername(username) {
+                return USERNAME_REGEX.test(username);
+            }
+
+            function openImgurlSite() {
+                window.location.href = 'https://imgurl.ir/';
+            }
+
+            function renderSuggestions() {
+                suggestList.innerHTML = '';
+                if (suggestedUsers.length === 0) {
+                    suggestList.innerHTML = '<div style="text-align:center;font-size:12px;color:var(--text-light);padding:10px;width:100%;">پیشنهادی وجود ندارد</div>';
+                    return;
+                }
+                suggestedUsers.forEach(function(user) {
+                    var div = document.createElement('div');
+                    div.className = 'suggest-item';
+                    div.dataset.id = user.eitaa_id;
+                    var avatarContent = user.profile_image
+                        ? '<img src="' + user.profile_image + '" alt="">'
+                        : '<i class="bi bi-person-fill"></i>';
+                    var displayName = user.type === 'channel'
+                        ? user.first_name
+                        : ((user.first_name || '') + ' ' + (user.last_name || '')).trim() || 'کاربر';
+                    var blueTick = user.is_official
+                        ? '<img src="images/bluetic.png" class="blue-tick" alt="official">'
+                        : '';
+                    div.innerHTML =
+                        '<div class="suggest-check"><i class="bi bi-check-lg"></i></div>' +
+                        '<div class="suggest-avatar">' + avatarContent + '</div>' +
+                        '<div class="suggest-info">' +
+                            '<div class="suggest-name">' + displayName + blueTick + '</div>' +
+                            '<div class="suggest-username">@' + (user.username || 'user') + '</div>' +
+                        '</div>';
+                    div.addEventListener('click', function() {
+                        var id = user.eitaa_id;
+                        if (selectedFollows.indexOf(id) > -1) {
+                            selectedFollows = selectedFollows.filter(function(x) { return x !== id; });
+                            div.classList.remove('selected');
+                        } else {
+                            selectedFollows.push(id);
+                            div.classList.add('selected');
+                        }
+                    });
+                    suggestList.appendChild(div);
+                });
             }
 
             async function apiCall(action, params) {
@@ -1099,619 +711,6 @@
                 }
             }
 
-            function renderTweetCard(t) {
-                var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
-                var owner = t.owner || {};
-                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
-                var username = owner.username || (t.is_user_tweet ? 'user' : t.channel_id);
-                var avatar = owner.profile_image
-                    ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">'
-                    : '<i class="bi bi-person-fill"></i>';
-                var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
-                var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
-                var likedClass = t.liked_by_me ? ' liked' : '';
-                var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
-
-                return '<div class="tweet-card" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '">' +
-                    '<div class="tweet-head">' +
-                        '<div class="tweet-avatar">' + avatar + '</div>' +
-                        '<div class="tweet-info">' +
-                            '<div class="tweet-name-row">' + escapeHtml(displayName) + blueTick + '</div>' +
-                            '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
-                        '</div>' +
-                        '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
-                    '</div>' +
-                    '<div class="tweet-text">' + escapeHtml(t.text) + '</div>' +
-                    imageHtml +
-                    '<div class="tweet-actions">' +
-                        '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
-                            '<i class="bi ' + heartIcon + '"></i><span class="like-count">' + (t.likes_count || 0) + '</span>' +
-                        '</button>' +
-                        '<button class="tweet-action-btn comment-btn" data-id="' + escapeHtml(t.message_number) + '">' +
-                            '<i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span>' +
-                        '</button>' +
-                        '<button class="tweet-action-btn view-btn">' +
-                            '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
-                        '</button>' +
-                    '</div>' +
-                '</div>';
-            }
-
-            async function loadTrending() {
-                var res = await apiCall('getTrendingTweets', { limit: 10, current_eitaa_id: String(currentUser.id) });
-                if (res && res.ok && Array.isArray(res.data)) {
-                    if (res.data.length === 0) {
-                        trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>هنوز توئیت داغی نیست</p></div>';
-                        return;
-                    }
-                    trendingScroll.innerHTML = res.data.map(function(t) {
-                        var owner = t.owner || {};
-                        var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
-                        var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
-                        return '<div class="trend-card" data-id="' + escapeHtml(t.message_number) + '">' +
-                            '<div class="trend-card-head">' +
-                                '<div class="trend-card-avatar">' + avatar + '</div>' +
-                                '<div class="trend-card-name">' + escapeHtml(displayName) + blueTick + '</div>' +
-                            '</div>' +
-                            '<div class="trend-card-text">' + escapeHtml(t.text) + '</div>' +
-                            '<div class="trend-card-stats">' +
-                                '<span><i class="bi bi-heart-fill"></i> ' + (t.likes_count || 0) + '</span>' +
-                                '<span><i class="bi bi-chat-fill"></i> ' + (t.comments_count || 0) + '</span>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
-                } else {
-                    trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>خطا در بارگذاری</p></div>';
-                }
-            }
-
-            async function loadSuggestions() {
-                var res = await apiCall('getRandomSuggestions', {});
-                if (res && res.ok && Array.isArray(res.data)) {
-                    var myId = currentUser ? String(currentUser.id) : '';
-                    var myFollowing = userProfile && userProfile.following ? String(userProfile.following).split(',').map(function(s){return s.trim();}) : [];
-                    var filtered = res.data.filter(function(s) { return String(s.eitaa_id) !== myId; });
-                    if (filtered.length === 0) {
-                        suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>پیشنهادی نیست</p></div>';
-                        return;
-                    }
-                    suggestScroll.innerHTML = filtered.map(function(u) {
-                        var isFollowing = myFollowing.indexOf(String(u.eitaa_id)) > -1;
-                        var displayName = u.type === 'channel' ? u.first_name : ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
-                        var avatar = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var blueTick = u.is_official ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
-                        return '<div class="suggest-item" data-id="' + escapeHtml(u.eitaa_id) + '">' +
-                            '<div class="suggest-avatar">' + avatar + '</div>' +
-                            '<div class="suggest-info">' +
-                                '<div class="suggest-name">' + escapeHtml(displayName) + blueTick + '</div>' +
-                                '<div class="suggest-username">@' + escapeHtml(u.username || 'user') + '</div>' +
-                            '</div>' +
-                            '<button class="suggest-follow-btn' + (isFollowing ? ' following' : '') + '" data-id="' + escapeHtml(u.eitaa_id) + '">' + (isFollowing ? 'دنبال شده' : 'دنبال') + '</button>' +
-                        '</div>';
-                    }).join('');
-
-                    suggestScroll.querySelectorAll('.suggest-follow-btn').forEach(function(btn) {
-                        btn.addEventListener('click', async function(e) {
-                            e.stopPropagation();
-                            if (btn.disabled) return;
-                            var originalText = btn.textContent;
-                            btn.disabled = true;
-                            btn.innerHTML = '<span class="mini-spinner' + (btn.classList.contains('following') ? '' : ' white') + '"></span>';
-                            var targetId = btn.dataset.id;
-                            var res2 = await apiCall('toggleFollow', {
-                                eitaa_id: String(currentUser.id),
-                                target_id: targetId
-                            });
-                            btn.disabled = false;
-                            if (res2 && res2.ok) {
-                                if (res2.data.action === 'followed') {
-                                    btn.textContent = 'دنبال شده';
-                                    btn.classList.add('following');
-                                    showToast('دنبال شد', 'success');
-                                } else {
-                                    btn.textContent = 'دنبال';
-                                    btn.classList.remove('following');
-                                }
-                            } else {
-                                btn.textContent = originalText;
-                                showToast('خطا در فالو کردن');
-                            }
-                        });
-                    });
-                } else {
-                    suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>خطا در بارگذاری</p></div>';
-                }
-            }
-
-            async function loadFeedPage() {
-                if (isLoadingFeed || !hasMoreFeed) return;
-                isLoadingFeed = true;
-                feedLoading.style.display = 'flex';
-                showProgress();
-
-                var res = await apiCall('getRandomFeed', {
-                    offset: feedOffset,
-                    limit: 20,
-                    seed: feedSeed,
-                    current_eitaa_id: String(currentUser.id)
-                });
-
-                feedLoading.style.display = 'none';
-                finishProgress();
-
-                if (res && res.ok && res.data && Array.isArray(res.data.tweets)) {
-                    if (res.data.tweets.length === 0 && feedOffset === 0) {
-                        feedList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی وجود ندارد</p></div>';
-                        feedEnd.style.display = 'none';
-                    } else {
-                        var html = res.data.tweets.map(renderTweetCard).join('');
-                        feedList.insertAdjacentHTML('beforeend', html);
-                        feedOffset = res.data.next_offset;
-                        hasMoreFeed = res.data.has_more;
-                        if (!hasMoreFeed) feedEnd.style.display = 'block';
-                    }
-                } else {
-                    showToast('خطا در بارگذاری فید');
-                }
-                isLoadingFeed = false;
-            }
-
-            async function handleLike(btn) {
-                if (!currentUser || btn.disabled) return;
-                var id = btn.dataset.id;
-                btn.disabled = true;
-                var iconEl = btn.querySelector('i');
-                var countEl = btn.querySelector('.like-count') || btn.querySelector('span');
-                var wasLiked = btn.classList.contains('liked');
-                var oldCount = parseInt(countEl.textContent) || 0;
-
-                iconEl.className = 'mini-spinner';
-
-                var res = await apiCall('toggleLike', { eitaa_id: String(currentUser.id), message_number: id });
-                btn.disabled = false;
-
-                if (res && res.ok && res.data) {
-                    countEl.textContent = res.data.likes_count;
-                    if (res.data.liked) {
-                        btn.classList.add('liked');
-                        iconEl.className = 'bi bi-heart-fill';
-                    } else {
-                        btn.classList.remove('liked');
-                        iconEl.className = 'bi bi-heart';
-                    }
-                } else {
-                    iconEl.className = wasLiked ? 'bi bi-heart-fill' : 'bi bi-heart';
-                    countEl.textContent = oldCount;
-                    showToast('خطا در لایک');
-                }
-            }
-
-            function closeDropdown() {
-                if (dropdownEl && dropdownEl.parentNode) {
-                    dropdownEl.parentNode.removeChild(dropdownEl);
-                }
-                dropdownEl = null;
-            }
-
-            function openTweetMenu(btn, tweetId, isOwn) {
-                if (btn._menuOpen) return;
-                btn._menuOpen = true;
-                setTimeout(function() { btn._menuOpen = false; }, 300);
-
-                closeDropdown();
-                var rect = btn.getBoundingClientRect();
-                var menu = document.createElement('div');
-                menu.className = 'dropdown-menu';
-
-                var items = [];
-                items.push({ icon: 'bi-share', text: 'اشتراک‌گذاری', action: 'share' });
-                if (isOwn) {
-                    items.push({ icon: 'bi-pencil', text: 'ویرایش', action: 'edit' });
-                    items.push({ icon: 'bi-trash', text: 'حذف', action: 'delete', danger: true });
-                } else {
-                    items.push({ icon: 'bi-flag', text: 'گزارش', action: 'report', danger: true });
-                }
-
-                menu.innerHTML = items.map(function(it) {
-                    return '<button class="dropdown-item' + (it.danger ? ' danger' : '') + '" data-action="' + it.action + '">' +
-                        '<i class="bi ' + it.icon + '"></i>' + it.text +
-                    '</button>';
-                }).join('');
-
-                document.body.appendChild(menu);
-                dropdownEl = menu;
-
-                var menuWidth = 160;
-                var top = rect.bottom + window.scrollY + 4;
-                var left = rect.left + window.scrollX;
-                if (left + menuWidth > window.innerWidth - 10) {
-                    left = window.innerWidth - menuWidth - 10;
-                }
-                menu.style.top = top + 'px';
-                menu.style.left = left + 'px';
-
-                menu.querySelectorAll('.dropdown-item').forEach(function(item) {
-                    item.addEventListener('click', function(ev) {
-                        ev.stopPropagation();
-                        var action = item.dataset.action;
-                        closeDropdown();
-                        if (action === 'share') shareTweet(tweetId);
-                        else if (action === 'edit') editTweet(tweetId);
-                        else if (action === 'delete') deleteTweet(tweetId);
-                        else if (action === 'report') reportTweet(tweetId);
-                    });
-                });
-
-                setTimeout(function() {
-                    document.addEventListener('click', function onDocClick(e) {
-                        if (dropdownEl && !dropdownEl.contains(e.target)) {
-                            closeDropdown();
-                            document.removeEventListener('click', onDocClick, true);
-                        }
-                    }, true);
-                }, 100);
-            }
-
-            function shareTweet(tweetId) {
-                if (webApp && webApp.openEitaaLink) {
-                    var shareUrl = 'https://eitaa.com/share/url?url=' + encodeURIComponent('https://eitaa.com/tweitaa_app/?startapp=' + tweetId);
-                    webApp.openEitaaLink(shareUrl);
-                } else {
-                    showToast('اشتراک‌گذاری فقط در ایتا', 'success');
-                }
-            }
-
-            function editTweet(tweetId) {
-                openEditTweetModal(tweetId);
-            }
-
-            async function deleteTweet(tweetId) {
-                if (!confirm('آیا از حذف این توئیت مطمئن هستید؟')) return;
-                showProgress();
-                var res = await apiCall('deletePost', { message_number: tweetId, eitaa_id: String(currentUser.id) });
-                finishProgress();
-                if (res && res.ok) {
-                    showToast('توئیت حذف شد', 'success');
-                    var card = feedList.querySelector('[data-id="' + tweetId + '"]');
-                    if (card) card.remove();
-                    if (tweetModal.classList.contains('show')) closeModal();
-                } else {
-                    showToast('خطا در حذف');
-                }
-            }
-
-            async function reportTweet(tweetId) {
-                var reason = prompt('دلیل گزارش را بنویسید (اختیاری):') || 'نامشخص';
-                showProgress();
-                var res = await apiCall('reportPost', {
-                    eitaa_id: String(currentUser.id),
-                    message_number: tweetId,
-                    reason: reason
-                });
-                finishProgress();
-                if (res && res.ok) {
-                    showToast('گزارش شما ثبت شد. ممنون!', 'success');
-                } else {
-                    showToast('خطا در ارسال گزارش');
-                }
-            }
-
-            async function openTweetModal(tweetId) {
-                if (!tweetId) return;
-                tweetModal.classList.add('show');
-                modalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
-                showProgress();
-
-                var postRes = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
-                if (!postRes || !postRes.ok || !postRes.data) {
-                    modalBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>توئیت پیدا نشد</p></div>';
-                    finishProgress();
-                    return;
-                }
-
-                var t = postRes.data;
-                var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
-                var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
-                finishProgress();
-
-                currentOpenTweet = t;
-
-                apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
-                    if (vres && vres.ok && vres.data) {
-                        var viewSpan = modalBody.querySelector('.tweet-actions .view-btn span');
-                        if (viewSpan) viewSpan.textContent = vres.data.views;
-                    }
-                });
-
-                var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
-                var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
-                var blueTick = t.is_official_channel ? '<img src="../images/bluetic.png" class="blue-tick" alt="official">' : '';
-                var owner = t.owner || {};
-                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
-                var username = owner.username || (t.is_user_tweet ? 'user' : t.channel_id);
-                var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                var likedClass = t.liked_by_me ? ' liked' : '';
-                var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
-
-                var commentsHtml = comments.length === 0
-                    ? '<div class="empty-state" style="padding:20px;"><i class="bi bi-chat" style="font-size:30px;"></i><p>هنوز کامنتی نیست. اولین نفر باش!</p></div>'
-                    : comments.map(function(c) {
-                        var cu = c.user || {};
-                        var cAvatar = cu.profile_image ? '<img src="' + escapeHtml(cu.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
-                        var cIsOwn = currentUser && String(c.eitaa_id) === String(currentUser.id);
-                        return '<div class="comment-item" data-comment-id="' + escapeHtml(c.comment_id) + '">' +
-                            '<div class="comment-avatar">' + cAvatar + '</div>' +
-                            '<div class="comment-body">' +
-                                '<div class="comment-head">' +
-                                    '<div class="comment-name">' + escapeHtml(cName) + '</div>' +
-                                    '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
-                                    (cIsOwn ? '<button class="comment-menu-btn" data-comment-id="' + escapeHtml(c.comment_id) + '" data-message-id="' + escapeHtml(tweetId) + '"><i class="bi bi-three-dots"></i></button>' : '') +
-                                '</div>' +
-                                '<div class="comment-text">' + escapeHtml(c.text) + '</div>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
-
-                modalBody.innerHTML =
-                    '<div class="modal-tweet-full">' +
-                        '<div class="tweet-head">' +
-                            '<div class="tweet-avatar">' + avatar + '</div>' +
-                            '<div class="tweet-info">' +
-                                '<div class="tweet-name-row">' + escapeHtml(displayName) + blueTick + '</div>' +
-                                '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
-                            '</div>' +
-                            '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
-                        '</div>' +
-                        '<div class="tweet-text">' + escapeHtml(t.text) + '</div>' +
-                        imageHtml +
-                        '<div class="tweet-actions">' +
-                            '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
-                                '<i class="bi ' + heartIcon + '"></i><span class="like-count">' + (t.likes_count || 0) + '</span>' +
-                            '</button>' +
-                            '<button class="tweet-action-btn">' +
-                                '<i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span>' +
-                            '</button>' +
-                            '<button class="tweet-action-btn view-btn">' +
-                                '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
-                            '</button>' +
-                        '</div>' +
-                        '<div class="comments-section">' +
-                            '<div class="comments-title"><i class="bi bi-chat-dots"></i> کامنت‌ها</div>' +
-                            '<div class="comment-input-wrap">' +
-                                '<textarea class="comment-input" id="commentInput" placeholder="کامنتت رو بنویس..."></textarea>' +
-                                '<button class="comment-send-btn" id="commentSendBtn">ارسال</button>' +
-                            '</div>' +
-                            '<div id="commentsList">' + commentsHtml + '</div>' +
-                        '</div>' +
-                    '</div>';
-
-                bindModalEvents(tweetId, isOwn);
-            }
-
-            function bindModalEvents(tweetId, isOwn) {
-                var likeBtn = modalBody.querySelector('.like-btn');
-                if (likeBtn) likeBtn.addEventListener('click', function() { handleLike(likeBtn); });
-
-                modalBody.querySelectorAll('.tweet-menu-btn').forEach(function(menuBtn) {
-                    menuBtn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        openTweetMenu(menuBtn, menuBtn.dataset.id, menuBtn.dataset.own === '1');
-                    });
-                });
-
-                var sendBtn = document.getElementById('commentSendBtn');
-                var input = document.getElementById('commentInput');
-                if (sendBtn && input) {
-                    sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
-                }
-
-                modalBody.querySelectorAll('.comment-menu-btn').forEach(function(btn) {
-                    btn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        openCommentMenu(btn, btn.dataset.commentId, btn.dataset.messageId);
-                    });
-                });
-            }
-
-            async function sendComment(tweetId, input, btn) {
-                var text = input.value.trim();
-                if (!text) return;
-                btn.disabled = true;
-                btn.innerHTML = '<span class="mini-spinner white"></span>';
-
-                var res = await apiCall('addComment', {
-                    eitaa_id: String(currentUser.id),
-                    message_number: tweetId,
-                    text: text
-                });
-
-                btn.disabled = false;
-                btn.textContent = 'ارسال';
-
-                if (res && res.ok) {
-                    input.value = '';
-                    showToast('کامنت ثبت شد', 'success');
-                    openTweetModal(tweetId);
-                } else {
-                    showToast('خطا در ارسال کامنت');
-                }
-            }
-
-            function openCommentMenu(btn, commentId, tweetId) {
-                if (btn._menuOpen) return;
-                btn._menuOpen = true;
-                setTimeout(function() { btn._menuOpen = false; }, 300);
-
-                closeDropdown();
-                var rect = btn.getBoundingClientRect();
-                var menu = document.createElement('div');
-                menu.className = 'dropdown-menu';
-                menu.innerHTML = '<button class="dropdown-item danger" data-action="delete"><i class="bi bi-trash"></i>حذف</button>';
-                document.body.appendChild(menu);
-                dropdownEl = menu;
-
-                menu.style.top = (rect.bottom + window.scrollY + 4) + 'px';
-                menu.style.left = Math.min(rect.left + window.scrollX, window.innerWidth - 160) + 'px';
-
-                menu.querySelector('.dropdown-item').addEventListener('click', async function(ev) {
-                    ev.stopPropagation();
-                    closeDropdown();
-                    showProgress();
-                    var res = await apiCall('deleteComment', {
-                        comment_id: commentId,
-                        eitaa_id: String(currentUser.id),
-                        message_number: tweetId
-                    });
-                    finishProgress();
-                    if (res && res.ok) {
-                        showToast('کامنت حذف شد', 'success');
-                        openTweetModal(tweetId);
-                    } else {
-                        showToast('خطا در حذف');
-                    }
-                });
-
-                setTimeout(function() {
-                    document.addEventListener('click', function onDocClick(e) {
-                        if (dropdownEl && !dropdownEl.contains(e.target)) {
-                            closeDropdown();
-                            document.removeEventListener('click', onDocClick, true);
-                        }
-                    }, true);
-                }, 100);
-            }
-
-            function closeModal() {
-                tweetModal.classList.remove('show');
-                currentOpenTweet = null;
-            }
-
-            function openCreateTweetModal() {
-                composeMode = 'create';
-                composeTweetId = null;
-                composeTitle.textContent = 'توئیت جدید';
-                composeInput.value = '';
-                composeCounter.textContent = '0 / 500';
-                composeSubmitBtn.textContent = 'ثبت توئیت';
-                composeModal.classList.add('show');
-                setTimeout(function() { composeInput.focus(); }, 200);
-            }
-
-            async function openEditTweetModal(tweetId) {
-                showProgress();
-                var res = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
-                finishProgress();
-                if (!res || !res.ok || !res.data) { showToast('توئیت پیدا نشد'); return; }
-                composeMode = 'edit';
-                composeTweetId = tweetId;
-                composeTitle.textContent = 'ویرایش توئیت';
-                composeInput.value = res.data.text || '';
-                composeCounter.textContent = (composeInput.value.length) + ' / 500';
-                composeSubmitBtn.textContent = 'ذخیره تغییرات';
-                composeModal.classList.add('show');
-                setTimeout(function() { composeInput.focus(); }, 200);
-            }
-
-            function closeComposeModal() {
-                composeModal.classList.remove('show');
-                composeMode = 'create';
-                composeTweetId = null;
-            }
-
-            feedList.addEventListener('click', function(e) {
-                var likeBtn = e.target.closest('.like-btn');
-                if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
-
-                var menuBtn = e.target.closest('.tweet-menu-btn');
-                if (menuBtn) {
-                    e.stopPropagation();
-                    openTweetMenu(menuBtn, menuBtn.dataset.id, menuBtn.dataset.own === '1');
-                    return;
-                }
-
-                var card = e.target.closest('.tweet-card');
-                if (card && !e.target.closest('button')) {
-                    openTweetModal(card.dataset.id);
-                }
-            });
-
-            trendingScroll.addEventListener('click', function(e) {
-                var card = e.target.closest('.trend-card');
-                if (card) openTweetModal(card.dataset.id);
-            });
-
-            modalCloseBtn.addEventListener('click', closeModal);
-            tweetModal.addEventListener('click', function(e) {
-                if (e.target === tweetModal) closeModal();
-            });
-
-            composeCloseBtn.addEventListener('click', closeComposeModal);
-            composeModal.addEventListener('click', function(e) {
-                if (e.target === composeModal) closeComposeModal();
-            });
-
-            composeInput.addEventListener('input', function() {
-                composeCounter.textContent = composeInput.value.length + ' / 500';
-            });
-
-            composeSubmitBtn.addEventListener('click', async function() {
-                var text = composeInput.value.trim();
-                if (!text) { showToast('متن توئیت خالی است'); return; }
-                if (text.length > 500) { showToast('حداکثر ۵۰۰ کاراکتر'); return; }
-
-                composeSubmitBtn.disabled = true;
-                composeSubmitBtn.innerHTML = '<span class="mini-spinner white"></span><span style="margin-right:8px;">در حال ثبت...</span>';
-                showProgress();
-
-                var res;
-                if (composeMode === 'create') {
-                    res = await apiCall('createUserTweet', {
-                        eitaa_id: String(currentUser.id),
-                        text: text
-                    });
-                } else {
-                    res = await apiCall('editPost', {
-                        message_number: composeTweetId,
-                        text: text,
-                        eitaa_id: String(currentUser.id)
-                    });
-                }
-
-                finishProgress();
-                composeSubmitBtn.disabled = false;
-                composeSubmitBtn.textContent = composeMode === 'create' ? 'ثبت توئیت' : 'ذخیره تغییرات';
-
-                if (res && res.ok) {
-                    if (composeMode === 'create') {
-                        closeComposeModal();
-                        showToast('توئیت شما ثبت شد', 'success');
-                        feedOffset = 0;
-                        feedSeed = Math.floor(Math.random() * 999999);
-                        feedList.innerHTML = '';
-                        hasMoreFeed = true;
-                        loadFeedPage();
-                    } else {
-                        var savedId = composeTweetId;
-                        closeComposeModal();
-                        showToast('تغییرات ذخیره شد', 'success');
-                        if (currentOpenTweet) openTweetModal(savedId);
-                    }
-                } else if (res && res.error === 'content_rejected') {
-                    showToast('متن شما شامل محتوای غیرمجاز است. لطفاً بازنویسی کنید.');
-                } else {
-                    showToast('خطا در ثبت. دوباره تلاش کنید.');
-                }
-            });
-
-            window.addEventListener('scroll', function() {
-                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 400) {
-                    loadFeedPage();
-                }
-            });
-
             async function init() {
                 var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
                 applyTheme(savedTheme);
@@ -1725,25 +724,204 @@
                     } catch(e) {}
                 }
 
+                setProgress(10, 'در حال دریافت اطلاعات از ایتا...');
+
                 currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
-                    ? webApp.initDataUnsafe.user : null;
+                    ? webApp.initDataUnsafe.user
+                    : null;
 
                 if (!currentUser || !currentUser.id) {
-                    window.location.href = '../index.html';
+                    showError('ورود از ایتا', 'لطفاً این برنامک را از داخل ایتا باز کنید');
                     return;
                 }
 
-                var profRes = await apiCall('getUserProfile', { eitaa_id: String(currentUser.id) });
-                if (profRes && profRes.ok && profRes.data) {
-                    userProfile = profRes.data;
+                setProgress(40, 'در حال بررسی وضعیت حساب...');
+
+                var checkResult = await apiCall('registerOrLoginUser', {
+                    user: {
+                        id: currentUser.id,
+                        first_name: currentUser.first_name || '',
+                        last_name: currentUser.last_name || '',
+                        username: currentUser.username || ''
+                    }
+                });
+
+                if (!checkResult || !checkResult.ok) {
+                    showError('خطا در احراز هویت', 'مشکلی در تأیید هویت پیش آمد. لطفاً دوباره تلاش کنید.');
+                    return;
                 }
 
-                loadTrending();
-                loadSuggestions();
-                loadFeedPage();
+                if (checkResult.data && checkResult.data.new_user === false && checkResult.data.is_profile_complete === true) {
+                    setProgress(100, 'در حال ورود...');
+                    setTimeout(function() {
+                        window.location.href = 'dashboard/index.html';
+                    }, 500);
+                    return;
+                }
+
+                setProgress(60, 'در حال آماده‌سازی پیشنهادها...');
+
+                var suggestResult = await apiCall('getRandomSuggestions', {});
+                if (suggestResult && suggestResult.ok && Array.isArray(suggestResult.data)) {
+                    suggestedUsers = suggestResult.data;
+                }
+                renderSuggestions();
+
+                var profResult = await apiCall('getUserProfile', { eitaa_id: currentUser.id });
+                if (profResult && profResult.ok && profResult.data) {
+                    if (profResult.data.first_name) {
+                        inputName.value = (profResult.data.first_name + ' ' + (profResult.data.last_name || '')).trim();
+                    }
+                    if (profResult.data.username) {
+                        inputUsername.value = profResult.data.username;
+                        checkUsername(profResult.data.username);
+                    }
+                    if (profResult.data.profile_image) {
+                        inputProfile.value = profResult.data.profile_image;
+                        inputProfile.dispatchEvent(new Event('input'));
+                    }
+                }
+
+                setProgress(100, 'آماده ثبت‌نام');
+                loadingState.style.display = 'none';
+                registerState.classList.add('show');
+                footerLoading.classList.add('hide');
+                footerRegister.classList.add('show');
             }
 
-            fabCreate.addEventListener('click', openCreateTweetModal);
+            document.getElementById('btnUploadImg').addEventListener('click', openImgurlSite);
+
+            inputProfile.addEventListener('input', function() {
+                var v = inputProfile.value.trim();
+                if (!v) {
+                    inputProfile.classList.remove('invalid', 'valid');
+                    profileHint.classList.remove('error', 'success');
+                    profileHint.textContent = 'فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود. هنگام آپلود، حتماً گزینه‌ی «دائمی» را انتخاب کنید.';
+                    return;
+                }
+                if (!isValidProfileUrl(v)) {
+                    inputProfile.classList.add('invalid');
+                    inputProfile.classList.remove('valid');
+                    profileHint.classList.add('error');
+                    profileHint.classList.remove('success');
+                    profileHint.textContent = 'لینک نامعتبر است. باید با https://cdn.imgurl.ir/ شروع و به png/jpg/webp ختم شود.';
+                } else {
+                    inputProfile.classList.remove('invalid');
+                    inputProfile.classList.add('valid');
+                    profileHint.classList.remove('error');
+                    profileHint.classList.add('success');
+                    profileHint.textContent = '✓ لینک معتبر است.';
+                }
+            });
+
+            function checkUsername(val) {
+                if (!val) {
+                    inputUsername.classList.remove('invalid', 'valid');
+                    usernameHint.classList.remove('error', 'success');
+                    usernameHint.textContent = 'فقط حروف انگلیسی، عدد و _ (بین ۳ تا ۳۰ کاراکتر)';
+                    isUsernameAvailable = false;
+                    return;
+                }
+                if (!isValidUsername(val)) {
+                    inputUsername.classList.add('invalid');
+                    inputUsername.classList.remove('valid');
+                    usernameHint.classList.add('error');
+                    usernameHint.classList.remove('success');
+                    usernameHint.textContent = 'نام کاربری نامعتبر است (فقط انگلیسی، عدد و _ بین ۳ تا ۳۰ کاراکتر)';
+                    isUsernameAvailable = false;
+                    return;
+                }
+                usernameHint.classList.remove('error', 'success');
+                usernameHint.textContent = 'در حال بررسی...';
+                if (usernameCheckTimer) clearTimeout(usernameCheckTimer);
+                usernameCheckTimer = setTimeout(async function() {
+                    var res = await apiCall('checkUsernameAvailability', {
+                        username: val,
+                        current_eitaa_id: currentUser ? currentUser.id : ''
+                    });
+                    if (res && res.ok && res.data) {
+                        if (res.data.available) {
+                            inputUsername.classList.remove('invalid');
+                            inputUsername.classList.add('valid');
+                            usernameHint.classList.remove('error');
+                            usernameHint.classList.add('success');
+                            usernameHint.textContent = '✓ این نام کاربری آزاد است.';
+                            isUsernameAvailable = true;
+                        } else {
+                            inputUsername.classList.add('invalid');
+                            inputUsername.classList.remove('valid');
+                            usernameHint.classList.add('error');
+                            usernameHint.classList.remove('success');
+                            usernameHint.textContent = '✗ این نام کاربری قبلاً انتخاب شده.';
+                            isUsernameAvailable = false;
+                        }
+                    } else {
+                        usernameHint.textContent = 'خطا در بررسی نام کاربری';
+                        isUsernameAvailable = false;
+                    }
+                }, 600);
+            }
+
+            inputUsername.addEventListener('input', function() {
+                checkUsername(inputUsername.value.trim());
+            });
+
+            submitBtn.addEventListener('click', async function() {
+                var name = inputName.value.trim();
+                if (!name) {
+                    showToast('لطفاً نام نمایشی خود را وارد کنید');
+                    return;
+                }
+
+                var uname = inputUsername.value.trim();
+                if (!uname) {
+                    showToast('لطفاً نام کاربری خود را وارد کنید');
+                    return;
+                }
+                if (!isValidUsername(uname)) {
+                    showToast('نام کاربری نامعتبر است');
+                    return;
+                }
+                if (!isUsernameAvailable) {
+                    showToast('نام کاربری در دسترس نیست یا هنوز بررسی نشده');
+                    return;
+                }
+
+                var profileUrl = inputProfile.value.trim();
+                if (profileUrl && !isValidProfileUrl(profileUrl)) {
+                    showToast('لینک تصویر پروفایل نامعتبر است');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="mini-spinner white"></span><span>در حال ثبت‌نام...</span>';
+
+                var updateResult = await apiCall('updateUserProfile', {
+                    eitaa_id: currentUser.id,
+                    first_name: name,
+                    username: uname,
+                    profile_image: profileUrl || undefined
+                });
+
+                if (!updateResult || !updateResult.ok) {
+                    showToast('خطا در ثبت‌نام. دوباره تلاش کنید.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'ثبت‌نام و ورود به توئیتا';
+                    return;
+                }
+
+                for (var i = 0; i < selectedFollows.length; i++) {
+                    await apiCall('toggleFollow', {
+                        eitaa_id: currentUser.id,
+                        target_id: selectedFollows[i]
+                    });
+                }
+
+                setProgress(100, 'در حال ورود...');
+                setTimeout(function() {
+                    window.location.href = 'dashboard/index.html';
+                }, 500);
+            });
 
             init();
         })();
