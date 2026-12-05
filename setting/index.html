@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>توئیتا - تنظیمات</title>
+    <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Kamva';
+            src: url('../other/kamva.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg2: #f5f5f5;
+            --bg3: #e0e0e0;
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --primary-light: #fdba74;
+            --primary-rgb: 249, 115, 22;
+            --dark: #1f2937;
+            --text: #374151;
+            --text-light: #9ca3af;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+            --border: 1px solid rgba(0, 0, 0, 0.08);
+            --success: #10b981;
+            --danger: #ef4444;
+            --font: 'Kamva', Tahoma, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --bg2: #1e293b;
+            --bg3: #334155;
+            --dark: #f8fafc;
+            --text: #cbd5e1;
+            --text-light: #64748b;
+            --card-bg: #1e293b;
+            --border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+        }
+        img { pointer-events: none; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding-bottom: 80px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 99;
+            pointer-events: none;
+        }
+        [data-theme="dark"] body::before {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+        [data-theme="dark"] .bg-animation {
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+
+        .header {
+            position: sticky;
+            top: 52px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        [data-theme="dark"] .header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: logoFadeIn 0.6s ease;
+        }
+        @keyframes logoFadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .header-typo { height: 26px; object-fit: contain; }
+
+        .main-container {
+            flex: 1;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 12px 100px;
+        }
+
+        .settings-section {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            animation: sectionIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        }
+        @keyframes sectionIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .settings-section:nth-child(1) { animation-delay: 0.05s; }
+        .settings-section:nth-child(2) { animation-delay: 0.1s; }
+        .settings-section:nth-child(3) { animation-delay: 0.15s; }
+        .settings-section:nth-child(4) { animation-delay: 0.2s; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--bg3);
+        }
+        .section-header-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .section-header-text { flex: 1; }
+        .section-header-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .section-header-subtitle {
+            font-size: 10.5px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .profile-preview {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            background: var(--bg2);
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+        .profile-preview-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bg3), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-light);
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+        .profile-preview-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-preview-info { flex: 1; min-width: 0; }
+        .profile-preview-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .profile-preview-username {
+            font-size: 11px;
+            color: var(--text-light);
+            direction: ltr;
+            text-align: right;
+            margin-top: 2px;
+        }
+        .profile-badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+        .badge-icon { width: 14px; height: 14px; object-fit: contain; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            padding-right: 4px;
+        }
+        .form-input, .form-textarea {
+            font-family: var(--font);
+            font-size: 13px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+        .form-textarea { min-height: 70px; resize: vertical; line-height: 1.7; }
+        .form-hint {
+            font-size: 10px;
+            color: var(--text-light);
+            padding-right: 4px;
+        }
+        .form-hint.error { color: var(--danger); }
+        .form-hint.success { color: var(--success); }
+
+        .username-input-wrap { position: relative; }
+        .username-prefix {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .username-input-wrap .form-input {
+            padding-right: 32px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .save-profile-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .save-profile-btn:active { transform: scale(0.98); }
+        .save-profile-btn:disabled { opacity: 0.6; cursor: wait; }
+
+        .theme-options {
+            display: flex;
+            gap: 10px;
+        }
+        .theme-option {
+            flex: 1;
+            padding: 16px 10px;
+            background: var(--bg2);
+            border: 2px solid var(--bg3);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font);
+        }
+        .theme-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .theme-option.active {
+            border-color: var(--primary);
+            background: rgba(249, 115, 22, 0.08);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+        }
+        .theme-option-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+        .theme-option.active .theme-option-icon { transform: scale(1.1); }
+        .theme-option-light .theme-option-icon {
+            background: linear-gradient(135deg, #fff, #f5f5f5);
+            color: #f59e0b;
+        }
+        .theme-option-dark .theme-option-icon {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fbbf24;
+        }
+        .theme-option-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg2);
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+        .list-item:last-child { margin-bottom: 0; }
+        .list-item:hover {
+            background: var(--bg);
+            border-color: var(--primary);
+            transform: translateX(-4px);
+        }
+        .list-item:active { transform: scale(0.98); }
+        .list-item-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .list-item-content { flex: 1; min-width: 0; }
+        .list-item-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .list-item-subtitle {
+            font-size: 10.5px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .list-item-arrow {
+            color: var(--text-light);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .rules-block {
+            background: var(--bg2);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .rule-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--bg3);
+            position: relative;
+        }
+        .rule-item:last-of-type { border-bottom: none; }
+        .rule-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+        }
+        .rule-content { flex: 1; min-width: 0; }
+        .rule-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rule-title i { color: var(--primary); font-size: 13px; }
+        .rule-text {
+            font-size: 11.5px;
+            line-height: 1.85;
+            color: var(--text);
+        }
+        .rule-text strong { color: var(--primary); font-weight: 800; }
+
+        .rules-acceptance {
+            margin-top: 16px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.03));
+            border: 1.5px dashed var(--primary);
+            border-radius: 14px;
+            text-align: center;
+        }
+        .rules-acceptance-icon {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: inline-block;
+            animation: scalePulse 2s ease-in-out infinite;
+        }
+        @keyframes scalePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .rules-acceptance-text {
+            font-size: 12px;
+            line-height: 1.9;
+            color: var(--text);
+            font-weight: 700;
+        }
+        .rules-acceptance-text strong {
+            color: var(--primary);
+            font-weight: 900;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--bg2);
+            color: var(--danger);
+            border: 1.5px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: var(--danger);
+        }
+        .logout-btn:active { transform: scale(0.98); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 5%;
+            right: 5%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--bg3);
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 4px;
+            z-index: 200;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+        [data-theme="dark"] .bottom-nav {
+            background: rgba(30, 41, 59, 0.75);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 6px 10px;
+            font-family: var(--font);
+            background: none;
+            border: none;
+            transition: all 0.2s ease;
+            border-radius: 14px;
+        }
+        .nav-item i { font-size: 18px; }
+        .nav-item span { font-size: 9px; font-weight: 700; }
+        .nav-item:active { transform: scale(0.92); }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
+        @keyframes navBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            left: 5%;
+            right: 5%;
+            max-width: 400px;
+            margin: 0 auto;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--danger);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+            animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
+        .toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mini-spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <img src="../images/logo.png" alt="توئیتا" class="header-logo">
+            <img src="../images/nameP.png" alt="توئیتا" class="header-typo">
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- بخش پروفایل -->
+        <div class="settings-section">
+            <div class="section-header">
+                <div class="section-header-icon"><i class="bi bi-person-badge"></i></div>
+                <div class="section-header-text">
+                    <div class="section-header-title">پروفایل شما</div>
+                    <div class="section-header-subtitle">اطلاعات نمایشی خود را ویرایش کنید</div>
+                </div>
+            </div>
+
+            <div class="profile-preview" id="profilePreview">
+                <div class="profile-preview-avatar" id="previewAvatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="profile-preview-info">
+                    <div class="profile-preview-name" id="previewName">در حال بارگذاری...</div>
+                    <div class="profile-preview-username" id="previewUsername">@user</div>
+                    <div class="profile-badges" id="previewBadges"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">نام نمایشی</label>
+                <input type="text" class="form-input" id="inputName" placeholder="مثلاً: علی رضایی">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">نام کاربری</label>
+                <div class="username-input-wrap">
+                    <span class="username-prefix">@</span>
+                    <input type="text" class="form-input" id="inputUsername" placeholder="username" dir="ltr" maxlength="30">
+                </div>
+                <div class="form-hint" id="usernameHint">فقط حروف انگلیسی، عدد و _ (۳ تا ۳۰ کاراکتر)</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">بیوگرافی</label>
+                <textarea class="form-textarea" id="inputBio" placeholder="یه توضیح کوتاه درباره خودت..."></textarea>
+                <div class="form-hint" id="bioHint">حداکثر ۱۵۰ کاراکتر</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">لینک تصویر پروفایل</label>
+                <input type="url" class="form-input" id="inputProfile" placeholder="https://cdn.imgurl.ir/uploads/xxxx.png" dir="ltr">
+                <div class="form-hint" id="profileHint">فقط لینک از imgurl.ir با پسوند png / jpg / webp</div>
+            </div>
+
+            <button class="save-profile-btn" id="saveProfileBtn">
+                <i class="bi bi-check2-circle"></i>
+                <span>ذخیره تغییرات</span>
+            </button>
+        </div>
+
+        <!-- بخش ظاهر -->
+        <div class="settings-section">
+            <div class="section-header">
+                <div class="section-header-icon"><i class="bi bi-palette"></i></div>
+                <div class="section-header-text">
+                    <div class="section-header-title">ظاهر برنامه</div>
+                    <div class="section-header-subtitle">حالت نمایش رو انتخاب کن</div>
+                </div>
+            </div>
+
+            <div class="theme-options">
+                <div class="theme-option theme-option-light" data-theme-val="light">
+                    <div class="theme-option-icon"><i class="bi bi-sun-fill"></i></div>
+                    <div class="theme-option-label">روشن</div>
+                </div>
+                <div class="theme-option theme-option-dark" data-theme-val="dark">
+                    <div class="theme-option-icon"><i class="bi bi-moon-stars-fill"></i></div>
+                    <div class="theme-option-label">تاریک</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش نشان‌ها -->
+        <div class="settings-section">
+            <div class="section-header">
+                <div class="section-header-icon"><i class="bi bi-award"></i></div>
+                <div class="section-header-text">
+                    <div class="section-header-title">نشان‌های شما</div>
+                    <div class="section-header-subtitle">افتخارات و اشتراک‌های فعال</div>
+                </div>
+            </div>
+            <div id="badgesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <!-- بخش درباره -->
+        <div class="settings-section">
+            <div class="section-header">
+                <div class="section-header-icon"><i class="bi bi-info-circle"></i></div>
+                <div class="section-header-text">
+                    <div class="section-header-title">درباره توئیتا</div>
+                    <div class="section-header-subtitle">دسترسی سریع</div>
+                </div>
+            </div>
+
+            <div class="list-item" onclick="window.location.href='../getPremium/index.html'">
+                <div class="list-item-icon"><i class="bi bi-gem"></i></div>
+                <div class="list-item-content">
+                    <div class="list-item-title">اشتراک پریمیوم</div>
+                    <div class="list-item-subtitle">نشان پریمیوم و امکانات ویژه</div>
+                </div>
+                <i class="bi bi-chevron-left list-item-arrow"></i>
+            </div>
+
+            <div class="list-item" id="contactSupportBtn">
+                <div class="list-item-icon"><i class="bi bi-headset"></i></div>
+                <div class="list-item-content">
+                    <div class="list-item-title">تماس با پشتیبانی</div>
+                    <div class="list-item-subtitle">سوال یا مشکلی داری؟ بهمون بگو</div>
+                </div>
+                <i class="bi bi-chevron-left list-item-arrow"></i>
+            </div>
+
+            <div class="list-item" id="aboutUsBtn">
+                <div class="list-item-icon"><i class="bi bi-heart"></i></div>
+                <div class="list-item-content">
+                    <div class="list-item-title">درباره ما</div>
+                    <div class="list-item-subtitle">داستان توئیتا</div>
+                </div>
+                <i class="bi bi-chevron-left list-item-arrow"></i>
+            </div>
+        </div>
+
+        <!-- بخش قوانین -->
+        <div class="settings-section">
+            <div class="section-header">
+                <div class="section-header-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="section-header-text">
+                    <div class="section-header-title">قوانین و مقررات</div>
+                    <div class="section-header-subtitle">لطفاً با دقت مطالعه کنید</div>
+                </div>
+            </div>
+
+            <div class="rules-block">
+                <div class="rule-item">
+                    <div class="rule-num">۱</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-chat-dots"></i> احترام به همه</div>
+                        <div class="rule-text">توهین، تمسخر، فحاشی، آزار و اذیت و هرگونه بی‌احترامی به دیگر کاربران، <strong>به شدت ممنوع</strong> است. توئیتا خانه‌ی همه‌ست و باید برای همه محیطی امن باشه.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۲</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-flag"></i> محتوای غیرمجاز</div>
+                        <div class="rule-text">ارسال هرگونه محتوای مستهجن، خشونت‌آمیز، خلاف عرف، خلاف قوانین جمهوری اسلامی ایران و محتوای توهین‌آمیز به مقدسات، <strong>ممنوع</strong> است و باعث مسدودی دائمی حساب کاربری می‌شه.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۳</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-shield-exclamation"></i> محتوای سیاسی</div>
+                        <div class="rule-text">بحث و تبادل نظر درباره‌ی مسائل سیاسی داخلی و خارجی، <strong>در توئیتا جایی نداره</strong>. توئیتا برای سرگرمی و دل‌خوشی ساخته شده، نه برای دعواهای سیاسی.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۴</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-megaphone"></i> تبلیغات و اسپم</div>
+                        <div class="rule-text">ارسال تبلیغات ناخواسته، لینک‌های ناشناس، دعوت به کانال‌های غیرمرتبط و هرگونه اسپم، <strong>ممنوع</strong> است. این کار باعث مسدودی حساب می‌شه.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۵</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-person-check"></i> یک حساب برای هر نفر</div>
+                        <div class="rule-text">ساخت حساب‌های متعدد با هویت جعلی برای دور زدن محدودیت‌ها یا اخلال در سیستم، <strong>ممنوع</strong> است و همه‌ی حساب‌های مرتبط مسدود می‌شن.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۶</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-c-code"></i> حفاظت از کدها</div>
+                        <div class="rule-text">تلاش برای دسترسی غیرمجاز به کدها، پایگاه داده یا سیستم‌های توئیتا، <strong>ممنوع</strong> است و پیگرد قانونی دارد.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۷</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-c-circle"></i> مالکیت معنوی</div>
+                        <div class="rule-text">استفاده از محتوای دیگران بدون اجازه و ذکر منبع، <strong>ممنوع</strong> است. هر توئیتی که می‌ذاری، مسئولیتش با خودته.</div>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-num">۸</div>
+                    <div class="rule-content">
+                        <div class="rule-title"><i class="bi bi-gavel"></i> گزارش تخلف</div>
+                        <div class="rule-text">اگه محتوای خلاف قوانین دیدی، از دکمه‌ی «گزارش» زیر هر توئیت استفاده کن. تیم ما همه‌ی گزارش‌ها رو <strong>جدی بررسی می‌کنه</strong>.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-acceptance">
+                <div class="rules-acceptance-icon"><i class="bi bi-patch-check-fill"></i></div>
+                <div class="rules-acceptance-text">
+                    <strong>استفاده از توئیتا به منزله پذیرش کامل قوانین و مقررات است.</strong>
+                    ما این قوانین رو برای حفظ محیطی سالم و امن برای همه نوشتیم، نه برای محدود کردن شما. توئیتا خونه‌ی همه‌ی ماست، پس بیایم با احترام و مهربونی ازش مراقبت کنیم. ❤️
+                    <br><br>
+                    <span style="font-size: 10.5px; color: var(--text-light); font-weight: 500;">تیم توئیتا حق تغییر یا بروزرسانی قوانین رو در هر زمان برای خودش محفوظ می‌دونه. تغییرات از طریق کانال رسمی اطلاع‌رسانی می‌شن.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش خروج -->
+        <div class="settings-section">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>خروج از برنامه</span>
+            </button>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard/index.html" class="nav-item">
+            <i class="bi bi-house-door-fill"></i>
+            <span>داشبورد</span>
+        </a>
+        <a href="../explore/index.html" class="nav-item">
+            <i class="bi bi-compass"></i>
+            <span>اکسپلور</span>
+        </a>
+        <a href="../search/index.html" class="nav-item">
+            <i class="bi bi-search"></i>
+            <span>جستجو</span>
+        </a>
+        <a href="../profile/index.html" class="nav-item">
+            <i class="bi bi-person"></i>
+            <span>پروفایل</span>
+        </a>
+        <a href="./index.html" class="nav-item active">
+            <i class="bi bi-gear"></i>
+            <span>تنظیمات</span>
+        </a>
+    </nav>
+
+    <script>
+        (function() {
+            'use strict';
+
+            var API_URL = 'https://script.google.com/macros/s/AKfycbw56D6FqM20sIUp6acJKmWqWymR0qEbglwOjQZQemhIqX0PP3dDsvX1118tL4vGsEKyyw/exec';
+            var webApp = window.Eitaa && window.Eitaa.WebApp;
+
+            var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
+            var USERNAME_REGEX = /^[a-zA-Z0-9_]{3,30}$/;
+
+            var currentUser = null;
+            var userProfile = null;
+            var currentTheme = 'light';
+            var isUsernameAvailable = false;
+            var usernameCheckTimer = null;
+
+            var inputName = document.getElementById('inputName');
+            var inputUsername = document.getElementById('inputUsername');
+            var inputBio = document.getElementById('inputBio');
+            var inputProfile = document.getElementById('inputProfile');
+            var usernameHint = document.getElementById('usernameHint');
+            var profileHint = document.getElementById('profileHint');
+            var bioHint = document.getElementById('bioHint');
+            var saveProfileBtn = document.getElementById('saveProfileBtn');
+            var previewAvatar = document.getElementById('previewAvatar');
+            var previewName = document.getElementById('previewName');
+            var previewUsername = document.getElementById('previewUsername');
+            var previewBadges = document.getElementById('previewBadges');
+            var badgesList = document.getElementById('badgesList');
+
+            function showToast(msg, type) {
+                var container = document.getElementById('toastContainer');
+                var toast = document.createElement('div');
+                toast.className = 'toast' + (type ? ' ' + type : '');
+                var icon = 'bi-exclamation-triangle-fill';
+                if (type === 'success') icon = 'bi-check-circle-fill';
+                else if (type === 'info') icon = 'bi-info-circle-fill';
+                toast.innerHTML = '<i class="bi ' + icon + '"></i><span>' + msg + '</span>';
+                container.appendChild(toast);
+                setTimeout(function() { toast.remove(); }, 4000);
+            }
+
+            function applyTheme(theme) {
+                currentTheme = theme;
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('tweitaa_theme', theme);
+                document.querySelectorAll('.theme-option').forEach(function(el) {
+                    if (el.dataset.themeVal === theme) el.classList.add('active');
+                    else el.classList.remove('active');
+                });
+            }
+
+            function renderBadges(str) {
+                if (!str) return '';
+                var badges = String(str).split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+                var html = '';
+                badges.forEach(function(b) {
+                    if (b === 'official') html += '<img src="../images/blueTic.png" class="badge-icon" alt="">';
+                    else if (b === 'premium') html += '<img src="../images/premium.png" class="badge-icon" alt="">';
+                    else if (b === 'supporter') html += '<img src="../images/tweitaaYar.png" class="badge-icon" alt="">';
+                });
+                return html;
+            }
+
+            async function apiCall(action, params) {
+                try {
+                    var payload = { action: action, params: params || {} };
+                    var r = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    return await r.json();
+                } catch(e) {
+                    return { ok: false, error: 'network' };
+                }
+            }
+
+            function loadUserData() {
+                if (!userProfile) return;
+                var fullName = ((userProfile.first_name || '') + ' ' + (userProfile.last_name || '')).trim();
+                inputName.value = fullName;
+                inputUsername.value = userProfile.username || '';
+                inputBio.value = userProfile.bio || '';
+                inputProfile.value = userProfile.profile_image || '';
+
+                previewName.textContent = fullName || 'کاربر';
+                previewUsername.textContent = '@' + (userProfile.username || 'user');
+                previewBadges.innerHTML = renderBadges(userProfile.badges || '');
+
+                if (userProfile.profile_image) {
+                    previewAvatar.innerHTML = '<img src="' + userProfile.profile_image + '" alt="">';
+                }
+
+                if (userProfile.username) {
+                    isUsernameAvailable = true;
+                    usernameHint.textContent = '✓ نام کاربری فعلی شماست';
+                    usernameHint.className = 'form-hint success';
+                }
+
+                renderBadgesList(userProfile.badges || '');
+            }
+
+            function renderBadgesList(badgesStr) {
+                var badges = String(badgesStr || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+                
+                if (badges.length === 0) {
+                    badgesList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-light);font-size:12px;">هنوز نشان خاصی نداری. با خرید پریمیوم اولین نشانت رو بگیر!</div>';
+                    return;
+                }
+
+                var badgeInfo = {
+                    'official': { img: '../images/blueTic.png', title: 'نشان رسمی', sub: 'از کاربران رسمی توئیتا هستی', color: '#3b82f6' },
+                    'premium': { img: '../images/premium.png', title: 'نشان پریمیوم', sub: 'جزو کاربران پریمیوم توئیتا هستی', color: '#fbbf24' },
+                    'supporter': { img: '../images/tweitaaYar.png', title: 'نشان توئیتا یار', sub: 'از کاربران وفادار توئیتا هستی', color: '#ec4899' }
+                };
+
+                badgesList.innerHTML = badges.map(function(b) {
+                    var info = badgeInfo[b];
+                    if (!info) return '';
+                    return '<div class="list-item" style="cursor:default;">' +
+                        '<div class="list-item-icon" style="background: linear-gradient(135deg, ' + info.color + '30, ' + info.color + '10);">' +
+                            '<img src="' + info.img + '" style="width:22px;height:22px;object-fit:contain;">' +
+                        '</div>' +
+                        '<div class="list-item-content">' +
+                            '<div class="list-item-title">' + info.title + '</div>' +
+                            '<div class="list-item-subtitle">' + info.sub + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function checkUsername(val) {
+                if (!val) {
+                    isUsernameAvailable = false;
+                    usernameHint.textContent = 'فقط حروف انگلیسی، عدد و _ (۳ تا ۳۰ کاراکتر)';
+                    usernameHint.className = 'form-hint';
+                    return;
+                }
+                if (!USERNAME_REGEX.test(val)) {
+                    isUsernameAvailable = false;
+                    usernameHint.textContent = 'نام کاربری نامعتبر است';
+                    usernameHint.className = 'form-hint error';
+                    return;
+                }
+                if (userProfile && val === userProfile.username) {
+                    isUsernameAvailable = true;
+                    usernameHint.textContent = '✓ نام کاربری فعلی شماست';
+                    usernameHint.className = 'form-hint success';
+                    return;
+                }
+                usernameHint.textContent = 'در حال بررسی...';
+                usernameHint.className = 'form-hint';
+                if (usernameCheckTimer) clearTimeout(usernameCheckTimer);
+                usernameCheckTimer = setTimeout(async function() {
+                    var res = await apiCall('checkUsernameAvailability', {
+                        username: val,
+                        current_eitaa_id: currentUser.id
+                    });
+                    if (res && res.ok && res.data) {
+                        if (res.data.available) {
+                            isUsernameAvailable = true;
+                            usernameHint.textContent = '✓ این نام کاربری آزاد است';
+                            usernameHint.className = 'form-hint success';
+                        } else {
+                            isUsernameAvailable = false;
+                            usernameHint.textContent = '✗ این نام کاربری قبلاً انتخاب شده';
+                            usernameHint.className = 'form-hint error';
+                        }
+                    }
+                }, 600);
+            }
+
+            inputUsername.addEventListener('input', function() {
+                checkUsername(inputUsername.value.trim());
+            });
+
+            inputBio.addEventListener('input', function() {
+                var len = inputBio.value.length;
+                bioHint.textContent = len + ' / 150';
+                if (len > 150) {
+                    bioHint.className = 'form-hint error';
+                } else {
+                    bioHint.className = 'form-hint';
+                }
+            });
+
+            inputProfile.addEventListener('input', function() {
+                var v = inputProfile.value.trim();
+                if (!v) {
+                    profileHint.textContent = 'فقط لینک از imgurl.ir با پسوند png / jpg / webp';
+                    profileHint.className = 'form-hint';
+                    return;
+                }
+                if (IMGURL_REGEX.test(v)) {
+                    profileHint.textContent = '✓ لینک معتبر است';
+                    profileHint.className = 'form-hint success';
+                    previewAvatar.innerHTML = '<img src="' + v + '" alt="" onerror="this.parentNode.innerHTML=\'<i class=\\\'bi bi-person-fill\\\'></i>\'">';
+                } else {
+                    profileHint.textContent = 'لینک نامعتبر است (باید با https://cdn.imgurl.ir/ شروع بشه)';
+                    profileHint.className = 'form-hint error';
+                }
+            });
+
+            document.querySelectorAll('.theme-option').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    applyTheme(el.dataset.themeVal);
+                    showToast('تم تغییر کرد', 'success');
+                });
+            });
+
+            saveProfileBtn.addEventListener('click', async function() {
+                var name = inputName.value.trim();
+                var uname = inputUsername.value.trim();
+                var bio = inputBio.value.trim();
+                var profileUrl = inputProfile.value.trim();
+
+                if (!name) { showToast('نام نمایشی را وارد کنید'); return; }
+                if (!uname) { showToast('نام کاربری را وارد کنید'); return; }
+                if (!USERNAME_REGEX.test(uname)) { showToast('نام کاربری نامعتبر است'); return; }
+                if (!isUsernameAvailable) { showToast('نام کاربری در دسترس نیست'); return; }
+                if (bio.length > 150) { showToast('بیوگرافی حداکثر ۱۵۰ کاراکتر'); return; }
+                if (profileUrl && !IMGURL_REGEX.test(profileUrl)) { showToast('لینک عکس نامعتبر است'); return; }
+
+                saveProfileBtn.disabled = true;
+                saveProfileBtn.innerHTML = '<span class="mini-spinner"></span><span>در حال ذخیره...</span>';
+
+                var res = await apiCall('updateUserProfile', {
+                    eitaa_id: currentUser.id,
+                    first_name: name,
+                    username: uname,
+                    bio: bio,
+                    profile_image: profileUrl || undefined
+                });
+
+                saveProfileBtn.disabled = false;
+                saveProfileBtn.innerHTML = '<i class="bi bi-check2-circle"></i><span>ذخیره تغییرات</span>';
+
+                if (res && res.ok) {
+                    showToast('تغییرات با موفقیت ذخیره شد', 'success');
+                    if (userProfile) {
+                        userProfile.first_name = name;
+                        userProfile.username = uname;
+                        userProfile.bio = bio;
+                        if (profileUrl) userProfile.profile_image = profileUrl;
+                        loadUserData();
+                    }
+                } else {
+                    showToast('خطا در ذخیره تغییرات');
+                }
+            });
+
+            document.getElementById('contactSupportBtn').addEventListener('click', function() {
+                if (webApp && webApp.openEitaaLink) {
+                    webApp.openEitaaLink('https://eitaa.com/Amirmahdi_code');
+                } else {
+                    showToast('پشتیبانی: @Amirmahdi_code', 'info');
+                }
+            });
+
+            document.getElementById('aboutUsBtn').addEventListener('click', function() {
+                showToast('توئیتا - جایی برای سرگرمی و دلخوشی ❤️', 'info');
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('آیا می‌خواهی از برنامه خارج بشی؟')) {
+                    if (webApp && webApp.close) {
+                        webApp.close();
+                    } else {
+                        window.location.href = '../index.html';
+                    }
+                }
+            });
+
+            async function init() {
+                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
+                applyTheme(savedTheme);
+
+                if (webApp) {
+                    try {
+                        webApp.ready();
+                        webApp.expand();
+                        if (webApp.requestFullscreen) webApp.requestFullscreen();
+                        if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
+                    } catch(e) {}
+                }
+
+                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
+                    ? webApp.initDataUnsafe.user : null;
+
+                if (!currentUser || !currentUser.id) {
+                    window.location.href = '../index.html';
+                    return;
+                }
+
+                var res = await apiCall('getUserProfile', { eitaa_id: currentUser.id });
+                if (res && res.ok && res.data) {
+                    userProfile = res.data;
+                    loadUserData();
+                } else {
+                    showToast('خطا در بارگذاری پروفایل');
+                }
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
