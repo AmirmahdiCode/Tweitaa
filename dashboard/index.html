@@ -6,7 +6,7 @@
     <title>توئیتا - داشبورد</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
     <style>
         @font-face {
             font-family: 'Kamva';
@@ -457,6 +457,13 @@
         .trend-card-name .badge-icon { width: 11px; height: 11px; }
         .suggest-name .badge-icon { width: 10px; height: 10px; }
 
+        .badge-icon-clickable {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .badge-icon-clickable:hover { transform: scale(1.2); }
+        .badge-icon-clickable:active { transform: scale(0.9); }
+
         .mini-spinner {
             width: 14px;
             height: 14px;
@@ -620,13 +627,6 @@
             font-size: 12px;
             color: var(--text-light);
         }
-        .feed-end {
-            text-align: center;
-            padding: 20px;
-            font-size: 11px;
-            color: var(--text-light);
-            font-weight: 700;
-        }
 
         .fab-create {
             position: fixed;
@@ -739,6 +739,10 @@
             animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
+        .toast.info { 
+            background: linear-gradient(135deg, #3b82f6, #2563eb); 
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); 
+        }
         @keyframes toastIn {
             from { opacity: 0; transform: translateY(-20px) scale(0.9); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1065,17 +1069,22 @@
 
         #shareCardWrapper {
             position: fixed;
-            top: -9999px;
-            left: -9999px;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0;
+            pointer-events: none;
         }
         .share-card {
             width: 380px;
-            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
             border-radius: 20px;
             padding: 24px;
             direction: rtl;
             font-family: 'Kamva', Tahoma, sans-serif;
+            box-sizing: border-box;
         }
+        .share-card * { box-sizing: border-box; }
         .share-card-header {
             display: flex;
             align-items: center;
@@ -1103,6 +1112,7 @@
             gap: 4px;
             flex-wrap: wrap;
         }
+        .share-card-name img { width: 14px; height: 14px; object-fit: contain; }
         .share-card-meta {
             font-size: 11px;
             color: #9ca3af;
@@ -1121,14 +1131,14 @@
             width: 100%;
             border-radius: 12px;
             margin-bottom: 16px;
+            display: block;
         }
         .share-card-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding-top: 14px;
-            border-top: 1px solid #e0e0e0;
-            direction: ltr;
+            border-top: 1px solid #e5e7eb;
         }
         .share-card-stats {
             display: flex;
@@ -1136,6 +1146,7 @@
             font-size: 11px;
             color: #6b7280;
             font-weight: 700;
+            direction: ltr;
         }
         .share-card-stats span { display: flex; align-items: center; gap: 4px; }
         .share-card-stats i { color: #f97316; }
@@ -1196,7 +1207,6 @@
         <div class="feed-loading" id="feedLoading" style="display:none;">
             <div class="mini-spinner"></div><span>در حال دریافت...</span>
         </div>
-        <div class="feed-end" id="feedEnd" style="display:none;">به پایان رسید 🎉</div>
     </main>
 
     <button class="fab-create" id="fabCreate" aria-label="توئیت جدید">
@@ -1297,7 +1307,6 @@
             var suggestScroll = document.getElementById('suggestScroll');
             var feedList = document.getElementById('feedList');
             var feedLoading = document.getElementById('feedLoading');
-            var feedEnd = document.getElementById('feedEnd');
             var fabCreate = document.getElementById('fabCreate');
             var topProgressFill = document.getElementById('topProgressFill');
             var tweetModal = document.getElementById('tweetModal');
@@ -1340,8 +1349,10 @@
             function showToast(msg, type) {
                 var container = document.getElementById('toastContainer');
                 var toast = document.createElement('div');
-                toast.className = 'toast' + (type === 'success' ? ' success' : '');
-                var icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+                toast.className = 'toast' + (type ? ' ' + type : '');
+                var icon = 'bi-exclamation-triangle-fill';
+                if (type === 'success') icon = 'bi-check-circle-fill';
+                else if (type === 'info') icon = 'bi-info-circle-fill';
                 toast.innerHTML = '<i class="bi ' + icon + '"></i><span>' + msg + '</span>';
                 container.appendChild(toast);
                 setTimeout(function() { toast.remove(); }, 4000);
@@ -1373,11 +1384,25 @@
                 var badges = String(badgesStr).split(',').map(function(s) { return s.trim(); }).filter(Boolean);
                 var html = '';
                 badges.forEach(function(b) {
-                    if (b === 'official') html += '<img src="../images/blueTic.png" class="badge-icon" alt="official">';
-                    else if (b === 'premium') html += '<img src="../images/premium.png" class="badge-icon" alt="premium">';
-                    else if (b === 'supporter') html += '<img src="../images/tweitaaYar.png" class="badge-icon" alt="supporter">';
+                    var src = '', alt = '';
+                    if (b === 'official') { src = '../images/blueTic.png'; alt = 'official'; }
+                    else if (b === 'premium') { src = '../images/premium.png'; alt = 'premium'; }
+                    else if (b === 'supporter') { src = '../images/tweitaaYar.png'; alt = 'supporter'; }
+                    else return;
+                    html += '<img src="' + src + '" class="badge-icon badge-icon-clickable" data-badge="' + b + '" alt="' + alt + '">';
                 });
                 return html;
+            }
+
+            function showBadgeInfo(badgeType) {
+                var messages = {
+                    'official': 'یعنی از کاربران رسمی توئیتا هست 🙃',
+                    'supporter': 'یعنی از کاربران وفادار توئیتا هست 🥰',
+                    'premium': 'یعنی جزو کاربران پریمیوم توئیتا هست 💫'
+                };
+                if (messages[badgeType]) {
+                    showToast(messages[badgeType], 'info');
+                }
             }
 
             async function apiCall(action, params) {
@@ -1549,13 +1574,11 @@
                 if (res && res.ok && res.data && Array.isArray(res.data.tweets)) {
                     if (res.data.tweets.length === 0 && feedOffset === 0) {
                         feedList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی وجود ندارد</p></div>';
-                        feedEnd.style.display = 'none';
                     } else {
                         var html = res.data.tweets.map(renderTweetCard).join('');
                         feedList.insertAdjacentHTML('beforeend', html);
                         feedOffset = res.data.next_offset;
                         hasMoreFeed = res.data.has_more;
-                        if (!hasMoreFeed) feedEnd.style.display = 'block';
                     }
                 } else {
                     showToast('خطا در بارگذاری فید');
@@ -1680,7 +1703,7 @@
             }
 
             function getShareUrl(tweetId) {
-                return 'https://eitaa.com/tweitaa_app/?startapp=' + tweetId;
+                return 'https://eitaa.com/tweitaa_app/comment?id=' + encodeURIComponent(tweetId) + '&btn=' + encodeURIComponent('مشاهده👀');
             }
 
             function buildShareCard(tweet) {
@@ -1688,10 +1711,10 @@
                 var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (tweet.is_user_tweet ? 'کاربر' : tweet.channel_id);
                 var username = owner.username || (tweet.is_user_tweet ? 'user' : tweet.channel_id);
                 var avatar = owner.profile_image
-                    ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">'
+                    ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="" crossorigin="anonymous">'
                     : '<i class="bi bi-person-fill" style="font-size:22px;color:#9ca3af;"></i>';
                 var badgesHtml = renderBadges(owner.badges || (tweet.is_official_channel ? 'official' : ''));
-                var imageHtml = tweet.image_link ? '<img class="share-card-image" src="' + escapeHtml(tweet.image_link) + '" alt="">' : '';
+                var imageHtml = tweet.image_link ? '<img class="share-card-image" src="' + escapeHtml(tweet.image_link) + '" alt="" crossorigin="anonymous">' : '';
                 
                 return '<div class="share-card">' +
                     '<div class="share-card-header">' +
@@ -1732,34 +1755,26 @@
                 try {
                     shareCardWrapper.innerHTML = buildShareCard(tweet);
                     var card = shareCardWrapper.querySelector('.share-card');
-                    
-                    var images = card.querySelectorAll('img');
-                    await Promise.all(Array.from(images).map(function(img) {
-                        return new Promise(function(resolve) {
-                            if (img.complete) resolve();
-                            else {
-                                img.onload = resolve;
-                                img.onerror = resolve;
-                            }
-                        });
-                    }));
 
-                    var canvas = await html2canvas(card, {
-                        scale: 2,
-                        backgroundColor: null,
-                        useCORS: true,
-                        allowTaint: true,
-                        logging: false
+                    await new Promise(function(resolve) { setTimeout(resolve, 300); });
+
+                    var dataUrl = await htmlToImage.toPng(card, {
+                        quality: 1,
+                        pixelRatio: 2,
+                        backgroundColor: '#ffffff',
+                        cacheBust: false
                     });
 
                     var link = document.createElement('a');
                     link.download = 'tweitaa-' + shareTweetId + '.png';
-                    link.href = canvas.toDataURL('image/png');
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
                     link.click();
+                    document.body.removeChild(link);
 
                     showToast('تصویر ذخیره شد', 'success');
                 } catch (err) {
-                    console.error(err);
+                    console.error('Download error:', err);
                     showToast('خطا در ساخت تصویر');
                 }
 
@@ -1872,9 +1887,12 @@
 
                 currentOpenTweet = t;
 
-                renderTweetModal(t, null);
+                renderTweetModal(t);
 
-                apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
+                apiCall('incrementView', { 
+                    message_number: tweetId, 
+                    eitaa_id: String(currentUser.id)
+                }).then(function(vres) {
                     if (vres && vres.ok && vres.data) {
                         t.views = vres.data.views;
                         var viewSpan = modalBody.querySelector('.tweet-actions .view-btn span');
@@ -1887,7 +1905,7 @@
                 renderComments(comments);
             }
 
-            function renderTweetModal(t, comments) {
+            function renderTweetModal(t) {
                 var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
                 var owner = t.owner || {};
@@ -1969,6 +1987,12 @@
                     btn.addEventListener('click', function(e) {
                         e.stopPropagation();
                         openCommentMenu(btn, btn.dataset.commentId, btn.dataset.messageId);
+                    });
+                });
+
+                list.querySelectorAll('[data-profile]').forEach(function(el) {
+                    el.addEventListener('click', function(e) {
+                        goToProfile(e, el.dataset.profile);
                     });
                 });
             }
@@ -2125,6 +2149,13 @@
                     }
                 }
 
+                var badgeEl = e.target.closest('.badge-icon-clickable');
+                if (badgeEl) {
+                    e.stopPropagation();
+                    showBadgeInfo(badgeEl.dataset.badge);
+                    return;
+                }
+
                 var likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
 
@@ -2142,8 +2173,23 @@
             });
 
             trendingScroll.addEventListener('click', function(e) {
+                var badgeEl = e.target.closest('.badge-icon-clickable');
+                if (badgeEl) {
+                    e.stopPropagation();
+                    showBadgeInfo(badgeEl.dataset.badge);
+                    return;
+                }
                 var card = e.target.closest('.trend-card');
                 if (card) openTweetModal(card.dataset.id);
+            });
+
+            suggestScroll.addEventListener('click', function(e) {
+                var badgeEl = e.target.closest('.badge-icon-clickable');
+                if (badgeEl) {
+                    e.stopPropagation();
+                    showBadgeInfo(badgeEl.dataset.badge);
+                    return;
+                }
             });
 
             modalCloseBtn.addEventListener('click', closeModal);
@@ -2213,7 +2259,7 @@
                         if (currentOpenTweet) openTweetModal(savedId);
                     }
                 } else if (res && res.error === 'content_rejected') {
-                    showToast('متن شما شامل محتوای مجاز است. لطفاً بازنویسی کنید.');
+                    showToast('متن شما شامل محتوای غیرمجاز است. لطفاً بازنویسی کنید.');
                 } else {
                     showToast('خطا در ثبت. دوباره تلاش کنید.');
                 }
