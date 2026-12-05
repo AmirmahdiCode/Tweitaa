@@ -612,7 +612,6 @@
 
     <main class="main-container">
 
-        <!-- بخش پروفایل -->
         <div class="settings-section">
             <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-person-badge"></i></div>
@@ -649,7 +648,7 @@
 
             <div class="form-group">
                 <label class="form-label">بیوگرافی</label>
-                <textarea class="form-textarea" id="inputBio" placeholder="یه توضیح کوتاه درباره خودت..."></textarea>
+                <textarea class="form-textarea" id="inputBio" placeholder="یه توضیح کوتاه درباره خودت..." maxlength="150"></textarea>
                 <div class="form-hint" id="bioHint">حداکثر ۱۵۰ کاراکتر</div>
             </div>
 
@@ -665,7 +664,6 @@
             </button>
         </div>
 
-        <!-- بخش ظاهر -->
         <div class="settings-section">
             <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-palette"></i></div>
@@ -687,7 +685,6 @@
             </div>
         </div>
 
-        <!-- بخش نشان‌ها -->
         <div class="settings-section">
             <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-award"></i></div>
@@ -699,7 +696,6 @@
             <div id="badgesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
         </div>
 
-        <!-- بخش درباره -->
         <div class="settings-section">
             <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-info-circle"></i></div>
@@ -737,7 +733,6 @@
             </div>
         </div>
 
-        <!-- بخش قوانین -->
         <div class="settings-section">
             <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-shield-check"></i></div>
@@ -751,8 +746,8 @@
                 <div class="rule-item">
                     <div class="rule-num">۱</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-chat-dots"></i> احترام به همه</div>
-                        <div class="rule-text">توهین، تمسخر، فحاشی، آزار و اذیت و هرگونه بی‌احترامی به دیگر کاربران، <strong>به شدت ممنوع</strong> است. توئیتا خانه‌ی همه‌ست و باید برای همه محیطی امن باشه.</div>
+                        <div class="rule-title"><i class="bi bi-chat-dots"></i> احترام به کاربران</div>
+                        <div class="rule-text">توهین، تمسخر، فحاشی، آزار و اذیت و هرگونه بی‌احترامی به دیگر کاربران، <strong>ممنوع</strong> است. توئیتا محیطی برای تعامل سالم و محترمانه میان کاربران فراهم می‌کند.</div>
                     </div>
                 </div>
 
@@ -760,55 +755,47 @@
                     <div class="rule-num">۲</div>
                     <div class="rule-content">
                         <div class="rule-title"><i class="bi bi-flag"></i> محتوای غیرمجاز</div>
-                        <div class="rule-text">ارسال هرگونه محتوای مستهجن، خشونت‌آمیز، خلاف عرف، خلاف قوانین جمهوری اسلامی ایران و محتوای توهین‌آمیز به مقدسات، <strong>ممنوع</strong> است و باعث مسدودی دائمی حساب کاربری می‌شه.</div>
+                        <div class="rule-text">انتشار هرگونه محتوای مستهجن، خشونت‌آمیز، مغایر با عرف، خلاف قوانین جمهوری اسلامی ایران و محتوای توهین‌آمیز به مقدسات، <strong>ممنوع</strong> است و موجب مسدودی دائمی حساب کاربری خواهد شد.</div>
                     </div>
                 </div>
 
                 <div class="rule-item">
                     <div class="rule-num">۳</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-shield-exclamation"></i> محتوای سیاسی</div>
-                        <div class="rule-text">بحث و تبادل نظر درباره‌ی مسائل سیاسی داخلی و خارجی، <strong>در توئیتا جایی نداره</strong>. توئیتا برای سرگرمی و دل‌خوشی ساخته شده، نه برای دعواهای سیاسی.</div>
+                        <div class="rule-title"><i class="bi bi-megaphone"></i> تبلیغات و اسپم</div>
+                        <div class="rule-text">ارسال تبلیغات ناخواسته، لینک‌های ناشناس، دعوت به کانال‌های غیرمرتبط و هرگونه اسپم، <strong>ممنوع</strong> است. این اقدام موجب مسدودی حساب کاربری می‌شود.</div>
                     </div>
                 </div>
 
                 <div class="rule-item">
                     <div class="rule-num">۴</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-megaphone"></i> تبلیغات و اسپم</div>
-                        <div class="rule-text">ارسال تبلیغات ناخواسته، لینک‌های ناشناس، دعوت به کانال‌های غیرمرتبط و هرگونه اسپم، <strong>ممنوع</strong> است. این کار باعث مسدودی حساب می‌شه.</div>
+                        <div class="rule-title"><i class="bi bi-person-check"></i> یکتایی حساب کاربری</div>
+                        <div class="rule-text">ساخت حساب‌های متعدد با هویت جعلی به منظور دور زدن محدودیت‌ها یا اخلال در سیستم، <strong>ممنوع</strong> است و تمامی حساب‌های مرتبط مسدود خواهند شد.</div>
                     </div>
                 </div>
 
                 <div class="rule-item">
                     <div class="rule-num">۵</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-person-check"></i> یک حساب برای هر نفر</div>
-                        <div class="rule-text">ساخت حساب‌های متعدد با هویت جعلی برای دور زدن محدودیت‌ها یا اخلال در سیستم، <strong>ممنوع</strong> است و همه‌ی حساب‌های مرتبط مسدود می‌شن.</div>
+                        <div class="rule-title"><i class="bi bi-code-slash"></i> حفاظت از کدها و سیستم</div>
+                        <div class="rule-text">تلاش برای دسترسی غیرمجاز به کدها، پایگاه داده یا سیستم‌های توئیتا، <strong>ممنوع</strong> است و مشمول پیگرد قانونی خواهد بود.</div>
                     </div>
                 </div>
 
                 <div class="rule-item">
                     <div class="rule-num">۶</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-c-code"></i> حفاظت از کدها</div>
-                        <div class="rule-text">تلاش برای دسترسی غیرمجاز به کدها، پایگاه داده یا سیستم‌های توئیتا، <strong>ممنوع</strong> است و پیگرد قانونی دارد.</div>
+                        <div class="rule-title"><i class="bi bi-c-circle"></i> مالکیت معنوی</div>
+                        <div class="rule-text">استفاده از محتوای دیگران بدون اجازه و ذکر منبع، <strong>ممنوع</strong> است. مسئولیت هر توئیت منتشرشده بر عهده‌ی کاربر است.</div>
                     </div>
                 </div>
 
                 <div class="rule-item">
                     <div class="rule-num">۷</div>
                     <div class="rule-content">
-                        <div class="rule-title"><i class="bi bi-c-circle"></i> مالکیت معنوی</div>
-                        <div class="rule-text">استفاده از محتوای دیگران بدون اجازه و ذکر منبع، <strong>ممنوع</strong> است. هر توئیتی که می‌ذاری، مسئولیتش با خودته.</div>
-                    </div>
-                </div>
-
-                <div class="rule-item">
-                    <div class="rule-num">۸</div>
-                    <div class="rule-content">
                         <div class="rule-title"><i class="bi bi-gavel"></i> گزارش تخلف</div>
-                        <div class="rule-text">اگه محتوای خلاف قوانین دیدی، از دکمه‌ی «گزارش» زیر هر توئیت استفاده کن. تیم ما همه‌ی گزارش‌ها رو <strong>جدی بررسی می‌کنه</strong>.</div>
+                        <div class="rule-text">در صورت مشاهده‌ی محتوای خلاف قوانین، از گزینه‌ی «گزارش» ذیل هر توئیت استفاده نمایید. تیم پشتیبانی تمامی گزارش‌ها را <strong>به‌صورت جدی بررسی می‌کند</strong>.</div>
                     </div>
                 </div>
             </div>
@@ -816,15 +803,14 @@
             <div class="rules-acceptance">
                 <div class="rules-acceptance-icon"><i class="bi bi-patch-check-fill"></i></div>
                 <div class="rules-acceptance-text">
-                    <strong>استفاده از توئیتا به منزله پذیرش کامل قوانین و مقررات است.</strong>
-                    ما این قوانین رو برای حفظ محیطی سالم و امن برای همه نوشتیم، نه برای محدود کردن شما. توئیتا خونه‌ی همه‌ی ماست، پس بیایم با احترام و مهربونی ازش مراقبت کنیم. ❤️
+                    <strong>استفاده از توئیتا به منزله‌ی پذیرش کامل قوانین و مقررات است.</strong>
+                    این قوانین به منظور حفظ محیطی سالم، امن و محترمانه برای تمامی کاربران تدوین شده‌اند. توئیتا متعلق به همه‌ی کاربران است و رعایت این اصول، مسئولیت مشترک ماست.
                     <br><br>
-                    <span style="font-size: 10.5px; color: var(--text-light); font-weight: 500;">تیم توئیتا حق تغییر یا بروزرسانی قوانین رو در هر زمان برای خودش محفوظ می‌دونه. تغییرات از طریق کانال رسمی اطلاع‌رسانی می‌شن.</span>
+                    <span style="font-size: 10.5px; color: var(--text-light); font-weight: 500;">تیم توئیتا حق تغییر یا بروزرسانی قوانین را در هر زمان برای خود محفوظ می‌داند. تغییرات از طریق کانال رسمی اطلاع‌رسانی خواهند شد.</span>
                 </div>
             </div>
         </div>
 
-        <!-- بخش خروج -->
         <div class="settings-section">
             <button class="logout-btn" id="logoutBtn">
                 <i class="bi bi-box-arrow-right"></i>
@@ -1054,7 +1040,7 @@
                 if (IMGURL_REGEX.test(v)) {
                     profileHint.textContent = '✓ لینک معتبر است';
                     profileHint.className = 'form-hint success';
-                    previewAvatar.innerHTML = '<img src="' + v + '" alt="" onerror="this.parentNode.innerHTML=\'<i class=\\\'bi bi-person-fill\\\'></i>\'">';
+                    previewAvatar.innerHTML = '<img src="' + v + '" alt="">';
                 } else {
                     profileHint.textContent = 'لینک نامعتبر است (باید با https://cdn.imgurl.ir/ شروع بشه)';
                     profileHint.className = 'form-hint error';
@@ -1118,7 +1104,7 @@
             });
 
             document.getElementById('aboutUsBtn').addEventListener('click', function() {
-                showToast('توئیتا - جایی برای سرگرمی و دلخوشی ❤️', 'info');
+                showToast('توئیتا - جایی برای سرگرمی و دلخوشی', 'info');
             });
 
             document.getElementById('logoutBtn').addEventListener('click', function() {
