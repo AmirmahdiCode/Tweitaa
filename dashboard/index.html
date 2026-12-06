@@ -33,6 +33,7 @@
             --border: 1px solid rgba(0, 0, 0, 0.08);
             --success: #10b981;
             --danger: #ef4444;
+            --link-color: #3b82f6;
             --premium-gold: #ffb700;
             --premium-gold-dark: #cc9200;
             --font: 'Kamva', Tahoma, sans-serif;
@@ -47,6 +48,7 @@
             --text-light: #64748b;
             --card-bg: #1e293b;
             --border: 1px solid rgba(255, 255, 255, 0.08);
+            --link-color: #60a5fa;
         }
 
         * {
@@ -573,6 +575,15 @@
             white-space: pre-wrap;
             word-wrap: break-word;
         }
+        .tweet-text a.tweet-link {
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+            word-break: break-all;
+        }
+        .tweet-text a.tweet-link:active { opacity: 0.7; }
+
         .tweet-image {
             width: 100%;
             max-height: 400px;
@@ -929,6 +940,13 @@
             white-space: pre-wrap;
             word-wrap: break-word;
         }
+        .comment-text a.tweet-link {
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+            word-break: break-all;
+        }
         .comment-menu-btn {
             width: 24px;
             height: 24px;
@@ -1120,23 +1138,23 @@
     </button>
 
     <nav class="bottom-nav">
-        <a href="./index.html" class="nav-item active">
+        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item active">
             <i class="bi bi-house-door-fill"></i>
             <span>داشبورد</span>
         </a>
-        <a href="../explore/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item">
             <i class="bi bi-compass"></i>
             <span>اکسپلور</span>
         </a>
-        <a href="../search/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item">
             <i class="bi bi-search"></i>
             <span>جستجو</span>
         </a>
-        <a href="../profile/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item">
             <i class="bi bi-person"></i>
             <span>پروفایل</span>
         </a>
-        <a href="../settings/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item">
             <i class="bi bi-gear"></i>
             <span>تنظیمات</span>
         </a>
@@ -1159,7 +1177,7 @@
                 <button class="modal-close" id="composeCloseBtn"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="modal-body">
-                <textarea class="compose-input" id="composeInput" placeholder="چی تو ذهنته؟" maxlength="500"></textarea>
+                <textarea class="compose-input" id="composeInput" placeholder="چی تو ذهنت��؟" maxlength="500"></textarea>
                 <div class="compose-counter" id="composeCounter">0 / 500</div>
                 <button class="compose-submit-btn" id="composeSubmitBtn">ثبت توئیت</button>
             </div>
@@ -1242,6 +1260,98 @@
             var composeTweetId = null;
             var shareTweetId = null;
             var tweetsCache = {};
+
+            function navigateTo(page) {
+                var routes = {
+                    'dashboard': './index.html',
+                    'explore': '../explore/index.html',
+                    'search': '../search/index.html',
+                    'profile': '../profile/index.html',
+                    'settings': '../settings/index.html',
+                    'premium': '../getPremium/index.html'
+                };
+                if (routes[page]) {
+                    window.location.href = routes[page];
+                }
+            }
+
+            function openEitaaLink(url) {
+                if (webApp && webApp.openEitaaLink) {
+                    webApp.openEitaaLink(url);
+                } else {
+                    window.open(url, '_blank');
+                }
+            }
+
+            function handleInternalLink(path) {
+                if (!path) return;
+                var cleanPath = path.replace(/^\/+|\/+$/g, '');
+                if (!cleanPath) { navigateTo('dashboard'); return; }
+                
+                var routes = {
+                    'dashboard': './index.html',
+                    'explore': '../explore/index.html',
+                    'search': '../search/index.html',
+                    'profile': '../profile/index.html',
+                    'settings': '../settings/index.html',
+                    'getPremium': '../getPremium/index.html'
+                };
+                
+                var query = '';
+                var qIndex = cleanPath.indexOf('?');
+                if (qIndex > -1) {
+                    query = cleanPath.substring(qIndex);
+                    cleanPath = cleanPath.substring(0, qIndex);
+                }
+                
+                if (routes[cleanPath]) {
+                    window.location.href = routes[cleanPath] + query;
+                    return;
+                }
+                
+                if (cleanPath.indexOf('comment') === 0) {
+                    window.location.href = '../dashboard/index.html' + query;
+                    return;
+                }
+                
+                if (cleanPath.indexOf('profile/') === 0) {
+                    window.location.href = '../profile/index.html' + query;
+                    return;
+                }
+                
+                window.location.href = '../index.html';
+            }
+
+            function handleLinkClick(href) {
+                if (!href) return;
+                
+                var lowerHref = href.toLowerCase();
+                
+                if (lowerHref.indexOf('eitaa.com/tweitaa_app/') > -1) {
+                    var after = href.substring(href.indexOf('tweitaa_app/') + 'tweitaa_app/'.length);
+                    handleInternalLink(after);
+                    return;
+                }
+                
+                if (lowerHref.indexOf('eitaa.com') > -1) {
+                    openEitaaLink(href);
+                    return;
+                }
+                
+                window.open(href, '_blank');
+            }
+
+            function linkifyText(text) {
+                if (!text) return '';
+                var escaped = escapeHtml(text);
+                
+                var urlRegex = /(https?:\/\/(?:www\.)?(?:eitaa\.com(?:\.ir|\.org)?|[a-z0-9\-]+\.(?:ir|org))(?:\/[^\s<>"']*)?)/gi;
+                
+                return escaped.replace(urlRegex, function(match) {
+                    var cleanUrl = match.replace(/[.,;:!?]+$/, '');
+                    return '<a class="tweet-link" href="javascript:void(0)" onclick="handleLinkClick(\'' + cleanUrl.replace(/'/g, "\\'") + '\'); return false;">' + cleanUrl + '</a>';
+                });
+            }
 
             function showProgress() { topProgressFill.style.width = '70%'; }
             function finishProgress() {
@@ -1354,7 +1464,7 @@
                         '</div>' +
                         '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
                     '</div>' +
-                    '<div class="tweet-text">' + escapeHtml(t.text) + '</div>' +
+                    '<div class="tweet-text">' + linkifyText(t.text) + '</div>' +
                     imageHtml +
                     '<div class="tweet-actions">' +
                         '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
@@ -1388,7 +1498,7 @@
                                 '<div class="trend-card-avatar">' + avatar + '</div>' +
                                 '<div class="trend-card-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
                             '</div>' +
-                            '<div class="trend-card-text">' + escapeHtml(t.text) + '</div>' +
+                            '<div class="trend-card-text">' + linkifyText(t.text) + '</div>' +
                             '<div class="trend-card-stats">' +
                                 '<span><i class="bi bi-heart-fill"></i> ' + (t.likes_count || 0) + '</span>' +
                                 '<span><i class="bi bi-chat-fill"></i> ' + (t.comments_count || 0) + '</span>' +
@@ -1620,7 +1730,7 @@
                 });
             }
 
-            function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+            function wrapTextCtx(ctx, text, x, y, maxWidth, lineHeight) {
                 var lines = [];
                 var paragraphs = String(text).split('\n');
                 for (var p = 0; p < paragraphs.length; p++) {
@@ -1630,25 +1740,21 @@
                         var testLine = line + words[n] + ' ';
                         var metrics = ctx.measureText(testLine);
                         if (metrics.width > maxWidth && n > 0) {
-                            lines.push(line);
+                            lines.push(line.trim());
                             line = words[n] + ' ';
                         } else {
                             line = testLine;
                         }
                     }
-                    lines.push(line);
-                }
-                if (maxLines && lines.length > maxLines) {
-                    lines = lines.slice(0, maxLines);
-                    lines[maxLines - 1] = lines[maxLines - 1].substring(0, lines[maxLines - 1].length - 3) + '...';
+                    if (line.trim()) lines.push(line.trim());
                 }
                 for (var i = 0; i < lines.length; i++) {
-                    ctx.fillText(lines[i].trim(), x, y + (i * lineHeight));
+                    ctx.fillText(lines[i], x, y + (i * lineHeight));
                 }
                 return lines.length;
             }
 
-            function roundRect(ctx, x, y, w, h, r) {
+            function roundRectCtx(ctx, x, y, w, h, r) {
                 ctx.beginPath();
                 ctx.moveTo(x + r, y);
                 ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -1678,11 +1784,9 @@
                     var owner = tweet.owner || {};
                     var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (tweet.is_user_tweet ? 'کاربر' : tweet.channel_id);
                     var username = owner.username || (tweet.is_user_tweet ? 'user' : tweet.channel_id);
-                    var avatarSrc = owner.profile_image || '';
-                    var tweetImgSrc = tweet.image_link || '';
 
-                    var avatarImg = await loadImage(avatarSrc);
-                    var tweetImg = await loadImage(tweetImgSrc);
+                    var avatarImg = await loadImage(owner.profile_image || '');
+                    var tweetImg = await loadImage(tweet.image_link || '');
                     var logoImg = await loadImage('../images/logo.png');
 
                     var W = 760;
@@ -1750,7 +1854,6 @@
                         ctx.fill();
                     }
 
-                    var textX = padding + 80;
                     ctx.textAlign = 'right';
                     ctx.fillStyle = '#1f2937';
                     ctx.font = 'bold 26px ' + fontFamily;
@@ -1772,7 +1875,7 @@
 
                     if (tweetImg) {
                         ctx.save();
-                        roundRect(ctx, padding, currentY, imgWidth, imgHeight, 16);
+                        roundRectCtx(ctx, padding, currentY, imgWidth, imgHeight, 16);
                         ctx.clip();
                         ctx.drawImage(tweetImg, padding, currentY, imgWidth, imgHeight);
                         ctx.restore();
@@ -1973,7 +2076,7 @@
                             '</div>' +
                             '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' +
                         '</div>' +
-                        '<div class="tweet-text">' + escapeHtml(t.text) + '</div>' +
+                        '<div class="tweet-text">' + linkifyText(t.text) + '</div>' +
                         imageHtml +
                         '<div class="tweet-actions">' +
                             '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
@@ -2020,7 +2123,7 @@
                                     '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
                                     (cIsOwn ? '<button class="comment-menu-btn" data-comment-id="' + escapeHtml(c.comment_id) + '" data-message-id="' + escapeHtml(c.message_number) + '"><i class="bi bi-three-dots"></i></button>' : '') +
                                 '</div>' +
-                                '<div class="comment-text">' + escapeHtml(c.text) + '</div>' +
+                                '<div class="comment-text">' + linkifyText(c.text) + '</div>' +
                             '</div>' +
                         '</div>';
                     }).join('');
@@ -2179,16 +2282,19 @@
             }
 
             premiumBanner.addEventListener('click', function() {
-                window.location.href = '../getPremium/index.html';
+                navigateTo('premium');
             });
 
             feedList.addEventListener('click', function(e) {
+                var link = e.target.closest('.tweet-link');
+                if (link) return;
+
                 var profileEl = e.target.closest('[data-profile]');
                 if (profileEl) {
                     e.stopPropagation();
-                    var link = profileEl.dataset.profile;
-                    if (link && link !== '#') {
-                        window.location.href = link;
+                    var link2 = profileEl.dataset.profile;
+                    if (link2 && link2 !== '#') {
+                        window.location.href = link2;
                         return;
                     }
                 }
@@ -2217,6 +2323,9 @@
             });
 
             trendingScroll.addEventListener('click', function(e) {
+                var link = e.target.closest('.tweet-link');
+                if (link) return;
+
                 var badgeEl = e.target.closest('.badge-icon-clickable');
                 if (badgeEl) {
                     e.stopPropagation();
@@ -2356,6 +2465,9 @@
             }
 
             fabCreate.addEventListener('click', openCreateTweetModal);
+
+            window.navigateTo = navigateTo;
+            window.handleLinkClick = handleLinkClick;
 
             init();
         })();
