@@ -132,7 +132,7 @@
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            padding: 24px 20px 200px;
+            padding: 60px 20px 200px;
             text-align: center;
             max-width: 500px;
             margin: 0 auto;
@@ -277,10 +277,7 @@
             -webkit-overflow-scrolling: touch;
         }
         .suggest-scroll::-webkit-scrollbar { height: 4px; }
-        .suggest-scroll::-webkit-scrollbar-thumb {
-            background: var(--primary-light);
-            border-radius: 10px;
-        }
+        .suggest-scroll::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
         .suggest-item {
             display: flex;
             flex-direction: column;
@@ -330,12 +327,7 @@
             justify-content: center;
             gap: 2px;
         }
-        .suggest-name .blue-tick {
-            width: 11px;
-            height: 11px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
+        .suggest-name .blue-tick { width: 11px; height: 11px; object-fit: contain; }
         .suggest-username {
             font-size: 9.5px;
             color: var(--text-light);
@@ -497,6 +489,16 @@
         }
         .error-title { font-size: 18px; font-weight: 800; color: var(--dark); }
         .error-desc { font-size: 13px; color: var(--text-light); line-height: 1.8; }
+
+        .mini-spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
@@ -533,9 +535,7 @@
                     <span class="username-prefix">@</span>
                     <input type="text" class="form-input" id="inputUsername" placeholder="username" dir="ltr" maxlength="30">
                 </div>
-                <div class="form-hint" id="usernameHint">
-                    فقط حروف انگلیسی، عدد و _ (بین ۳ تا ۳۰ کاراکتر)
-                </div>
+                <div class="form-hint" id="usernameHint">فقط حروف انگلیسی، عدد و _ (بین ۳ تا ۳۰ کاراکتر)</div>
             </div>
 
             <div class="form-group">
@@ -548,7 +548,7 @@
                     </button>
                 </div>
                 <div class="form-hint" id="profileHint">
-                    فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود. هنگام آپلود، حتماً گزینه‌ی «دائمی» را انتخاب کنید.
+                    فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود.
                 </div>
             </div>
 
@@ -584,7 +584,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbwf7TwH6ZW7JmStY4B8wezDsiaY1H4cRhhe6D7QpYhdKCDigrZ6XDGPCa18C5a2ZODXlg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbw56D6FqM20sIUp6acJKmWqWymR0qEbglwOjQZQemhIqX0PP3dDsvX1118tL4vGsEKyyw/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
@@ -612,6 +612,7 @@
             var currentTheme = 'light';
             var usernameCheckTimer = null;
             var isUsernameAvailable = false;
+            var startAppParam = '';
 
             function setProgress(percent, label) {
                 progressFill.style.width = percent + '%';
@@ -644,6 +645,22 @@
                 localStorage.setItem('tweitaa_theme', theme);
             }
 
+            function getStartParam() {
+                var param = '';
+                try {
+                    if (webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param) {
+                        param = String(webApp.initDataUnsafe.start_param);
+                    }
+                } catch(e) {}
+                if (!param) {
+                    try {
+                        var urlParams = new URLSearchParams(window.location.search);
+                        param = urlParams.get('startapp') || urlParams.get('tweet') || urlParams.get('id') || '';
+                    } catch(e) {}
+                }
+                return String(param).trim();
+            }
+
             function isValidProfileUrl(url) {
                 if (!url) return true;
                 return IMGURL_REGEX.test(url);
@@ -655,6 +672,14 @@
 
             function openImgurlSite() {
                 window.location.href = 'https://imgurl.ir/';
+            }
+
+            function goToDashboard() {
+                var url = 'dashboard/index.html';
+                if (startAppParam) {
+                    url += '?tweet=' + encodeURIComponent(startAppParam);
+                }
+                window.location.href = url;
             }
 
             function renderSuggestions() {
@@ -674,7 +699,7 @@
                         ? user.first_name
                         : ((user.first_name || '') + ' ' + (user.last_name || '')).trim() || 'کاربر';
                     var blueTick = user.is_official
-                        ? '<img src="images/bluetic.png" class="blue-tick" alt="official">'
+                        ? '<img src="images/blueTic.png" class="blue-tick" alt="official">'
                         : '';
                     div.innerHTML =
                         '<div class="suggest-check"><i class="bi bi-check-lg"></i></div>' +
@@ -710,109 +735,6 @@
                     return { ok: false, error: 'network' };
                 }
             }
-
-            async function init() {
-                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
-                applyTheme(savedTheme);
-
-                if (webApp) {
-                    try {
-                        webApp.ready();
-                        webApp.expand();
-                        if (webApp.requestFullscreen) webApp.requestFullscreen();
-                        if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
-                    } catch(e) {}
-                }
-
-                setProgress(10, 'در حال دریافت اطلاعات از ایتا...');
-
-                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
-                    ? webApp.initDataUnsafe.user
-                    : null;
-
-                if (!currentUser || !currentUser.id) {
-                    showError('ورود از ایتا', 'لطفاً این برنامک را از داخل ایتا باز کنید');
-                    return;
-                }
-
-                setProgress(40, 'در حال بررسی وضعیت حساب...');
-
-                var checkResult = await apiCall('registerOrLoginUser', {
-                    user: {
-                        id: currentUser.id,
-                        first_name: currentUser.first_name || '',
-                        last_name: currentUser.last_name || '',
-                        username: currentUser.username || ''
-                    }
-                });
-
-                if (!checkResult || !checkResult.ok) {
-                    showError('خطا در احراز هویت', 'مشکلی در تأیید هویت پیش آمد. لطفاً دوباره تلاش کنید.');
-                    return;
-                }
-
-                if (checkResult.data && checkResult.data.new_user === false && checkResult.data.is_profile_complete === true) {
-                    setProgress(100, 'در حال ورود...');
-                    setTimeout(function() {
-                        window.location.href = 'dashboard/index.html';
-                    }, 500);
-                    return;
-                }
-
-                setProgress(60, 'در حال آماده‌سازی پیشنهادها...');
-
-                var suggestResult = await apiCall('getRandomSuggestions', {});
-                if (suggestResult && suggestResult.ok && Array.isArray(suggestResult.data)) {
-                    suggestedUsers = suggestResult.data;
-                }
-                renderSuggestions();
-
-                var profResult = await apiCall('getUserProfile', { eitaa_id: currentUser.id });
-                if (profResult && profResult.ok && profResult.data) {
-                    if (profResult.data.first_name) {
-                        inputName.value = (profResult.data.first_name + ' ' + (profResult.data.last_name || '')).trim();
-                    }
-                    if (profResult.data.username) {
-                        inputUsername.value = profResult.data.username;
-                        checkUsername(profResult.data.username);
-                    }
-                    if (profResult.data.profile_image) {
-                        inputProfile.value = profResult.data.profile_image;
-                        inputProfile.dispatchEvent(new Event('input'));
-                    }
-                }
-
-                setProgress(100, 'آماده ثبت‌نام');
-                loadingState.style.display = 'none';
-                registerState.classList.add('show');
-                footerLoading.classList.add('hide');
-                footerRegister.classList.add('show');
-            }
-
-            document.getElementById('btnUploadImg').addEventListener('click', openImgurlSite);
-
-            inputProfile.addEventListener('input', function() {
-                var v = inputProfile.value.trim();
-                if (!v) {
-                    inputProfile.classList.remove('invalid', 'valid');
-                    profileHint.classList.remove('error', 'success');
-                    profileHint.textContent = 'فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود. هنگام آپلود، حتماً گزینه‌ی «دائمی» را انتخاب کنید.';
-                    return;
-                }
-                if (!isValidProfileUrl(v)) {
-                    inputProfile.classList.add('invalid');
-                    inputProfile.classList.remove('valid');
-                    profileHint.classList.add('error');
-                    profileHint.classList.remove('success');
-                    profileHint.textContent = 'لینک نامعتبر است. باید با https://cdn.imgurl.ir/ شروع و به png/jpg/webp ختم شود.';
-                } else {
-                    inputProfile.classList.remove('invalid');
-                    inputProfile.classList.add('valid');
-                    profileHint.classList.remove('error');
-                    profileHint.classList.add('success');
-                    profileHint.textContent = '✓ لینک معتبر است.';
-                }
-            });
 
             function checkUsername(val) {
                 if (!val) {
@@ -866,6 +788,31 @@
                 checkUsername(inputUsername.value.trim());
             });
 
+            inputProfile.addEventListener('input', function() {
+                var v = inputProfile.value.trim();
+                if (!v) {
+                    inputProfile.classList.remove('invalid', 'valid');
+                    profileHint.classList.remove('error', 'success');
+                    profileHint.textContent = 'فقط لینک از سایت imgurl.ir با پسوند png / jpg / webp پذیرفته می‌شود.';
+                    return;
+                }
+                if (!isValidProfileUrl(v)) {
+                    inputProfile.classList.add('invalid');
+                    inputProfile.classList.remove('valid');
+                    profileHint.classList.add('error');
+                    profileHint.classList.remove('success');
+                    profileHint.textContent = 'لینک نامعتبر است. باید با https://cdn.imgurl.ir/ شروع و به png/jpg/webp ختم شود.';
+                } else {
+                    inputProfile.classList.remove('invalid');
+                    inputProfile.classList.add('valid');
+                    profileHint.classList.remove('error');
+                    profileHint.classList.add('success');
+                    profileHint.textContent = '✓ لینک معتبر است.';
+                }
+            });
+
+            document.getElementById('btnUploadImg').addEventListener('click', openImgurlSite);
+
             submitBtn.addEventListener('click', async function() {
                 var name = inputName.value.trim();
                 if (!name) {
@@ -894,7 +841,7 @@
                 }
 
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span class="mini-spinner white"></span><span>در حال ثبت‌نام...</span>';
+                submitBtn.innerHTML = '<span class="mini-spinner"></span><span>در حال ثبت‌نام...</span>';
 
                 var updateResult = await apiCall('updateUserProfile', {
                     eitaa_id: currentUser.id,
@@ -919,9 +866,89 @@
 
                 setProgress(100, 'در حال ورود...');
                 setTimeout(function() {
-                    window.location.href = 'dashboard/index.html';
+                    goToDashboard();
                 }, 500);
             });
+
+            async function init() {
+                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
+                applyTheme(savedTheme);
+
+                if (webApp) {
+                    try {
+                        webApp.ready();
+                        webApp.expand();
+                        if (webApp.requestFullscreen) webApp.requestFullscreen();
+                        if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
+                    } catch(e) {}
+                }
+
+                startAppParam = getStartParam();
+
+                setProgress(10, 'در حال دریافت اطلاعات از ایتا...');
+
+                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
+                    ? webApp.initDataUnsafe.user
+                    : null;
+
+                if (!currentUser || !currentUser.id) {
+                    showError('ورود از ایتا', 'لطفاً این برنامک را از داخل ایتا باز کنید');
+                    return;
+                }
+
+                setProgress(40, 'در حال بررسی وضعیت حساب...');
+
+                var checkResult = await apiCall('registerOrLoginUser', {
+                    user: {
+                        id: currentUser.id,
+                        first_name: currentUser.first_name || '',
+                        last_name: currentUser.last_name || '',
+                        username: currentUser.username || ''
+                    }
+                });
+
+                if (!checkResult || !checkResult.ok) {
+                    showError('خطا در احراز هویت', 'مشکلی در تأیید هویت پیش آمد. لطفاً دوباره تلاش کنید.');
+                    return;
+                }
+
+                if (checkResult.data && checkResult.data.new_user === false && checkResult.data.is_profile_complete === true) {
+                    setProgress(100, 'در حال ورود...');
+                    setTimeout(function() {
+                        goToDashboard();
+                    }, 500);
+                    return;
+                }
+
+                setProgress(60, 'در حال آماده‌سازی پیشنهادها...');
+
+                var suggestResult = await apiCall('getRandomSuggestions', {});
+                if (suggestResult && suggestResult.ok && Array.isArray(suggestResult.data)) {
+                    suggestedUsers = suggestResult.data;
+                }
+                renderSuggestions();
+
+                var profResult = await apiCall('getUserProfile', { eitaa_id: currentUser.id });
+                if (profResult && profResult.ok && profResult.data) {
+                    if (profResult.data.first_name) {
+                        inputName.value = (profResult.data.first_name + ' ' + (profResult.data.last_name || '')).trim();
+                    }
+                    if (profResult.data.username) {
+                        inputUsername.value = profResult.data.username;
+                        checkUsername(profResult.data.username);
+                    }
+                    if (profResult.data.profile_image) {
+                        inputProfile.value = profResult.data.profile_image;
+                        inputProfile.dispatchEvent(new Event('input'));
+                    }
+                }
+
+                setProgress(100, 'آماده ثبت‌نام');
+                loadingState.style.display = 'none';
+                registerState.classList.add('show');
+                footerLoading.classList.add('hide');
+                footerRegister.classList.add('show');
+            }
 
             init();
         })();
