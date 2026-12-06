@@ -685,6 +685,231 @@
         .modal-close:hover { background: var(--bg2); transform: rotate(90deg); }
         .modal-body { flex: 1; overflow-y: auto; padding: 16px 18px; }
 
+        .modal-tweet-full .tweet-head { margin-bottom: 12px; }
+        .modal-tweet-full .tweet-avatar { width: 46px; height: 46px; font-size: 20px; }
+        .modal-tweet-full .tweet-name-row { font-size: 14px; }
+        .modal-tweet-full .tweet-meta { font-size: 11px; }
+        .modal-tweet-full .tweet-text { font-size: 14px; line-height: 1.9; margin: 12px 0; }
+        .modal-tweet-full .tweet-image { max-height: 500px; }
+
+        .comments-section {
+            margin-top: 20px;
+            border-top: 1px solid var(--bg3);
+            padding-top: 16px;
+        }
+        .comments-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comments-title i { color: var(--primary); }
+
+        .comment-input-wrap {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .comment-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 12px;
+            background: var(--bg2);
+            color: var(--text);
+            outline: none;
+            resize: none;
+            max-height: 100px;
+            min-height: 40px;
+            transition: all 0.2s ease;
+        }
+        .comment-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+        .comment-send-btn {
+            padding: 0 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .comment-send-btn:active { transform: scale(0.95); }
+        .comment-send-btn:disabled { opacity: 0.6; cursor: wait; }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bg3);
+            animation: commentIn 0.3s ease;
+        }
+        @keyframes commentIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .comment-item:last-child { border-bottom: none; }
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-light);
+            flex-shrink: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .comment-body { flex: 1; min-width: 0; }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .comment-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+        .comment-name:hover { text-decoration: underline; }
+        .comment-time {
+            font-size: 9.5px;
+            color: var(--text-light);
+        }
+        .comment-text {
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--text);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .comment-text a.tweet-link {
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+            word-break: break-all;
+        }
+        .comment-menu-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: auto;
+        }
+        .comment-menu-btn:active { background: var(--bg3); }
+
+        .dropdown-menu {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            min-width: 150px;
+            z-index: 5000;
+            overflow: hidden;
+            animation: dropIn 0.2s ease;
+            direction: rtl;
+        }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            width: 100%;
+            text-align: right;
+        }
+        .dropdown-item:hover { background: var(--bg2); }
+        .dropdown-item:active { background: var(--bg3); }
+        .dropdown-item i { font-size: 15px; color: var(--text-light); }
+        .dropdown-item.danger { color: var(--danger); }
+        .dropdown-item.danger i { color: var(--danger); }
+        .dropdown-item.danger:hover { background: rgba(239, 68, 68, 0.1); }
+
+        .compose-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 14px;
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            background: var(--bg2);
+            color: var(--text);
+            outline: none;
+            resize: vertical;
+            line-height: 1.8;
+            transition: all 0.2s ease;
+        }
+        .compose-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+        .compose-counter {
+            text-align: left;
+            font-size: 10px;
+            color: var(--text-light);
+            margin-top: 6px;
+            margin-bottom: 12px;
+            direction: ltr;
+        }
+        .compose-submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+        .compose-submit-btn:active { transform: scale(0.98); }
+        .compose-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
         .user-list-item {
             display: flex;
             align-items: center;
@@ -823,52 +1048,6 @@
             gap: 8px;
         }
         .profile-view-more-btn:active { transform: scale(0.98); }
-
-        .compose-input {
-            width: 100%;
-            min-height: 150px;
-            padding: 14px;
-            border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 13px;
-            background: var(--bg2);
-            color: var(--text);
-            outline: none;
-            resize: vertical;
-            line-height: 1.8;
-            transition: all 0.2s ease;
-        }
-        .compose-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
-        .compose-counter {
-            text-align: left;
-            font-size: 10px;
-            color: var(--text-light);
-            margin-top: 6px;
-            margin-bottom: 12px;
-            direction: ltr;
-        }
-        .compose-submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 46px;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-        }
-        .compose-submit-btn:active { transform: scale(0.98); }
-        .compose-submit-btn:disabled { opacity: 0.6; cursor: wait; }
     </style>
 </head>
 <body>
@@ -976,6 +1155,16 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="tweetModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">توئیت</div>
+                <button class="modal-close" id="tweetModalCloseBtn"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body" id="tweetModalBody"></div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="composeModal">
         <div class="modal-box" style="max-height:90vh;">
             <div class="modal-header">
@@ -1019,6 +1208,9 @@
             var usersListTitle = document.getElementById('usersListTitle');
             var usersListBody = document.getElementById('usersListBody');
             var usersListCloseBtn = document.getElementById('usersListCloseBtn');
+            var tweetModal = document.getElementById('tweetModal');
+            var tweetModalBody = document.getElementById('tweetModalBody');
+            var tweetModalCloseBtn = document.getElementById('tweetModalCloseBtn');
             var composeModal = document.getElementById('composeModal');
             var composeInput = document.getElementById('composeInput');
             var composeCounter = document.getElementById('composeCounter');
@@ -1031,6 +1223,9 @@
             var targetUserId = null;
             var isOwnProfile = true;
             var allUsersCache = [];
+            var tweetsCache = {};
+            var currentOpenTweet = null;
+            var dropdownEl = null;
 
             function navigateTo(page) {
                 var routes = {
@@ -1172,7 +1367,12 @@
                 }
             }
 
+            function cacheTweet(t) {
+                if (t && t.message_number) tweetsCache[t.message_number] = t;
+            }
+
             function renderTweetCard(t) {
+                cacheTweet(t);
                 var owner = t.owner || userProfile || {};
                 var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : 'کاربر';
                 var username = owner.username || 'user';
@@ -1181,10 +1381,7 @@
                     : '<i class="bi bi-person-fill"></i>';
                 var badgesHtml = renderBadges(owner.badges || '');
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
-                var likedByMe = false;
-                if (t.likes && currentUser) {
-                    likedByMe = false;
-                }
+                var likedByMe = t.liked_by_me || false;
                 var likedClass = likedByMe ? ' liked' : '';
                 var heartIcon = likedByMe ? 'bi-heart-fill' : 'bi-heart';
 
@@ -1197,6 +1394,7 @@
                             '</div>' +
                             '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
                         '</div>' +
+                        '<button class="tweet-menu-btn" data-id="' + escapeHtml(t.message_number) + '"><i class="bi bi-three-dots-vertical"></i></button>' +
                     '</div>' +
                     '<div class="tweet-text">' + linkifyText(t.text) + '</div>' +
                     imageHtml +
@@ -1207,7 +1405,7 @@
                         '<button class="tweet-action-btn">' +
                             '<i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span>' +
                         '</button>' +
-                        '<button class="tweet-action-btn">' +
+                        '<button class="tweet-action-btn view-btn">' +
                             '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
                         '</button>' +
                     '</div>' +
@@ -1237,12 +1435,252 @@
                         btn.classList.remove('liked');
                         iconEl.className = 'bi bi-heart';
                     }
+                    if (tweetsCache[id]) {
+                        tweetsCache[id].liked_by_me = res.data.liked;
+                        tweetsCache[id].likes_count = res.data.likes_count;
+                    }
                 } else {
                     if (wasLiked) { btn.classList.add('liked'); iconEl.className = 'bi bi-heart-fill'; }
                     else { btn.classList.remove('liked'); iconEl.className = 'bi bi-heart'; }
                     countEl.textContent = oldCount;
                     showToast('خطا در لایک');
                 }
+            }
+
+            function closeDropdown() {
+                if (dropdownEl && dropdownEl.parentNode) dropdownEl.parentNode.removeChild(dropdownEl);
+                dropdownEl = null;
+            }
+
+            function openTweetMenu(btn, tweetId) {
+                if (btn._menuOpen) return;
+                btn._menuOpen = true;
+                setTimeout(function() { btn._menuOpen = false; }, 300);
+
+                closeDropdown();
+                var rect = btn.getBoundingClientRect();
+                var menu = document.createElement('div');
+                menu.className = 'dropdown-menu';
+
+                var isOwn = String(targetUserId) === String(currentUser.id);
+                var items = [];
+                if (isOwn) {
+                    items.push({ icon: 'bi-pencil', text: 'ویرایش', action: 'edit' });
+                    items.push({ icon: 'bi-trash', text: 'حذف', action: 'delete', danger: true });
+                } else {
+                    items.push({ icon: 'bi-flag', text: 'گزارش', action: 'report', danger: true });
+                }
+
+                menu.innerHTML = items.map(function(it) {
+                    return '<button class="dropdown-item' + (it.danger ? ' danger' : '') + '" data-action="' + it.action + '">' +
+                        '<i class="bi ' + it.icon + '"></i>' + it.text +
+                    '</button>';
+                }).join('');
+
+                document.body.appendChild(menu);
+                dropdownEl = menu;
+
+                var menuWidth = 160;
+                var top = rect.bottom + window.scrollY + 4;
+                var left = rect.left + window.scrollX;
+                if (left + menuWidth > window.innerWidth - 10) left = window.innerWidth - menuWidth - 10;
+                menu.style.top = top + 'px';
+                menu.style.left = left + 'px';
+
+                menu.querySelectorAll('.dropdown-item').forEach(function(item) {
+                    item.addEventListener('click', function(ev) {
+                        ev.stopPropagation();
+                        var action = item.dataset.action;
+                        closeDropdown();
+                        if (action === 'edit') editTweet(tweetId);
+                        else if (action === 'delete') deleteTweet(tweetId);
+                        else if (action === 'report') reportTweet(tweetId);
+                    });
+                });
+
+                setTimeout(function() {
+                    document.addEventListener('click', function onDocClick(e) {
+                        if (dropdownEl && !dropdownEl.contains(e.target)) {
+                            closeDropdown();
+                            document.removeEventListener('click', onDocClick, true);
+                        }
+                    }, true);
+                }, 100);
+            }
+
+            async function deleteTweet(tweetId) {
+                if (!confirm('آیا از حذف این توئیت مطمئن هستید؟')) return;
+                showProgress();
+                var res = await apiCall('deletePost', { message_number: tweetId, eitaa_id: String(currentUser.id) });
+                finishProgress();
+                if (res && res.ok) {
+                    showToast('توئیت حذف شد', 'success');
+                    var card = tweetsList.querySelector('[data-id="' + tweetId + '"]');
+                    if (card) card.remove();
+                    delete tweetsCache[tweetId];
+                    if (tweetModal.classList.contains('show')) closeTweetModal();
+                } else {
+                    showToast('خطا در حذف');
+                }
+            }
+
+            async function editTweet(tweetId) {
+                showProgress();
+                var res = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
+                finishProgress();
+                if (!res || !res.ok || !res.data) { showToast('توئیت پیدا نشد'); return; }
+                composeInput.value = res.data.text || '';
+                composeCounter.textContent = (composeInput.value.length) + ' / 500';
+                composeSubmitBtn.textContent = 'ذخیره تغییرات';
+                composeSubmitBtn.dataset.mode = 'edit';
+                composeSubmitBtn.dataset.id = tweetId;
+                composeModal.classList.add('show');
+            }
+
+            async function reportTweet(tweetId) {
+                var reason = prompt('دلیل گزارش را بنویسید (اختیاری):') || 'نامشخص';
+                showProgress();
+                var res = await apiCall('reportPost', {
+                    eitaa_id: String(currentUser.id),
+                    message_number: tweetId,
+                    reason: reason
+                });
+                finishProgress();
+                if (res && res.ok) showToast('گزارش شما ثبت شد. ممنون!', 'success');
+                else showToast('خطا در ارسال گزارش');
+            }
+
+            async function openTweetModal(tweetId) {
+                if (!tweetId) return;
+                tweetModal.classList.add('show');
+                tweetModalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
+                showProgress();
+
+                var t = tweetsCache[tweetId];
+                if (!t) {
+                    var postRes = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
+                    if (!postRes || !postRes.ok || !postRes.data) {
+                        tweetModalBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>توئیت پیدا نشد</p></div>';
+                        finishProgress();
+                        return;
+                    }
+                    t = postRes.data;
+                    cacheTweet(t);
+                }
+
+                currentOpenTweet = t;
+
+                var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="">' : '';
+                var owner = t.owner || userProfile || {};
+                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : 'کاربر';
+                var username = owner.username || 'user';
+                var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                var badgesHtml = renderBadges(owner.badges || '');
+                var likedClass = t.liked_by_me ? ' liked' : '';
+                var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
+
+                tweetModalBody.innerHTML =
+                    '<div class="modal-tweet-full">' +
+                        '<div class="tweet-head">' +
+                            '<div class="tweet-avatar" onclick="openProfileModalById(\'' + escapeHtml(t.channel_id) + '\')">' + avatar + '</div>' +
+                            '<div class="tweet-info">' +
+                                '<div class="tweet-name-row" onclick="openProfileModalById(\'' + escapeHtml(t.channel_id) + '\')">' +
+                                    '<span class="tweet-display-name">' + escapeHtml(displayName) + '</span>' + badgesHtml +
+                                '</div>' +
+                                '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="tweet-text">' + linkifyText(t.text) + '</div>' +
+                        imageHtml +
+                        '<div class="tweet-actions">' +
+                            '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
+                                '<i class="bi ' + heartIcon + '"></i><span class="like-count">' + (t.likes_count || 0) + '</span>' +
+                            '</button>' +
+                            '<button class="tweet-action-btn"><i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span></button>' +
+                            '<button class="tweet-action-btn view-btn"><i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span></button>' +
+                        '</div>' +
+                        '<div class="comments-section">' +
+                            '<div class="comments-title"><i class="bi bi-chat-dots"></i> کامنت‌ها</div>' +
+                            '<div class="comment-input-wrap">' +
+                                '<textarea class="comment-input" id="commentInput" placeholder="کامنتت رو بنویس..."></textarea>' +
+                                '<button class="comment-send-btn" id="commentSendBtn">ارسال</button>' +
+                            '</div>' +
+                            '<div id="commentsList"><div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div></div>' +
+                        '</div>' +
+                    '</div>';
+
+                finishProgress();
+
+                var likeBtn = tweetModalBody.querySelector('.like-btn');
+                if (likeBtn) likeBtn.addEventListener('click', function() { handleLike(likeBtn); });
+
+                var sendBtn = document.getElementById('commentSendBtn');
+                var input = document.getElementById('commentInput');
+                if (sendBtn && input) sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
+
+                apiCall('incrementView', { message_number: tweetId, eitaa_id: String(currentUser.id) }).then(function(vres) {
+                    if (vres && vres.ok && vres.data) {
+                        t.views = vres.data.views;
+                        var viewSpan = tweetModalBody.querySelector('.view-btn span');
+                        if (viewSpan) viewSpan.textContent = vres.data.views;
+                    }
+                });
+
+                var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
+                var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
+                renderComments(comments);
+            }
+
+            function renderComments(comments) {
+                var list = document.getElementById('commentsList');
+                if (!list) return;
+                var html = comments.length === 0
+                    ? '<div class="empty-state" style="padding:20px;"><i class="bi bi-chat" style="font-size:30px;"></i><p>هنوز کامنتی نیست</p></div>'
+                    : comments.map(function(c) {
+                        var cu = c.user || {};
+                        var cAvatar = cu.profile_image ? '<img src="' + escapeHtml(cu.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                        var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
+                        var cBadges = renderBadges(cu.badges || '');
+                        return '<div class="comment-item">' +
+                            '<div class="comment-avatar" onclick="openProfileModalById(\'' + escapeHtml(c.eitaa_id) + '\')">' + cAvatar + '</div>' +
+                            '<div class="comment-body">' +
+                                '<div class="comment-head">' +
+                                    '<div class="comment-name" onclick="openProfileModalById(\'' + escapeHtml(c.eitaa_id) + '\')">' + escapeHtml(cName) + cBadges + '</div>' +
+                                    '<div class="comment-time">' + timeAgo(c.created_at) + '</div>' +
+                                '</div>' +
+                                '<div class="comment-text">' + linkifyText(c.text) + '</div>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+                list.innerHTML = html;
+            }
+
+            async function sendComment(tweetId, input, btn) {
+                var text = input.value.trim();
+                if (!text) return;
+                btn.disabled = true;
+                btn.innerHTML = '<span class="mini-spinner white"></span>';
+                var res = await apiCall('addComment', {
+                    eitaa_id: String(currentUser.id),
+                    message_number: tweetId,
+                    text: text
+                });
+                btn.disabled = false;
+                btn.textContent = 'ارسال';
+                if (res && res.ok) {
+                    input.value = '';
+                    showToast('کامنت ثبت شد', 'success');
+                    var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
+                    var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
+                    renderComments(comments);
+                } else {
+                    showToast('خطا در ارسال کامنت');
+                }
+            }
+
+            function closeTweetModal() {
+                tweetModal.classList.remove('show');
+                currentOpenTweet = null;
             }
 
             async function loadChannels() {
@@ -1282,16 +1720,13 @@
             async function loadStats() {
                 var res = await apiCall('getRandomSuggestions', {});
                 if (!res || !res.ok || !Array.isArray(res.data)) return;
-                
                 var followers = res.data.filter(function(u) {
                     if (u.type !== 'user') return false;
                     var followStr = u.following || '';
                     if (!followStr) return false;
                     return followStr.split(',').map(function(s) { return s.trim(); }).indexOf(String(targetUserId)) > -1;
                 });
-                
                 followersCount.textContent = followers.length;
-                
                 var myFollowingStr = (userProfile && userProfile.following) || '';
                 var followingList = myFollowingStr ? myFollowingStr.split(',').map(function(s) { return s.trim(); }).filter(Boolean) : [];
                 followingCount.textContent = followingList.length;
@@ -1303,18 +1738,11 @@
                 profileName.textContent = fullName;
                 profileBadges.innerHTML = renderBadges(userProfile.badges || '');
                 profileUsername.textContent = '@' + (userProfile.username || 'user');
-                
                 if (userProfile.bio) {
                     profileBio.textContent = userProfile.bio;
                     profileBio.style.display = 'block';
-                } else {
-                    profileBio.style.display = 'none';
-                }
-                
-                if (userProfile.profile_image) {
-                    profileAvatar.innerHTML = '<img src="' + userProfile.profile_image + '" alt="">';
-                }
-                
+                } else profileBio.style.display = 'none';
+                if (userProfile.profile_image) profileAvatar.innerHTML = '<img src="' + userProfile.profile_image + '" alt="">';
                 if (!isOwnProfile) {
                     fabCreate.style.display = 'none';
                     addChannelBtn.style.display = 'none';
@@ -1323,22 +1751,13 @@
 
             async function openProfileModalById(userId) {
                 if (!userId) return;
-                if (String(userId) === String(currentUser.id)) {
-                    navigateTo('profile');
-                    return;
-                }
-                
+                if (String(userId) === String(currentUser.id)) { navigateTo('profile'); return; }
                 var res = await apiCall('getUserProfile', { eitaa_id: userId });
-                if (!res || !res.ok || !res.data) {
-                    showToast('کاربر پیدا نشد');
-                    return;
-                }
-                
+                if (!res || !res.ok || !res.data) { showToast('کاربر پیدا نشد'); return; }
                 var u = res.data;
                 var fullName = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
                 var avatarHtml = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
                 var badgesHtml = renderBadges(u.badges || '');
-                
                 profileViewBody.innerHTML =
                     '<div class="profile-view-modal">' +
                         '<div class="profile-view-avatar">' + avatarHtml + '</div>' +
@@ -1356,21 +1775,16 @@
                             '</div>' +
                         '</div>' +
                         '<button class="profile-view-more-btn" onclick="openOtherProfile(\'' + escapeHtml(userId) + '\')">' +
-                            '<i class="bi bi-person-lines-fill"></i>' +
-                            '<span>دیدن اطلاعات بیشتر</span>' +
+                            '<i class="bi bi-person-lines-fill"></i><span>دیدن اطلاعات بیشتر</span>' +
                         '</button>' +
                     '</div>';
-                
                 profileViewModal.classList.add('show');
             }
 
             function openProfileModalByUsername(username) {
                 var found = allUsersCache.find(function(u) { return String(u.username) === String(username); });
-                if (found) {
-                    openProfileModalById(found.eitaa_id);
-                } else {
-                    showToast('کاربر پیدا نشد');
-                }
+                if (found) openProfileModalById(found.eitaa_id);
+                else showToast('کاربر پیدا نشد');
             }
 
             function openOtherProfile(userId) {
@@ -1379,22 +1793,16 @@
 
             async function openFollowersList(userId) {
                 var res = await apiCall('getRandomSuggestions', {});
-                if (!res || !res.ok || !Array.isArray(res.data)) {
-                    showToast('خطا در بارگذاری');
-                    return;
-                }
-                
+                if (!res || !res.ok || !Array.isArray(res.data)) { showToast('خطا'); return; }
                 var followers = res.data.filter(function(u) {
                     if (u.type !== 'user') return false;
                     var followStr = u.following || '';
                     if (!followStr) return false;
                     return followStr.split(',').map(function(s) { return s.trim(); }).indexOf(String(userId)) > -1;
                 });
-                
                 usersListTitle.textContent = 'دنبال‌کننده‌ها (' + followers.length + ')';
-                
                 if (followers.length === 0) {
-                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>هنوز کسی تو رو دنبال نمی‌کنه</p></div>';
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>کسی رو دنبال نمی‌کنه</p></div>';
                 } else {
                     usersListBody.innerHTML = followers.map(function(u) {
                         var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
@@ -1409,19 +1817,13 @@
                         '</div>';
                     }).join('');
                 }
-                
                 usersListModal.classList.add('show');
             }
 
             async function openFollowingList(userId) {
                 var res = await apiCall('getFollowingList', { eitaa_id: userId });
-                if (!res || !res.ok || !Array.isArray(res.data)) {
-                    showToast('خطا در بارگذاری');
-                    return;
-                }
-                
+                if (!res || !res.ok || !Array.isArray(res.data)) { showToast('خطا'); return; }
                 usersListTitle.textContent = 'دنبال‌شونده‌ها (' + res.data.length + ')';
-                
                 if (res.data.length === 0) {
                     usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-person-plus"></i><p>کسی رو دنبال نمی‌کنه</p></div>';
                 } else {
@@ -1439,7 +1841,6 @@
                         '</div>';
                     }).join('');
                 }
-                
                 usersListModal.classList.add('show');
             }
 
@@ -1447,50 +1848,49 @@
                 composeInput.value = '';
                 composeCounter.textContent = '0 / 500';
                 composeSubmitBtn.textContent = 'ثبت توئیت';
+                composeSubmitBtn.dataset.mode = 'create';
+                composeSubmitBtn.dataset.id = '';
                 composeModal.classList.add('show');
                 setTimeout(function() { composeInput.focus(); }, 200);
             }
 
-            function closeComposeModal() {
-                composeModal.classList.remove('show');
-            }
+            function closeComposeModal() { composeModal.classList.remove('show'); }
 
-            followersStat.addEventListener('click', function() {
-                openFollowersList(targetUserId);
-            });
-
-            followingStat.addEventListener('click', function() {
-                openFollowingList(targetUserId);
-            });
-
-            addChannelBtn.addEventListener('click', function() {
-                window.location.href = '../addChannel/index.html';
-            });
-
+            followersStat.addEventListener('click', function() { openFollowersList(targetUserId); });
+            followingStat.addEventListener('click', function() { openFollowingList(targetUserId); });
+            addChannelBtn.addEventListener('click', function() { window.location.href = '../addChannel/index.html'; });
             fabCreate.addEventListener('click', openCreateTweetModal);
 
             composeCloseBtn.addEventListener('click', closeComposeModal);
-            composeModal.addEventListener('click', function(e) {
-                if (e.target === composeModal) closeComposeModal();
-            });
+            composeModal.addEventListener('click', function(e) { if (e.target === composeModal) closeComposeModal(); });
 
-            profileViewCloseBtn.addEventListener('click', function() {
-                profileViewModal.classList.remove('show');
-            });
-            profileViewModal.addEventListener('click', function(e) {
-                if (e.target === profileViewModal) profileViewModal.classList.remove('show');
-            });
+            profileViewCloseBtn.addEventListener('click', function() { profileViewModal.classList.remove('show'); });
+            profileViewModal.addEventListener('click', function(e) { if (e.target === profileViewModal) profileViewModal.classList.remove('show'); });
 
-            usersListCloseBtn.addEventListener('click', function() {
-                usersListModal.classList.remove('show');
-            });
-            usersListModal.addEventListener('click', function(e) {
-                if (e.target === usersListModal) usersListModal.classList.remove('show');
-            });
+            usersListCloseBtn.addEventListener('click', function() { usersListModal.classList.remove('show'); });
+            usersListModal.addEventListener('click', function(e) { if (e.target === usersListModal) usersListModal.classList.remove('show'); });
+
+            tweetModalCloseBtn.addEventListener('click', closeTweetModal);
+            tweetModal.addEventListener('click', function(e) { if (e.target === tweetModal) closeTweetModal(); });
 
             tweetsList.addEventListener('click', function(e) {
                 var likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
+
+                var menuBtn = e.target.closest('.tweet-menu-btn');
+                if (menuBtn) { e.stopPropagation(); openTweetMenu(menuBtn, menuBtn.dataset.id); return; }
+
+                var link = e.target.closest('.tweet-link');
+                if (link) return;
+
+                var avatar = e.target.closest('.tweet-avatar');
+                if (avatar) return;
+
+                var nameRow = e.target.closest('.tweet-name-row');
+                if (nameRow) return;
+
+                var card = e.target.closest('.tweet-card');
+                if (card && !e.target.closest('button')) openTweetModal(card.dataset.id);
             });
 
             composeInput.addEventListener('input', function() {
@@ -1499,28 +1899,33 @@
 
             composeSubmitBtn.addEventListener('click', async function() {
                 var text = composeInput.value.trim();
-                if (!text) { showToast('متن توئیت خالی است'); return; }
+                if (!text) { showToast('متن خالی است'); return; }
                 if (text.length > 500) { showToast('حداکثر ۵۰۰ کاراکتر'); return; }
 
+                var mode = composeSubmitBtn.dataset.mode || 'create';
+                var editId = composeSubmitBtn.dataset.id || '';
+
                 composeSubmitBtn.disabled = true;
-                composeSubmitBtn.innerHTML = '<span class="mini-spinner white"></span><span style="margin-right:8px;">در حال ثبت...</span>';
+                composeSubmitBtn.innerHTML = '<span class="mini-spinner white"></span>';
                 showProgress();
 
-                var res = await apiCall('createUserTweet', {
-                    eitaa_id: String(currentUser.id),
-                    text: text
-                });
+                var res;
+                if (mode === 'edit') {
+                    res = await apiCall('editPost', { message_number: editId, text: text, eitaa_id: String(currentUser.id) });
+                } else {
+                    res = await apiCall('createUserTweet', { eitaa_id: String(currentUser.id), text: text });
+                }
 
                 finishProgress();
                 composeSubmitBtn.disabled = false;
-                composeSubmitBtn.textContent = 'ثبت توئیت';
+                composeSubmitBtn.textContent = mode === 'edit' ? 'ذخیره تغییرات' : 'ثبت توئیت';
 
                 if (res && res.ok) {
                     closeComposeModal();
-                    showToast('توئیت شما ثبت شد', 'success');
+                    showToast(mode === 'edit' ? 'تغییرات ذخیره شد' : 'توئیت ثبت شد', 'success');
                     loadUserTweets();
                 } else {
-                    showToast('خطا در ثبت. دوباره تلاش کنید.');
+                    showToast('خطا');
                 }
             });
 
@@ -1537,17 +1942,11 @@
                     } catch(e) {}
                 }
 
-                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
-                    ? webApp.initDataUnsafe.user : null;
-
-                if (!currentUser || !currentUser.id) {
-                    window.location.href = '../index.html';
-                    return;
-                }
+                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user ? webApp.initDataUnsafe.user : null;
+                if (!currentUser || !currentUser.id) { window.location.href = '../index.html'; return; }
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var idParam = urlParams.get('id');
-
                 if (idParam) {
                     targetUserId = idParam;
                     isOwnProfile = String(idParam) === String(currentUser.id);
@@ -1559,18 +1958,12 @@
                 showProgress();
 
                 var allRes = await apiCall('getRandomSuggestions', {});
-                if (allRes && allRes.ok && Array.isArray(allRes.data)) {
-                    allUsersCache = allRes.data;
-                }
+                if (allRes && allRes.ok && Array.isArray(allRes.data)) allUsersCache = allRes.data;
 
                 var profRes = await apiCall('getUserProfile', { eitaa_id: targetUserId });
                 if (profRes && profRes.ok && profRes.data) userProfile = profRes.data;
 
-                if (!userProfile) {
-                    showToast('پروفایل پیدا نشد');
-                    finishProgress();
-                    return;
-                }
+                if (!userProfile) { showToast('پروفایل پیدا نشد'); finishProgress(); return; }
 
                 renderProfile();
                 loadChannels();
