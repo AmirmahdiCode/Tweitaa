@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دیباگ توئیتا</title>
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Tahoma, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  h1 { font-size: 16px; color: #f97316; margin-bottom: 10px; }
+  h2 { font-size: 13px; color: #fdba74; margin: 14px 0 6px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+  .box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    word-break: break-all;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 11px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .ok { color: #4ade80; }
+  .fail { color: #f87171; }
+  .warn { color: #fbbf24; }
+  .label { color: #94a3b8; font-weight: bold; }
+  button {
+    background: #f97316;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+    width: 100%;
+  }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.5; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .row button { flex: 1; min-width: 120px; }
+  .summary {
+    background: #1e293b;
+    border: 2px solid #f97316;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dashed #334155;
+  }
+  .summary-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<h1>🔍 دیباگ توئیتا</h1>
+
+<div class="summary" id="summary">
+  <div class="summary-item"><span class="label">SDK:</span><span id="s-sdk">—</span></div>
+  <div class="summary-item"><span class="label">initData:</span><span id="s-init">—</span></div>
+  <div class="summary-item"><span class="label">User ID:</span><span id="s-user">—</span></div>
+  <div class="summary-item"><span class="label">API:</span><span id="s-api">—</span></div>
+</div>
+
+<div class="row">
+  <button onclick="runAll()">🚀 تست همه</button>
+  <button onclick="clearAll()">🧹 پاک کردن</button>
+</div>
+
+<h2>📋 تنظیمات اولیه</h2>
+<div class="box" id="basic">در حال بررسی...</div>
+
+<h2>🧪 تست‌ها</h2>
+<div id="tests"></div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbwkC8E2tpi73WAtrsr4kTYzjLzlBafkm1yG8C7kFVhIdYROWVNeZE59MUL1T-Tv5CFXcQ/exec';
+var webApp = window.Eitaa && window.Eitaa.WebApp;
+var currentUser = null;
+var initDataStr = '';
+
+function esc(s) {
+  if (s === null || s === undefined) return '—';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function setSummary(id, ok, text) {
+  var el = document.getElementById('s-' + id);
+  if (!el) return;
+  el.innerHTML = '<span class="' + (ok ? 'ok' : 'fail') + '">' + (ok ? '✓ ' : '✗ ') + esc(text) + '</span>';
+}
+
+function log(id, type, title, content) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var cls = type === 'ok' ? 'ok' : (type === 'fail' ? 'fail' : (type === 'warn' ? 'warn' : ''));
+  var time = new Date().toLocaleTimeString('fa-IR');
+  el.innerHTML += '<div class="' + cls + '">[' + time + '] ' + (type === 'ok' ? '✓' : type === 'fail' ? '✗' : '•') + ' ' + esc(title) + '</div>';
+  if (content !== undefined && content !== null) {
+    var c = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
+    if (c.length > 2000) c = c.slice(0, 2000) + '... (بریده شد)';
+    el.innerHTML += '<div style="color:#cbd5e1;padding-right:12px;">' + esc(c) + '</div>';
+  }
+  el.scrollTop = el.scrollHeight;
+}
+
+async function apiCall(action, params) {
+  var p = Object.assign({}, params || {});
+  if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
+  if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+  var payload = { action: action, params: p, initData: initDataStr || '' };
+  var r = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return await r.json();
+}
+
+function initBasic() {
+  var box = document.getElementById('basic');
+  var html = '';
+
+  html += '<span class="label">SDK:</span> ' + (webApp ? '<span class="ok">✓ موجود</span>' : '<span class="fail">✗ نیست</span>') + '\n';
+  setSummary('sdk', !!webApp, webApp ? 'موجود' : 'نیست');
+
+  if (webApp) {
+    try { webApp.ready(); webApp.expand(); } catch(e) {}
+
+    initDataStr = webApp.initData || '';
+    html += '<span class="label">initData طول:</span> ' + initDataStr.length + ' کاراکتر\n';
+    if (initDataStr.length > 0) {
+      html += '<span class="label">initData نمونه:</span> ' + esc(initDataStr.slice(0, 200)) + '...\n';
+      setSummary('init', true, initDataStr.length + ' کاراکتر');
+    } else {
+      html += '<span class="warn">⚠ initData خالی است — سرور از eitaa_id استفاده می‌کند</span>\n';
+      setSummary('init', false, 'خالی');
+    }
+
+    currentUser = (webApp.initDataUnsafe && webApp.initDataUnsafe.user) ? webApp.initDataUnsafe.user : null;
+    if (currentUser && currentUser.id) {
+      html += '<span class="label">User:</span> ' + esc(currentUser.id) + ' — ' + esc(currentUser.first_name) + ' ' + esc(currentUser.last_name) + '\n';
+      setSummary('user', true, currentUser.id);
+    } else {
+      html += '<span class="fail">✗ initDataUnsafe.user وجود ندارد</span>\n';
+      setSummary('user', false, 'ندارد');
+    }
+
+    html += '<span class="label">colorScheme:</span> ' + esc(webApp.colorScheme) + '\n';
+    html += '<span class="label">platform:</span> ' + esc(webApp.platform) + '\n';
+    html += '<span class="label">version:</span> ' + esc(webApp.version) + '\n';
+  } else {
+    html += '<span class="fail">✗ SDK لود نشده — فایل را داخل ایتا باز کن</span>\n';
+    currentUser = { id: '999999' };
+    setSummary('init', false, 'بدون SDK');
+    setSummary('user', false, 'تست دستی');
+  }
+
+  html += '<span class="label">API_URL:</span> ' + esc(API_URL.slice(0, 80)) + '...\n';
+  setSummary('api', true, API_URL.slice(-20));
+
+  box.innerHTML = html;
+}
+
+function addTest(id, title) {
+  var div = document.createElement('div');
+  div.innerHTML = '<div class="label" style="margin-top:10px;">' + title + '</div><div class="box" id="' + id + '"></div>';
+  document.getElementById('tests').appendChild(div);
+}
+
+async function testAction(action, params, title) {
+  var id = 'test-' + action + '-' + Math.random().toString(36).slice(2, 8);
+  addTest(id, '🔹 ' + title + ' (' + action + ')');
+  log(id, 'warn', 'در حال ارسال...', { params: params });
+
+  try {
+    var start = Date.now();
+    var res = await apiCall(action, params);
+    var duration = Date.now() - start;
+
+    if (res && res.ok) {
+      log(id, 'ok', 'موفق (' + duration + 'ms)', res);
+    } else {
+      log(id, 'fail', 'خطا (' + duration + 'ms)', res);
+    }
+    return res;
+  } catch(e) {
+    log(id, 'fail', 'خطای شبکه: ' + e.message);
+    return null;
+  }
+}
+
+async function runAll() {
+  document.getElementById('tests').innerHTML = '';
+  initBasic();
+
+  var uid = currentUser ? String(currentUser.id) : '999999';
+
+  await testAction('getUserProfile', { eitaa_id: uid }, 'پروفایل کاربر');
+  await testAction('getRandomSuggestions', {}, 'پیشنهادها ⭐');
+  await testAction('getTrendingTweets', { limit: 5 }, 'توئیت‌های داغ');
+  await testAction('getRandomFeed', { offset: 0, limit: 5, seed: 12345 }, 'فید تصادفی');
+  await testAction('getApprovedTweets', { offset: 0, limit: 5 }, 'توئیت‌های تأییدشده');
+  await testAction('getPosts', { limit: 5 }, 'پست‌های کانال');
+  await testAction('getUserTweets', { eitaa_id: uid }, 'توئیت‌های من');
+  await testAction('getFollowingList', { eitaa_id: uid }, 'دنبال‌شونده‌ها');
+  await testAction('getUserChannels', { eitaa_id: uid }, 'کانال‌های من');
+  await testAction('getUserFollowers', { eitaa_id: uid }, 'دنبال‌کننده‌ها');
+
+  var feedRes = await apiCall('getRandomFeed', { offset: 0, limit: 1, seed: 12345 });
+  var tweets = [];
+  if (feedRes && feedRes.ok && feedRes.data) {
+    if (Array.isArray(feedRes.data.tweets)) tweets = feedRes.data.tweets;
+    else if (Array.isArray(feedRes.data.items)) tweets = feedRes.data.items;
+    else if (Array.isArray(feedRes.data)) tweets = feedRes.data;
+  }
+  if (tweets.length > 0) {
+    var mid = tweets[0].message_number;
+    await testAction('getSinglePost', { message_number: mid }, 'تک پست (' + mid + ')');
+    await testAction('getPostLikes', { message_number: mid }, 'لایک‌های پست');
+    await testAction('getPostComments', { message_number: mid, limit: 5 }, 'کامنت‌های پست');
+  } else {
+    addTest('no-post', '⚠ پستی برای تست تک‌پست/کامنت پیدا نشد');
+    log('no-post', 'warn', 'skip');
+  }
+
+  addTest('done', '✅ تست کامل شد');
+  log('done', 'ok', 'همه‌ی تست‌ها اجرا شدند');
+}
+
+function clearAll() {
+  document.getElementById('tests').innerHTML = '';
+  document.getElementById('basic').textContent = 'در حال بررسی...';
+  initBasic();
+}
+
+initBasic();
+</script>
+
+</body>
+</html>
