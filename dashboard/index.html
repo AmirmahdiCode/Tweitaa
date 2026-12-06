@@ -1177,7 +1177,7 @@
                 <button class="modal-close" id="composeCloseBtn"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="modal-body">
-                <textarea class="compose-input" id="composeInput" placeholder="چی تو ذهنت��؟" maxlength="500"></textarea>
+                <textarea class="compose-input" id="composeInput" placeholder="چی تو ذهنته؟" maxlength="500"></textarea>
                 <div class="compose-counter" id="composeCounter">0 / 500</div>
                 <button class="compose-submit-btn" id="composeSubmitBtn">ثبت توئیت</button>
             </div>
@@ -1309,7 +1309,7 @@
                     return;
                 }
                 
-                if (cleanPath.indexOf('comment') === 0) {
+                if (cleanPath.indexOf('dashboard') === 0) {
                     window.location.href = '../dashboard/index.html' + query;
                     return;
                 }
@@ -1345,12 +1345,21 @@
                 if (!text) return '';
                 var escaped = escapeHtml(text);
                 
+                escaped = escaped.replace(/(^|[\s(])(@[a-zA-Z0-9_]{3,30})(?=[\s).,;:!?]|$)/g, function(match, prefix, username) {
+                    var uname = username.substring(1);
+                    return prefix + '<a class="tweet-link" href="javascript:void(0)" onclick="navigateToProfile(\'' + uname + '\'); return false;">' + username + '</a>';
+                });
+                
                 var urlRegex = /(https?:\/\/(?:www\.)?(?:eitaa\.com(?:\.ir|\.org)?|[a-z0-9\-]+\.(?:ir|org))(?:\/[^\s<>"']*)?)/gi;
                 
                 return escaped.replace(urlRegex, function(match) {
                     var cleanUrl = match.replace(/[.,;:!?]+$/, '');
                     return '<a class="tweet-link" href="javascript:void(0)" onclick="handleLinkClick(\'' + cleanUrl.replace(/'/g, "\\'") + '\'); return false;">' + cleanUrl + '</a>';
                 });
+            }
+
+            function navigateToProfile(username) {
+                window.location.href = '../profile/index.html?username=' + encodeURIComponent(username);
             }
 
             function showProgress() { topProgressFill.style.width = '70%'; }
@@ -1728,30 +1737,6 @@
                     img.onerror = function() { resolve(null); };
                     img.src = src;
                 });
-            }
-
-            function wrapTextCtx(ctx, text, x, y, maxWidth, lineHeight) {
-                var lines = [];
-                var paragraphs = String(text).split('\n');
-                for (var p = 0; p < paragraphs.length; p++) {
-                    var words = paragraphs[p].split(' ');
-                    var line = '';
-                    for (var n = 0; n < words.length; n++) {
-                        var testLine = line + words[n] + ' ';
-                        var metrics = ctx.measureText(testLine);
-                        if (metrics.width > maxWidth && n > 0) {
-                            lines.push(line.trim());
-                            line = words[n] + ' ';
-                        } else {
-                            line = testLine;
-                        }
-                    }
-                    if (line.trim()) lines.push(line.trim());
-                }
-                for (var i = 0; i < lines.length; i++) {
-                    ctx.fillText(lines[i], x, y + (i * lineHeight));
-                }
-                return lines.length;
             }
 
             function roundRectCtx(ctx, x, y, w, h, r) {
@@ -2456,6 +2441,11 @@
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var tweetParam = urlParams.get('tweet');
+
+                if (!tweetParam && webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param) {
+                    tweetParam = String(webApp.initDataUnsafe.start_param);
+                }
+
                 if (tweetParam) {
                     setTimeout(function() {
                         openTweetModal(tweetParam);
@@ -2468,6 +2458,7 @@
 
             window.navigateTo = navigateTo;
             window.handleLinkClick = handleLinkClick;
+            window.navigateToProfile = navigateToProfile;
 
             init();
         })();
