@@ -281,6 +281,28 @@
             text-align: left;
         }
 
+        .input-with-btn { display: flex; gap: 8px; }
+        .input-with-btn .form-input { flex: 1; }
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+        }
+        .upload-btn:active { transform: scale(0.96); }
+        .upload-btn i { font-size: 14px; }
+
         .save-profile-btn {
             width: 100%;
             padding: 13px;
@@ -303,10 +325,7 @@
         .save-profile-btn:active { transform: scale(0.98); }
         .save-profile-btn:disabled { opacity: 0.6; cursor: wait; }
 
-        .theme-options {
-            display: flex;
-            gap: 10px;
-        }
+        .theme-options { display: flex; gap: 10px; }
         .theme-option {
             flex: 1;
             padding: 16px 10px;
@@ -321,10 +340,7 @@
             gap: 8px;
             font-family: var(--font);
         }
-        .theme-option:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
+        .theme-option:hover { border-color: var(--primary); transform: translateY(-2px); }
         .theme-option.active {
             border-color: var(--primary);
             background: rgba(249, 115, 22, 0.08);
@@ -341,19 +357,9 @@
             transition: transform 0.3s ease;
         }
         .theme-option.active .theme-option-icon { transform: scale(1.1); }
-        .theme-option-light .theme-option-icon {
-            background: linear-gradient(135deg, #fff, #f5f5f5);
-            color: #f59e0b;
-        }
-        .theme-option-dark .theme-option-icon {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            color: #fbbf24;
-        }
-        .theme-option-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text);
-        }
+        .theme-option-light .theme-option-icon { background: linear-gradient(135deg, #fff, #f5f5f5); color: #f59e0b; }
+        .theme-option-dark .theme-option-icon { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fbbf24; }
+        .theme-option-label { font-size: 11px; font-weight: 700; color: var(--text); }
 
         .list-item {
             display: flex;
@@ -368,11 +374,7 @@
             border: 1px solid transparent;
         }
         .list-item:last-child { margin-bottom: 0; }
-        .list-item:hover {
-            background: var(--bg);
-            border-color: var(--primary);
-            transform: translateX(-4px);
-        }
+        .list-item:hover { background: var(--bg); border-color: var(--primary); transform: translateX(-4px); }
         .list-item:active { transform: scale(0.98); }
         .list-item-icon {
             width: 38px;
@@ -387,27 +389,11 @@
             flex-shrink: 0;
         }
         .list-item-content { flex: 1; min-width: 0; }
-        .list-item-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--dark);
-        }
-        .list-item-subtitle {
-            font-size: 10.5px;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-        .list-item-arrow {
-            color: var(--text-light);
-            font-size: 16px;
-            flex-shrink: 0;
-        }
+        .list-item-title { font-size: 13px; font-weight: 800; color: var(--dark); }
+        .list-item-subtitle { font-size: 10.5px; color: var(--text-light); margin-top: 2px; }
+        .list-item-arrow { color: var(--text-light); font-size: 16px; flex-shrink: 0; }
 
-        .rules-block {
-            background: var(--bg2);
-            border-radius: 14px;
-            padding: 16px;
-        }
+        .rules-block { background: var(--bg2); border-radius: 14px; padding: 16px; }
         .rule-item {
             display: flex;
             gap: 12px;
@@ -441,11 +427,7 @@
             gap: 6px;
         }
         .rule-title i { color: var(--primary); font-size: 13px; }
-        .rule-text {
-            font-size: 11.5px;
-            line-height: 1.85;
-            color: var(--text);
-        }
+        .rule-text { font-size: 11.5px; line-height: 1.85; color: var(--text); }
         .rule-text strong { color: var(--primary); font-weight: 800; }
 
         .rules-acceptance {
@@ -463,16 +445,8 @@
             display: inline-block;
             animation: scalePulse 2s ease-in-out infinite;
         }
-        @keyframes scalePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-        .rules-acceptance-text {
-            font-size: 12px;
-            line-height: 1.9;
-            color: var(--text);
-            font-weight: 700;
-        }
+        @keyframes scalePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .rules-acceptance-text { font-size: 12px; line-height: 1.9; color: var(--text); font-weight: 700; }
         .rules-acceptance-text strong {
             color: var(--primary);
             font-weight: 900;
@@ -498,10 +472,7 @@
             justify-content: center;
             gap: 8px;
         }
-        .logout-btn:hover {
-            background: rgba(239, 68, 68, 0.08);
-            border-color: var(--danger);
-        }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.08); border-color: var(--danger); }
         .logout-btn:active { transform: scale(0.98); }
 
         .bottom-nav {
@@ -547,10 +518,7 @@
         .nav-item:active { transform: scale(0.92); }
         .nav-item.active { color: var(--primary); }
         .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
-        @keyframes navBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
-        }
+        @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 
         .toast-container {
             position: fixed;
@@ -654,7 +622,13 @@
 
             <div class="form-group">
                 <label class="form-label">لینک تصویر پروفایل</label>
-                <input type="url" class="form-input" id="inputProfile" placeholder="https://cdn.imgurl.ir/uploads/xxxx.png" dir="ltr">
+                <div class="input-with-btn">
+                    <input type="url" class="form-input" id="inputProfile" placeholder="https://cdn.imgurl.ir/uploads/xxxx.png" dir="ltr">
+                    <button class="upload-btn" id="btnUploadImg" type="button">
+                        <i class="bi bi-cloud-upload"></i>
+                        آپلود
+                    </button>
+                </div>
                 <div class="form-hint" id="profileHint">فقط لینک از imgurl.ir با پسوند png / jpg / webp</div>
             </div>
 
@@ -705,7 +679,7 @@
                 </div>
             </div>
 
-            <div class="list-item" onclick="window.location.href='../getPremium/index.html'">
+            <div class="list-item" onclick="navigateTo('premium')">
                 <div class="list-item-icon"><i class="bi bi-gem"></i></div>
                 <div class="list-item-content">
                     <div class="list-item-title">اشتراک پریمیوم</div>
@@ -821,23 +795,23 @@
     </main>
 
     <nav class="bottom-nav">
-        <a href="../dashboard/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item">
             <i class="bi bi-house-door-fill"></i>
             <span>داشبورد</span>
         </a>
-        <a href="../explore/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item">
             <i class="bi bi-compass"></i>
             <span>اکسپلور</span>
         </a>
-        <a href="../search/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item">
             <i class="bi bi-search"></i>
             <span>جستجو</span>
         </a>
-        <a href="../profile/index.html" class="nav-item">
+        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item">
             <i class="bi bi-person"></i>
             <span>پروفایل</span>
         </a>
-        <a href="./index.html" class="nav-item active">
+        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item active">
             <i class="bi bi-gear"></i>
             <span>تنظیمات</span>
         </a>
@@ -872,6 +846,20 @@
             var previewUsername = document.getElementById('previewUsername');
             var previewBadges = document.getElementById('previewBadges');
             var badgesList = document.getElementById('badgesList');
+
+            function navigateTo(page) {
+                var routes = {
+                    'dashboard': '../dashboard/index.html',
+                    'explore': '../explore/index.html',
+                    'search': '../search/index.html',
+                    'profile': '../profile/index.html',
+                    'settings': './index.html',
+                    'premium': '../getPremium/index.html'
+                };
+                if (routes[page]) {
+                    window.location.href = routes[page];
+                }
+            }
 
             function showToast(msg, type) {
                 var container = document.getElementById('toastContainer');
@@ -1047,6 +1035,10 @@
                 }
             });
 
+            document.getElementById('btnUploadImg').addEventListener('click', function() {
+                window.location.href = 'https://imgurl.ir/';
+            });
+
             document.querySelectorAll('.theme-option').forEach(function(el) {
                 el.addEventListener('click', function() {
                     applyTheme(el.dataset.themeVal);
@@ -1146,6 +1138,8 @@
                     showToast('خطا در بارگذاری پروفایل');
                 }
             }
+
+            window.navigateTo = navigateTo;
 
             init();
         })();
