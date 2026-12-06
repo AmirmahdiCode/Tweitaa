@@ -1193,7 +1193,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycby8Ctx2_KFH9E7_wDQX1W22INKirlRMY1lZIN3O6EN9RT4_sB2o9l1JJ_wQjYEPKGLIOw/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbwkC8E2tpi73WAtrsr4kTYzjLzlBafkm1yG8C7kFVhIdYROWVNeZE59MUL1T-Tv5CFXcQ/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var topProgressFill = document.getElementById('topProgressFill');
@@ -1262,21 +1262,24 @@
                 if (!path) return;
                 var cleanPath = path.replace(/^\/+|\/+$/g, '');
                 if (!cleanPath) { navigateTo('dashboard'); return; }
-                
+
                 var query = '';
                 var qIndex = cleanPath.indexOf('?');
                 if (qIndex > -1) {
                     query = cleanPath.substring(qIndex);
                     cleanPath = cleanPath.substring(0, qIndex);
                 }
-                
+
                 var params = new URLSearchParams(query);
-                var startapp = params.get('startapp') || params.get('tweet') || params.get('id');
+                var startapp = params.get('startapp')
+                    || params.get('tgWebAppStartParam')
+                    || params.get('tweet')
+                    || params.get('id');
                 if (startapp) {
                     window.location.href = '../dashboard/index.html?tweet=' + encodeURIComponent(startapp);
                     return;
                 }
-                
+
                 var routes = {
                     'dashboard': '../dashboard/index.html',
                     'explore': '../explore/index.html',
@@ -1285,7 +1288,7 @@
                     'settings': '../settings/index.html',
                     'getPremium': '../getPremium/index.html'
                 };
-                
+
                 if (routes[cleanPath]) { window.location.href = routes[cleanPath] + query; return; }
                 if (cleanPath.indexOf('profile/') === 0) { window.location.href = '../profile/index.html' + query; return; }
                 window.location.href = '../index.html';
@@ -1370,9 +1373,16 @@
 
             async function apiCall(action, params) {
                 try {
+                    var p = Object.assign({}, params || {});
+                    if (currentUser && currentUser.id && !p.eitaa_id) {
+                        p.eitaa_id = String(currentUser.id);
+                    }
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) {
+                        p.current_eitaa_id = String(currentUser.id);
+                    }
                     var payload = {
                         action: action,
-                        params: params || {},
+                        params: p,
                         initData: initDataStr || ''
                     };
                     var r = await fetch(API_URL, {
@@ -1455,6 +1465,9 @@
                     if (res.data.liked) {
                         btn.classList.add('liked');
                         iconEl.className = 'bi bi-heart-fill';
+                        if (webApp && webApp.HapticFeedback) {
+                            try { webApp.HapticFeedback.impactOccurred('light'); } catch(e) {}
+                        }
                     } else {
                         btn.classList.remove('liked');
                         iconEl.className = 'bi bi-heart';
@@ -2002,6 +2015,9 @@
                 if (res && res.ok) {
                     closeComposeModal();
                     showToast(mode === 'edit' ? 'تغییرات ذخیره شد' : 'توئیت ثبت شد', 'success');
+                    if (webApp && webApp.HapticFeedback) {
+                        try { webApp.HapticFeedback.notificationOccurred('success'); } catch(e) {}
+                    }
                     loadUserTweets();
                 } else {
                     showToast('خطا');
@@ -2009,9 +2025,6 @@
             });
 
             async function init() {
-                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
-                applyTheme(savedTheme);
-
                 if (webApp) {
                     try {
                         webApp.ready();
@@ -2023,10 +2036,24 @@
 
                 initDataStr = (webApp && webApp.initData) ? webApp.initData : '';
                 currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user ? webApp.initDataUnsafe.user : null;
-                if (!currentUser || !currentUser.id) { window.location.href = '../index.html'; return; }
+
+                if (!currentUser || !currentUser.id) {
+                    var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
+                    applyTheme(savedTheme);
+                    window.location.href = '../index.html';
+                    return;
+                }
+
+                var theme = 'light';
+                if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
+                else theme = localStorage.getItem('tweitaa_theme') || 'light';
+                applyTheme(theme);
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var idParam = urlParams.get('id');
+                if (!idParam && webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param) {
+                    idParam = webApp.initDataUnsafe.start_param;
+                }
                 if (idParam) {
                     targetUserId = idParam;
                     isOwnProfile = String(idParam) === String(currentUser.id);
