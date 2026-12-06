@@ -1155,6 +1155,16 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="likesListModal">
+        <div class="modal-box" style="max-width:400px;">
+            <div class="modal-header">
+                <div class="modal-title" id="likesListTitle">لایک‌کنندگان</div>
+                <button class="modal-close" id="likesListCloseBtn"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body" id="likesListBody"></div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="tweetModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -1208,6 +1218,10 @@
             var usersListTitle = document.getElementById('usersListTitle');
             var usersListBody = document.getElementById('usersListBody');
             var usersListCloseBtn = document.getElementById('usersListCloseBtn');
+            var likesListModal = document.getElementById('likesListModal');
+            var likesListTitle = document.getElementById('likesListTitle');
+            var likesListBody = document.getElementById('likesListBody');
+            var likesListCloseBtn = document.getElementById('likesListCloseBtn');
             var tweetModal = document.getElementById('tweetModal');
             var tweetModalBody = document.getElementById('tweetModalBody');
             var tweetModalCloseBtn = document.getElementById('tweetModalCloseBtn');
@@ -1218,6 +1232,7 @@
             var composeCloseBtn = document.getElementById('composeCloseBtn');
 
             var currentUser = null;
+            var initDataStr = '';
             var userProfile = null;
             var currentTheme = 'light';
             var targetUserId = null;
@@ -1355,7 +1370,11 @@
 
             async function apiCall(action, params) {
                 try {
-                    var payload = { action: action, params: params || {} };
+                    var payload = {
+                        action: action,
+                        params: params || {},
+                        initData: initDataStr || ''
+                    };
                     var r = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1384,6 +1403,10 @@
                 var likedByMe = t.liked_by_me || false;
                 var likedClass = likedByMe ? ' liked' : '';
                 var heartIcon = likedByMe ? 'bi-heart-fill' : 'bi-heart';
+                var isOwn = String(targetUserId) === String(currentUser.id);
+                var likesMenuBtn = isOwn
+                    ? '<button class="tweet-action-btn likes-list-btn" data-id="' + escapeHtml(t.message_number) + '" title="چه کسانی لایک کردن"><i class="bi bi-people"></i></button>'
+                    : '';
 
                 return '<div class="tweet-card" data-id="' + escapeHtml(t.message_number) + '">' +
                     '<div class="tweet-head">' +
@@ -1408,6 +1431,7 @@
                         '<button class="tweet-action-btn view-btn">' +
                             '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
                         '</button>' +
+                        likesMenuBtn +
                     '</div>' +
                 '</div>';
             }
@@ -1423,7 +1447,7 @@
 
                 iconEl.className = 'mini-spinner';
 
-                var res = await apiCall('toggleLike', { eitaa_id: String(currentUser.id), message_number: id });
+                var res = await apiCall('toggleLike', { message_number: id });
                 btn.disabled = false;
 
                 if (res && res.ok && res.data) {
@@ -1447,6 +1471,34 @@
                 }
             }
 
+            async function openLikesList(tweetId) {
+                likesListTitle.textContent = 'لایک‌کنندگان';
+                likesListBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
+                likesListModal.classList.add('show');
+                var res = await apiCall('getPostLikes', { message_number: tweetId });
+                if (!res || !res.ok || !Array.isArray(res.data)) {
+                    likesListBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>خطا در دریافت لیست</p></div>';
+                    return;
+                }
+                likesListTitle.textContent = 'لایک‌کنندگان (' + res.data.length + ')';
+                if (res.data.length === 0) {
+                    likesListBody.innerHTML = '<div class="empty-state"><i class="bi bi-heart"></i><p>هنوز کسی لایک نکرده</p></div>';
+                    return;
+                }
+                likesListBody.innerHTML = res.data.map(function(u) {
+                    var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
+                    var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                    var bh = renderBadges(u.badges || '');
+                    return '<div class="user-list-item" onclick="openProfileModalById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
+                        '<div class="user-list-avatar">' + av + '</div>' +
+                        '<div class="user-list-info">' +
+                            '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
+                            '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
             function closeDropdown() {
                 if (dropdownEl && dropdownEl.parentNode) dropdownEl.parentNode.removeChild(dropdownEl);
                 dropdownEl = null;
@@ -1465,6 +1517,7 @@
                 var isOwn = String(targetUserId) === String(currentUser.id);
                 var items = [];
                 if (isOwn) {
+                    items.push({ icon: 'bi-people', text: 'لایک‌کنندگان', action: 'likes' });
                     items.push({ icon: 'bi-pencil', text: 'ویرایش', action: 'edit' });
                     items.push({ icon: 'bi-trash', text: 'حذف', action: 'delete', danger: true });
                 } else {
@@ -1495,6 +1548,7 @@
                         if (action === 'edit') editTweet(tweetId);
                         else if (action === 'delete') deleteTweet(tweetId);
                         else if (action === 'report') reportTweet(tweetId);
+                        else if (action === 'likes') openLikesList(tweetId);
                     });
                 });
 
@@ -1511,7 +1565,7 @@
             async function deleteTweet(tweetId) {
                 if (!confirm('آیا از حذف این توئیت مطمئن هستید؟')) return;
                 showProgress();
-                var res = await apiCall('deletePost', { message_number: tweetId, eitaa_id: String(currentUser.id) });
+                var res = await apiCall('deletePost', { message_number: tweetId });
                 finishProgress();
                 if (res && res.ok) {
                     showToast('توئیت حذف شد', 'success');
@@ -1526,7 +1580,7 @@
 
             async function editTweet(tweetId) {
                 showProgress();
-                var res = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
+                var res = await apiCall('getSinglePost', { message_number: tweetId });
                 finishProgress();
                 if (!res || !res.ok || !res.data) { showToast('توئیت پیدا نشد'); return; }
                 composeInput.value = res.data.text || '';
@@ -1541,7 +1595,6 @@
                 var reason = prompt('دلیل گزارش را بنویسید (اختیاری):') || 'نامشخص';
                 showProgress();
                 var res = await apiCall('reportPost', {
-                    eitaa_id: String(currentUser.id),
                     message_number: tweetId,
                     reason: reason
                 });
@@ -1558,7 +1611,7 @@
 
                 var t = tweetsCache[tweetId];
                 if (!t) {
-                    var postRes = await apiCall('getSinglePost', { message_number: tweetId, current_eitaa_id: String(currentUser.id) });
+                    var postRes = await apiCall('getSinglePost', { message_number: tweetId });
                     if (!postRes || !postRes.ok || !postRes.data) {
                         tweetModalBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>توئیت پیدا نشد</p></div>';
                         finishProgress();
@@ -1578,6 +1631,10 @@
                 var badgesHtml = renderBadges(owner.badges || '');
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
+                var isOwn = String(targetUserId) === String(currentUser.id);
+                var likesBtnHtml = isOwn
+                    ? '<button class="tweet-action-btn likes-list-btn" data-id="' + escapeHtml(t.message_number) + '"><i class="bi bi-people"></i></button>'
+                    : '';
 
                 tweetModalBody.innerHTML =
                     '<div class="modal-tweet-full">' +
@@ -1598,6 +1655,7 @@
                             '</button>' +
                             '<button class="tweet-action-btn"><i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span></button>' +
                             '<button class="tweet-action-btn view-btn"><i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span></button>' +
+                            likesBtnHtml +
                         '</div>' +
                         '<div class="comments-section">' +
                             '<div class="comments-title"><i class="bi bi-chat-dots"></i> کامنت‌ها</div>' +
@@ -1614,11 +1672,14 @@
                 var likeBtn = tweetModalBody.querySelector('.like-btn');
                 if (likeBtn) likeBtn.addEventListener('click', function() { handleLike(likeBtn); });
 
+                var likesBtn = tweetModalBody.querySelector('.likes-list-btn');
+                if (likesBtn) likesBtn.addEventListener('click', function() { openLikesList(likesBtn.dataset.id); });
+
                 var sendBtn = document.getElementById('commentSendBtn');
                 var input = document.getElementById('commentInput');
                 if (sendBtn && input) sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
 
-                apiCall('incrementView', { message_number: tweetId, eitaa_id: String(currentUser.id) }).then(function(vres) {
+                apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
                     if (vres && vres.ok && vres.data) {
                         t.views = vres.data.views;
                         var viewSpan = tweetModalBody.querySelector('.view-btn span');
@@ -1627,8 +1688,12 @@
                 });
 
                 var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
-                var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
-                renderComments(comments);
+                var commentsArr = [];
+                if (commentsRes && commentsRes.ok) {
+                    if (Array.isArray(commentsRes.data)) commentsArr = commentsRes.data;
+                    else if (commentsRes.data && Array.isArray(commentsRes.data.items)) commentsArr = commentsRes.data.items;
+                }
+                renderComments(commentsArr);
             }
 
             function renderComments(comments) {
@@ -1661,7 +1726,6 @@
                 btn.disabled = true;
                 btn.innerHTML = '<span class="mini-spinner white"></span>';
                 var res = await apiCall('addComment', {
-                    eitaa_id: String(currentUser.id),
                     message_number: tweetId,
                     text: text
                 });
@@ -1671,8 +1735,12 @@
                     input.value = '';
                     showToast('کامنت ثبت شد', 'success');
                     var commentsRes = await apiCall('getPostComments', { message_number: tweetId, limit: 50 });
-                    var comments = (commentsRes && commentsRes.ok && Array.isArray(commentsRes.data)) ? commentsRes.data : [];
-                    renderComments(comments);
+                    var commentsArr = [];
+                    if (commentsRes && commentsRes.ok) {
+                        if (Array.isArray(commentsRes.data)) commentsArr = commentsRes.data;
+                        else if (commentsRes.data && Array.isArray(commentsRes.data.items)) commentsArr = commentsRes.data.items;
+                    }
+                    renderComments(commentsArr);
                 } else {
                     showToast('خطا در ارسال کامنت');
                 }
@@ -1704,17 +1772,18 @@
 
             async function loadUserTweets() {
                 var res = await apiCall('getUserTweets', { eitaa_id: targetUserId });
-                if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
-                    var filtered = res.data.filter(function(t) { return t.status !== 'deleted' && t.status !== 'rejected' && !t.not_found; });
-                    if (filtered.length === 0) {
-                        tweetsList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی نداری</p></div>';
-                        return;
-                    }
-                    filtered.sort(function(a, b) { return new Date(b.iso_time) - new Date(a.iso_time); });
-                    tweetsList.innerHTML = filtered.map(renderTweetCard).join('');
-                } else {
-                    tweetsList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی نداری</p></div>';
+                var arr = [];
+                if (res && res.ok) {
+                    if (Array.isArray(res.data)) arr = res.data;
+                    else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
                 }
+                var filtered = arr.filter(function(t) { return t.status !== 'deleted' && t.status !== 'rejected' && !t.not_found; });
+                if (filtered.length === 0) {
+                    tweetsList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی نداری</p></div>';
+                    return;
+                }
+                filtered.sort(function(a, b) { return new Date(b.iso_time) - new Date(a.iso_time); });
+                tweetsList.innerHTML = filtered.map(renderTweetCard).join('');
             }
 
             async function loadStats() {
@@ -1822,12 +1891,16 @@
 
             async function openFollowingList(userId) {
                 var res = await apiCall('getFollowingList', { eitaa_id: userId });
-                if (!res || !res.ok || !Array.isArray(res.data)) { showToast('خطا'); return; }
-                usersListTitle.textContent = 'دنبال‌شونده‌ها (' + res.data.length + ')';
-                if (res.data.length === 0) {
+                var arr = [];
+                if (res && res.ok) {
+                    if (Array.isArray(res.data)) arr = res.data;
+                    else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
+                } else { showToast('خطا'); return; }
+                usersListTitle.textContent = 'دنبال‌شونده‌ها (' + arr.length + ')';
+                if (arr.length === 0) {
                     usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-person-plus"></i><p>کسی رو دنبال نمی‌کنه</p></div>';
                 } else {
-                    usersListBody.innerHTML = res.data.map(function(u) {
+                    usersListBody.innerHTML = arr.map(function(u) {
                         if (u.not_found) return '';
                         var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
                         var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
@@ -1870,12 +1943,18 @@
             usersListCloseBtn.addEventListener('click', function() { usersListModal.classList.remove('show'); });
             usersListModal.addEventListener('click', function(e) { if (e.target === usersListModal) usersListModal.classList.remove('show'); });
 
+            likesListCloseBtn.addEventListener('click', function() { likesListModal.classList.remove('show'); });
+            likesListModal.addEventListener('click', function(e) { if (e.target === likesListModal) likesListModal.classList.remove('show'); });
+
             tweetModalCloseBtn.addEventListener('click', closeTweetModal);
             tweetModal.addEventListener('click', function(e) { if (e.target === tweetModal) closeTweetModal(); });
 
             tweetsList.addEventListener('click', function(e) {
                 var likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
+
+                var likesListBtn = e.target.closest('.likes-list-btn');
+                if (likesListBtn) { e.stopPropagation(); openLikesList(likesListBtn.dataset.id); return; }
 
                 var menuBtn = e.target.closest('.tweet-menu-btn');
                 if (menuBtn) { e.stopPropagation(); openTweetMenu(menuBtn, menuBtn.dataset.id); return; }
@@ -1911,9 +1990,9 @@
 
                 var res;
                 if (mode === 'edit') {
-                    res = await apiCall('editPost', { message_number: editId, text: text, eitaa_id: String(currentUser.id) });
+                    res = await apiCall('editPost', { message_number: editId, text: text });
                 } else {
-                    res = await apiCall('createUserTweet', { eitaa_id: String(currentUser.id), text: text });
+                    res = await apiCall('createUserTweet', { text: text });
                 }
 
                 finishProgress();
@@ -1942,6 +2021,7 @@
                     } catch(e) {}
                 }
 
+                initDataStr = (webApp && webApp.initData) ? webApp.initData : '';
                 currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user ? webApp.initDataUnsafe.user : null;
                 if (!currentUser || !currentUser.id) { window.location.href = '../index.html'; return; }
 
