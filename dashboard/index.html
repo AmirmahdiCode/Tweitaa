@@ -1287,7 +1287,21 @@
                 if (!path) return;
                 var cleanPath = path.replace(/^\/+|\/+$/g, '');
                 if (!cleanPath) { navigateTo('dashboard'); return; }
-                
+    
+                var query = '';
+                var qIndex = cleanPath.indexOf('?');
+                if (qIndex > -1) {
+                    query = cleanPath.substring(qIndex);
+                    cleanPath = cleanPath.substring(0, qIndex);
+                }
+    
+                var params = new URLSearchParams(query);
+                var startapp = params.get('startapp') || params.get('tweet') || params.get('id');
+                if (startapp) {
+                    openTweetModal(startapp);
+                    return;
+                }
+    
                 var routes = {
                     'dashboard': './index.html',
                     'explore': '../explore/index.html',
@@ -1296,29 +1310,17 @@
                     'settings': '../settings/index.html',
                     'getPremium': '../getPremium/index.html'
                 };
-                
-                var query = '';
-                var qIndex = cleanPath.indexOf('?');
-                if (qIndex > -1) {
-                    query = cleanPath.substring(qIndex);
-                    cleanPath = cleanPath.substring(0, qIndex);
-                }
-                
+ 
                 if (routes[cleanPath]) {
                     window.location.href = routes[cleanPath] + query;
                     return;
                 }
-                
-                if (cleanPath.indexOf('dashboard') === 0) {
-                    window.location.href = '../dashboard/index.html' + query;
-                    return;
-                }
-                
+    
                 if (cleanPath.indexOf('profile/') === 0) {
                     window.location.href = '../profile/index.html' + query;
                     return;
                 }
-                
+    
                 window.location.href = '../index.html';
             }
 
