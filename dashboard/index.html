@@ -1969,57 +1969,37 @@
                         ctx.restore();
                     }
 
+                    var dataUrl = canvas.toDataURL('image/png');
                     var fileName = 'tweitaa-' + shareTweetId + '.png';
-                    var canUseSDK = webApp && typeof webApp.downloadFile === 'function';
 
-                    canvas.toBlob(function(blob) {
-                        if (!blob) {
-                            showToast('خطا در ساخت تصویر');
-                            shareDownloadBtn.disabled = false;
-                            shareDownloadBtn.innerHTML = originalHtml;
-                            return;
+                    if (webApp && typeof webApp.downloadFile === 'function') {
+                        try {
+                            webApp.downloadFile({
+                                url: dataUrl,
+                                file_name: fileName
+                            });
+                            showToast('دانلود شروع شد', 'success');
+                        } catch(err) {
+                            console.error('downloadFile error:', err);
+                            showToast('خطا در دانلود');
                         }
-                        var blobUrl = URL.createObjectURL(blob);
-
-                        if (canUseSDK) {
-                            try {
-                                webApp.downloadFile({
-                                    url: blobUrl,
-                                    file_name: fileName
-                                });
-                                showToast('دانلود شروع شد', 'success');
-                            } catch(err) {
-                                console.error('downloadFile error:', err);
-                                var link = document.createElement('a');
-                                link.download = fileName;
-                                link.href = blobUrl;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                                showToast('تصویر ذخیره شد', 'success');
-                            }
-                        } else {
-                            var link2 = document.createElement('a');
-                            link2.download = fileName;
-                            link2.href = blobUrl;
-                            document.body.appendChild(link2);
-                            link2.click();
-                            document.body.removeChild(link2);
-                            showToast('تصویر ذخیره شد', 'success');
-                        }
-
-                        setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 30000);
-
-                        shareDownloadBtn.disabled = false;
-                        shareDownloadBtn.innerHTML = originalHtml;
-                    }, 'image/png');
+                    } else {
+                        var link = document.createElement('a');
+                        link.download = fileName;
+                        link.href = dataUrl;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showToast('تصویر ذخیره شد', 'success');
+                    }
 
                 } catch (err) {
                     console.error('Download error:', err);
                     showToast('خطا در ساخت تصویر');
-                    shareDownloadBtn.disabled = false;
-                    shareDownloadBtn.innerHTML = originalHtml;
                 }
+
+                shareDownloadBtn.disabled = false;
+                shareDownloadBtn.innerHTML = originalHtml;
             }
 
             function copyShareLink() {
@@ -2425,6 +2405,35 @@
                 } catch(e) {}
             }
 
+            function maybePromptAddToHomeScreen() {
+                if (!webApp || typeof webApp.addToHomeScreen !== 'function') return;
+
+                var KEY = 'tweitaa_homescreen_prompt_ts';
+                var now = Date.now();
+                var FORTY_EIGHT_HOURS = 48 * 60 * 60 * 1000;
+
+                var last = parseInt(localStorage.getItem(KEY) || '0', 10);
+                if (now - last < FORTY_EIGHT_HOURS) return;
+
+                setTimeout(function() {
+                    if (webApp.showConfirm) {
+                        try {
+                            webApp.showConfirm('توئیتا رو به صفحه اصلی گوشیت اضافه کن تا سریع‌تر بازش کنی. اضافه کنم؟', function(ok) {
+                                if (ok) {
+                                    try { webApp.addToHomeScreen(); } catch(e) {}
+                                }
+                                localStorage.setItem(KEY, String(Date.now()));
+                            });
+                            return;
+                        } catch(e) {}
+                    }
+                    if (confirm('توئیتا رو به صفحه اصلی گوشیت اضافه کنم؟')) {
+                        try { webApp.addToHomeScreen(); } catch(e) {}
+                    }
+                    localStorage.setItem(KEY, String(Date.now()));
+                }, 3000);
+            }
+
             premiumBanner.addEventListener('click', function() {
                 navigateTo('premium');
             });
@@ -2606,6 +2615,8 @@
                 loadSuggestions();
                 loadFeedPage();
 
+                maybePromptAddToHomeScreen();
+
                 var urlParams = new URLSearchParams(window.location.search);
                 var tweetParam = urlParams.get('tweet') || urlParams.get('tgWebAppStartParam');
 
@@ -2614,9 +2625,22 @@
                 }
 
                 if (tweetParam) {
-                    setTimeout(function() {
-                        openTweetModal(tweetParam);
-                    }, 600);
+                    var openedKey = 'tweitaa_opened_startparam_' + tweetParam;
+                    var alreadyOpened = localStorage.getItem(openedKey);
+                    if (!alreadyOpened) {
+                        localStorage.setItem(openedKey, '1');
+
+                        var keys = Object.keys(localStorage).filter(function(k) {
+                            return k.indexOf('tweitaa_opened_startparam_') === 0;
+                        });
+                        if (keys.length > 30) {
+                            keys.slice(0, keys.length - 30).forEach(function(k) { localStorage.removeItem(k); });
+                        }
+
+                        setTimeout(function() {
+                            openTweetModal(tweetParam);
+                        }, 600);
+                    }
                     window.history.replaceState({}, '', window.location.pathname);
                 }
             }
