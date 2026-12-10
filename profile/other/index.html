@@ -64,7 +64,7 @@
             flex-direction: column;
             overflow-x: hidden;
             transition: background 0.3s ease, color 0.3s ease;
-            padding-bottom: 80px;
+            padding-bottom: 40px;
         }
 
         body::before {
@@ -137,7 +137,7 @@
             max-width: 600px;
             width: 100%;
             margin: 0 auto;
-            padding: 60px 0 100px;
+            padding: 60px 0 40px;
         }
 
         .profile-card {
@@ -220,6 +220,13 @@
             background: var(--bg2);
             border-radius: 12px;
             border-right: 3px solid var(--primary);
+        }
+        .profile-bio a {
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+            word-break: break-all;
         }
         .profile-stats {
             display: flex;
@@ -554,51 +561,6 @@
         .mini-spinner.white { border-color: rgba(255,255,255,0.3); border-top-color: #fff; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .bottom-nav {
-            position: fixed;
-            bottom: 12px;
-            left: 5%;
-            right: 5%;
-            max-width: 500px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1.5px solid var(--bg3);
-            border-radius: 22px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 6px 4px;
-            z-index: 200;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-        }
-        [data-theme="dark"] .bottom-nav {
-            background: rgba(30, 41, 59, 0.75);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-        }
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--text-light);
-            padding: 6px 10px;
-            font-family: var(--font);
-            background: none;
-            border: none;
-            transition: all 0.2s ease;
-            border-radius: 14px;
-        }
-        .nav-item i { font-size: 18px; }
-        .nav-item span { font-size: 9px; font-weight: 700; }
-        .nav-item:active { transform: scale(0.92); }
-        .nav-item.active { color: var(--primary); }
-        .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
-        @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-
         .toast-container {
             position: fixed;
             top: 100px;
@@ -807,6 +769,44 @@
             word-break: break-all;
         }
 
+        .dropdown-menu {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            min-width: 150px;
+            z-index: 5000;
+            overflow: hidden;
+            animation: dropIn 0.2s ease;
+            direction: rtl;
+        }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            width: 100%;
+            text-align: right;
+        }
+        .dropdown-item:hover { background: var(--bg2); }
+        .dropdown-item:active { background: var(--bg3); }
+        .dropdown-item i { font-size: 15px; color: var(--text-light); }
+        .dropdown-item.danger { color: var(--danger); }
+        .dropdown-item.danger i { color: var(--danger); }
+        .dropdown-item.danger:hover { background: rgba(239, 68, 68, 0.1); }
+
         .user-list-item {
             display: flex;
             align-items: center;
@@ -911,29 +911,6 @@
         </div>
     </main>
 
-    <nav class="bottom-nav">
-        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item">
-            <i class="bi bi-house-door-fill"></i>
-            <span>داشبورد</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item">
-            <i class="bi bi-compass"></i>
-            <span>اکسپلور</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item">
-            <i class="bi bi-search"></i>
-            <span>جستجو</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item">
-            <i class="bi bi-person"></i>
-            <span>پروفایل</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item">
-            <i class="bi bi-gear"></i>
-            <span>تنظیمات</span>
-        </a>
-    </nav>
-
     <div class="modal-overlay" id="tweetModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -954,16 +931,6 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="likesListModal">
-        <div class="modal-box" style="max-width:400px;">
-            <div class="modal-header">
-                <div class="modal-title" id="likesListTitle">لایک‌کنندگان</div>
-                <button class="modal-close" id="likesListCloseBtn"><i class="bi bi-x-lg"></i></button>
-            </div>
-            <div class="modal-body" id="likesListBody"></div>
-        </div>
-    </div>
-
     <script>
         (function() {
             'use strict';
@@ -981,10 +948,6 @@
             var usersListTitle = document.getElementById('usersListTitle');
             var usersListBody = document.getElementById('usersListBody');
             var usersListCloseBtn = document.getElementById('usersListCloseBtn');
-            var likesListModal = document.getElementById('likesListModal');
-            var likesListTitle = document.getElementById('likesListTitle');
-            var likesListBody = document.getElementById('likesListBody');
-            var likesListCloseBtn = document.getElementById('likesListCloseBtn');
 
             var currentUser = null;
             var initDataStr = '';
@@ -993,6 +956,11 @@
             var isFollowing = false;
             var tweetsCache = {};
             var dropdownEl = null;
+
+            function openEitaaLink(url) {
+                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
+                else window.open(url, '_blank');
+            }
 
             function navigateTo(page) {
                 var routes = {
@@ -1005,48 +973,64 @@
                 if (routes[page]) window.location.href = routes[page];
             }
 
-            function openEitaaLink(url) {
-                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
-                else window.open(url, '_blank');
-            }
-
-            function handleLinkClick(href) {
-                if (!href) return;
-                var lowerHref = href.toLowerCase();
-                if (lowerHref.indexOf('eitaa.com/tweitaa_app/') > -1) {
-                    var after = href.substring(href.indexOf('tweitaa_app/') + 'tweitaa_app/'.length);
-                    handleInternalLink(after);
-                    return;
-                }
-                if (lowerHref.indexOf('eitaa.com') > -1) { openEitaaLink(href); return; }
-                window.open(href, '_blank');
-            }
-
             function handleInternalLink(path) {
                 if (!path) return;
                 var cleanPath = path.replace(/^\/+|\/+$/g, '');
-                if (!cleanPath) { navigateTo('dashboard'); return; }
+                if (!cleanPath) { window.location.href = '../../dashboard/index.html'; return; }
+
                 var query = '';
                 var qIndex = cleanPath.indexOf('?');
                 if (qIndex > -1) {
                     query = cleanPath.substring(qIndex);
                     cleanPath = cleanPath.substring(0, qIndex);
                 }
+
                 var params = new URLSearchParams(query);
                 var startapp = params.get('startapp') || params.get('tgWebAppStartParam') || params.get('tweet') || params.get('id');
                 if (startapp) {
                     window.location.href = '../../dashboard/index.html?tweet=' + encodeURIComponent(startapp);
                     return;
                 }
+
                 var routes = {
                     'dashboard': '../../dashboard/index.html',
                     'explore': '../../explore/index.html',
                     'search': '../../search/index.html',
                     'profile': '../index.html',
-                    'settings': '../../settings/index.html'
+                    'settings': '../../settings/index.html',
+                    'addChannel': '../../addChannel/index.html'
                 };
+
                 if (routes[cleanPath]) { window.location.href = routes[cleanPath] + query; return; }
+
+                if (cleanPath.indexOf('profile/other') === 0) {
+                    window.location.href = '../other/index.html' + query;
+                    return;
+                }
+                if (cleanPath.indexOf('profile') === 0) {
+                    window.location.href = '../index.html' + query;
+                    return;
+                }
+
                 window.location.href = '../../index.html';
+            }
+
+            function handleLinkClick(href) {
+                if (!href) return;
+                var lowerHref = href.toLowerCase();
+
+                if (lowerHref.indexOf('eitaa.com/tweitaa_app/') > -1) {
+                    var after = href.substring(href.indexOf('tweitaa_app/') + 'tweitaa_app/'.length);
+                    handleInternalLink(after);
+                    return;
+                }
+
+                if (lowerHref.indexOf('eitaa.com') > -1) {
+                    openEitaaLink(href);
+                    return;
+                }
+
+                window.open(href, '_blank');
             }
 
             function linkifyText(text) {
@@ -1186,7 +1170,7 @@
                     : '<i class="bi bi-person-fill"></i>';
                 var badgesHtml = renderBadges(userProfile.badges || '');
                 var bioHtml = userProfile.bio
-                    ? '<div class="profile-bio">' + escapeHtml(userProfile.bio) + '</div>'
+                    ? '<div class="profile-bio">' + linkifyText(userProfile.bio) + '</div>'
                     : '';
                 var followBtnClass = isFollowing ? 'following' : 'primary';
                 var followBtnText = isFollowing ? 'دنبال شده ✓' : 'دنبال کردن';
@@ -1344,6 +1328,8 @@
                             var url = 'https://eitaa.com/tweitaa_app/dashboard?startapp=' + encodeURIComponent(tweetId) + '&btn=مشاهده👀';
                             if (webApp && webApp.openEitaaLink) {
                                 webApp.openEitaaLink('https://eitaa.com/share/url?url=' + encodeURIComponent(url));
+                            } else {
+                                window.open('https://eitaa.com/share/url?url=' + encodeURIComponent(url), '_blank');
                             }
                         } else if (action === 'report') {
                             reportTweet(tweetId);
@@ -1527,34 +1513,6 @@
                 }).join('');
             }
 
-            async function openLikesList(tweetId) {
-                likesListTitle.textContent = 'لایک‌کنندگان';
-                likesListBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
-                likesListModal.classList.add('show');
-                var res = await apiCall('getPostLikes', { message_number: tweetId });
-                if (!res || !res.ok || !Array.isArray(res.data)) {
-                    likesListBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>خطا در دریافت لیست</p></div>';
-                    return;
-                }
-                likesListTitle.textContent = 'لایک‌کنندگان (' + res.data.length + ')';
-                if (res.data.length === 0) {
-                    likesListBody.innerHTML = '<div class="empty-state"><i class="bi bi-heart"></i><p>هنوز کسی لایک نکرده</p></div>';
-                    return;
-                }
-                likesListBody.innerHTML = res.data.map(function(u) {
-                    var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
-                    var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                    var bh = renderBadges(u.badges || '');
-                    return '<div class="user-list-item" onclick="openProfileById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
-                        '<div class="user-list-avatar">' + av + '</div>' +
-                        '<div class="user-list-info">' +
-                            '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
-                            '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
-                        '</div>' +
-                    '</div>';
-                }).join('');
-            }
-
             async function openTweetModal(tweetId) {
                 if (!tweetId) return;
                 tweetModal.classList.add('show');
@@ -1714,7 +1672,9 @@
                         if (webApp.requestFullscreen) webApp.requestFullscreen();
                         if (webApp.BackButton) {
                             webApp.BackButton.show();
-                            webApp.BackButton.onClick(function() { window.history.back(); });
+                            webApp.BackButton.onClick(function() {
+                                window.location.href = '../index.html';
+                            });
                         }
                     } catch(e) {}
                 }
@@ -1818,37 +1778,49 @@
             usersListCloseBtn.addEventListener('click', function() { usersListModal.classList.remove('show'); });
             usersListModal.addEventListener('click', function(e) { if (e.target === usersListModal) usersListModal.classList.remove('show'); });
 
-            likesListCloseBtn.addEventListener('click', function() { likesListModal.classList.remove('show'); });
-            likesListModal.addEventListener('click', function(e) { if (e.target === likesListModal) likesListModal.classList.remove('show'); });
-
             document.addEventListener('click', function(e) {
                 var feedList = document.getElementById('tweetsFeed');
-                if (!feedList || !feedList.contains(e.target)) return;
+                if (feedList && feedList.contains(e.target)) {
+                    var likeBtn = e.target.closest('.like-btn');
+                    if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
 
-                var likeBtn = e.target.closest('.like-btn');
-                if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
+                    var menuBtn = e.target.closest('.tweet-menu-btn');
+                    if (menuBtn) { e.stopPropagation(); openTweetMenu(menuBtn, menuBtn.dataset.id); return; }
 
-                var menuBtn = e.target.closest('.tweet-menu-btn');
-                if (menuBtn) { e.stopPropagation(); openTweetMenu(menuBtn, menuBtn.dataset.id); return; }
+                    var link = e.target.closest('.tweet-link');
+                    if (link) return;
 
-                var link = e.target.closest('.tweet-link');
-                if (link) return;
+                    var avatar = e.target.closest('.tweet-avatar');
+                    if (avatar) return;
 
-                var avatar = e.target.closest('.tweet-avatar');
-                if (avatar) return;
+                    var nameRow = e.target.closest('.tweet-name-row');
+                    if (nameRow) return;
 
-                var nameRow = e.target.closest('.tweet-name-row');
-                if (nameRow) return;
+                    var card = e.target.closest('.tweet-card');
+                    if (card && !e.target.closest('button')) openTweetModal(card.dataset.id);
+                    return;
+                }
 
-                var card = e.target.closest('.tweet-card');
-                if (card && !e.target.closest('button')) openTweetModal(card.dataset.id);
+                var badgeEl = e.target.closest('.badge-icon-clickable');
+                if (badgeEl) {
+                    e.stopPropagation();
+                    var messages = {
+                        'official': 'یعنی از کاربران رسمی توئیتا هست 🙃',
+                        'supporter': 'یعنی از کاربران وفادار توئیتا هست 🥰',
+                        'premium': 'یعنی جزو کاربران پریمیوم توئیتا هست 💫'
+                    };
+                    if (messages[badgeEl.dataset.badge]) {
+                        showToast(messages[badgeEl.dataset.badge], 'info');
+                    }
+                }
             });
 
-            window.navigateTo = navigateTo;
             window.openProfileById = openProfileById;
             window.openProfileByUsername = openProfileByUsername;
             window.openFollowersList = openFollowersList;
             window.openFollowingList = openFollowingList;
+            window.navigateTo = navigateTo;
+            window.handleLinkClick = handleLinkClick;
 
             init();
         })();
