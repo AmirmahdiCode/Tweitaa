@@ -1193,7 +1193,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbwkC8E2tpi73WAtrsr4kTYzjLzlBafkm1yG8C7kFVhIdYROWVNeZE59MUL1T-Tv5CFXcQ/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var topProgressFill = document.getElementById('topProgressFill');
@@ -2050,17 +2050,15 @@
                 applyTheme(theme);
 
                 var urlParams = new URLSearchParams(window.location.search);
-                var idParam = urlParams.get('id');
-                if (!idParam && webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param) {
-                    idParam = webApp.initDataUnsafe.start_param;
+                var idParam = urlParams.get('id') || urlParams.get('username') || urlParams.get('user');
+
+                if (idParam && String(idParam) !== String(currentUser.id)) {
+                    window.location.href = '../profile/other/index.html?id=' + encodeURIComponent(idParam);
+                    return;
                 }
-                if (idParam) {
-                    targetUserId = idParam;
-                    isOwnProfile = String(idParam) === String(currentUser.id);
-                } else {
-                    targetUserId = currentUser.id;
-                    isOwnProfile = true;
-                }
+
+                targetUserId = currentUser.id;
+                isOwnProfile = true;
 
                 showProgress();
 
