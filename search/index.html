@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>توئیتا - جستجو</title>
+    <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Kamva';
+            src: url('../other/kamva.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg2: #f5f5f5;
+            --bg3: #e0e0e0;
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --primary-light: #fdba74;
+            --primary-rgb: 249, 115, 22;
+            --dark: #1f2937;
+            --text: #374151;
+            --text-light: #9ca3af;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+            --border: 1px solid rgba(0, 0, 0, 0.08);
+            --success: #10b981;
+            --danger: #ef4444;
+            --link-color: #3b82f6;
+            --font: 'Kamva', Tahoma, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --bg2: #1e293b;
+            --bg3: #334155;
+            --dark: #f8fafc;
+            --text: #cbd5e1;
+            --text-light: #64748b;
+            --card-bg: #1e293b;
+            --border: 1px solid rgba(255, 255, 255, 0.08);
+            --link-color: #60a5fa;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+        }
+        img { pointer-events: none; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding-bottom: 80px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 99;
+            pointer-events: none;
+        }
+        [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+        [data-theme="dark"] .bg-animation {
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+
+        .top-progress {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: transparent;
+            z-index: 999;
+        }
+        .top-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
+        }
+
+        .header {
+            position: sticky;
+            top: 52px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        [data-theme="dark"] .header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .header-inner { display: flex; align-items: center; gap: 10px; }
+        .header-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .header-typo { height: 26px; object-fit: contain; }
+
+        .main-container {
+            flex: 1;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 60px 0 100px;
+        }
+
+        .search-hero {
+            padding: 16px 12px 0;
+        }
+        .search-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-title i { color: var(--primary); }
+        .search-subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 4px 4px 4px 4px;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1), var(--shadow);
+        }
+        .search-box-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .search-box:focus-within .search-box-icon { color: var(--primary); }
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 4px;
+            font-family: var(--font);
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            font-weight: 600;
+            min-width: 0;
+        }
+        .search-input::placeholder {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .search-clear-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .search-clear-btn.visible { display: flex; }
+        .search-clear-btn:hover { background: var(--bg2); color: var(--danger); }
+        .search-clear-btn:active { transform: scale(0.9); }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filters::-webkit-scrollbar { height: 0; }
+        .filter-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 20px;
+            font-family: var(--font);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .filter-chip i { font-size: 13px; }
+        .filter-chip:hover { border-color: var(--primary); }
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+        .filter-chip.active i { color: #fff; }
+
+        .search-stats {
+            padding: 14px 12px 8px;
+            font-size: 11.5px;
+            color: var(--text-light);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 30px;
+        }
+        .search-stats i { color: var(--primary); }
+        .search-stats .count {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes cardIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .result-card:hover {
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.1);
+            transform: translateY(-1px);
+        }
+        .result-card:hover::before { opacity: 1; }
+        .result-card:active { transform: scale(0.99); }
+
+        .result-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bg3), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--text-light);
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid var(--bg2);
+            position: relative;
+        }
+        .result-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .result-avatar.channel-avatar {
+            border-radius: 14px;
+        }
+        .result-avatar-type {
+            position: absolute;
+            bottom: -2px;
+            left: -2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #fff;
+            border: 2px solid var(--card-bg);
+        }
+        .result-avatar-type.user { background: #3b82f6; }
+        .result-avatar-type.channel { background: #10b981; }
+
+        .result-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 3px;
+            flex-wrap: wrap;
+        }
+        .result-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .result-username {
+            font-size: 11px;
+            color: var(--text-light);
+            direction: ltr;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .result-bio {
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: var(--text-light);
+            margin-top: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        .result-bio strong {
+            color: var(--primary);
+            font-weight: 800;
+            background: rgba(249, 115, 22, 0.1);
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .result-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            font-size: 10px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+        .result-meta span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .result-meta i {
+            font-size: 11px;
+            color: var(--primary);
+        }
+
+        .result-match-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 7px;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--primary);
+            border-radius: 8px;
+            font-size: 9.5px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .badge-icon {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .empty-state i {
+            font-size: 56px;
+            margin-bottom: 16px;
+            display: block;
+            color: var(--primary);
+            opacity: 0.4;
+        }
+        .empty-state h3 {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+        .empty-state p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .suggestions {
+            padding: 20px 12px;
+        }
+        .suggestions-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .suggestions-title i { color: var(--primary); }
+        .suggestions-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .suggestion-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 20px;
+            font-family: var(--font);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .suggestion-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .suggestion-chip:active { transform: scale(0.97); }
+        .suggestion-chip i { color: var(--primary); font-size: 12px; }
+
+        .feed-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 40px 20px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .mini-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--bg3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 5%;
+            right: 5%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--bg3);
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 4px;
+            z-index: 200;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+        [data-theme="dark"] .bottom-nav {
+            background: rgba(30, 41, 59, 0.75);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 6px 10px;
+            font-family: var(--font);
+            background: none;
+            border: none;
+            transition: all 0.2s ease;
+            border-radius: 14px;
+        }
+        .nav-item i { font-size: 18px; }
+        .nav-item span { font-size: 9px; font-weight: 700; }
+        .nav-item:active { transform: scale(0.92); }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
+        @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            left: 5%;
+            right: 5%;
+            max-width: 400px;
+            margin: 0 auto;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--danger);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+            animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
+        .toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+    <div class="top-progress" id="topProgress"><div class="top-progress-fill" id="topProgressFill"></div></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <img src="../images/logo.png" alt="توئیتا" class="header-logo">
+            <img src="../images/nameP.png" alt="توئیتا" class="header-typo">
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="search-hero">
+            <div class="search-title"><i class="bi bi-search"></i> جستجو</div>
+            <div class="search-subtitle">کاربران و کانال‌ها را پیدا کن</div>
+
+            <div class="search-box" id="searchBox">
+                <div class="search-box-icon"><i class="bi bi-search"></i></div>
+                <input type="text" class="search-input" id="searchInput" placeholder="اسم، یوزرنیم، آیدی یا قسمتی از بیو..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button class="search-clear-btn" id="searchClearBtn" aria-label="پاک کردن">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="filters" id="filters">
+                <button class="filter-chip active" data-filter="all">
+                    <i class="bi bi-grid-fill"></i> همه
+                </button>
+                <button class="filter-chip" data-filter="user">
+                    <i class="bi bi-person-fill"></i> کاربران
+                </button>
+                <button class="filter-chip" data-filter="channel">
+                    <i class="bi bi-megaphone-fill"></i> کانال‌ها
+                </button>
+            </div>
+        </div>
+
+        <div class="search-stats" id="searchStats"></div>
+
+        <div class="results-list" id="resultsList"></div>
+
+        <div class="suggestions" id="suggestions">
+            <div class="suggestions-title"><i class="bi bi-lightbulb-fill"></i> پیشنهاد جستجو</div>
+            <div class="suggestions-chips" id="suggestionsChips"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item">
+            <i class="bi bi-house-door-fill"></i>
+            <span>داشبورد</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item">
+            <i class="bi bi-compass"></i>
+            <span>اکسپلور</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item active">
+            <i class="bi bi-search"></i>
+            <span>جستجو</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item">
+            <i class="bi bi-person"></i>
+            <span>پروفایل</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item">
+            <i class="bi bi-gear"></i>
+            <span>تنظیمات</span>
+        </a>
+    </nav>
+
+    <script>
+        (function() {
+            'use strict';
+
+            var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
+            var webApp = window.Eitaa && window.Eitaa.WebApp;
+
+            var topProgressFill = document.getElementById('topProgressFill');
+            var toastContainer = document.getElementById('toastContainer');
+            var searchInput = document.getElementById('searchInput');
+            var searchClearBtn = document.getElementById('searchClearBtn');
+            var filtersEl = document.getElementById('filters');
+            var searchStats = document.getElementById('searchStats');
+            var resultsList = document.getElementById('resultsList');
+            var suggestions = document.getElementById('suggestions');
+            var suggestionsChips = document.getElementById('suggestionsChips');
+
+            var currentUser = null;
+            var initDataStr = '';
+            var allItems = [];
+            var filteredItems = [];
+            var currentFilter = 'all';
+            var searchDebounce = null;
+            var isLoadingData = false;
+
+            var PERSIAN_CHARS = 'آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+            var ARABIC_TO_PERSIAN = {
+                'ي': 'ی', 'ك': 'ک', 'ة': 'ه', 'ۀ': 'ه', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا',
+                'ؤ': 'و', 'ئ': 'ی', 'ء': '', '٠': '۰', '١': '۱', '٢': '۲', '٣': '۳', '٤': '۴',
+                '٥': '۵', '٦': '۶', '٧': '۷', '٨': '۸', '٩': '۹'
+            };
+            var EN_TO_FA_DIGITS = { '0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹' };
+            var FA_TO_EN_DIGITS = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+            var EN_TO_FA_LETTERS = {
+                'a':'ا','b':'ب','c':'ک','d':'د','e':'ا','f':'ف','g':'گ','h':'ه','i':'ی','j':'ج',
+                'k':'ک','l':'ل','m':'م','n':'ن','o':'و','p':'پ','q':'ق','r':'ر','s':'س','t':'ت',
+                'u':'و','v':'و','w':'و','x':'کس','y':'ی','z':'ز'
+            };
+            var FA_TO_EN_LETTERS = {
+                'ا':'a','آ':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh',
+                'د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t',
+                'ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'gh','ک':'k','گ':'g','ل':'l','م':'m','ن':'n',
+                'و':'v','ه':'h','ی':'y'
+            };
+
+            function normalizeText(str) {
+                if (!str) return '';
+                var s = String(str).toLowerCase().trim();
+                s = s.replace(/[\u064B-\u065F\u0670]/g, '');
+                s = s.replace(/[يﻯﻰﻱ]/g, 'ی');
+                s = s.replace(/[كﻙﻚ]/g, 'ک');
+                s = s.replace(/[أإآ]/g, 'ا');
+                s = s.replace(/ة/g, 'ه');
+                s = s.replace(/[ؤئ]/g, function(m) { return m === 'ؤ' ? 'و' : 'ی'; });
+                for (var ar in ARABIC_TO_PERSIAN) {
+                    s = s.split(ar).join(ARABIC_TO_PERSIAN[ar]);
+                }
+                s = s.replace(/[۰-۹]/g, function(d) { return FA_TO_EN_DIGITS[d] || d; });
+                s = s.replace(/[^\w\s\u0600-\u06FF]/g, ' ');
+                s = s.replace(/\s+/g, ' ').trim();
+                return s;
+            }
+
+            function toPersianLetters(str) {
+                var s = normalizeText(str);
+                var result = '';
+                for (var i = 0; i < s.length; i++) {
+                    var ch = s.charAt(i);
+                    if (EN_TO_FA_LETTERS[ch]) result += EN_TO_FA_LETTERS[ch];
+                    else result += ch;
+                }
+                return result;
+            }
+
+            function toEnglishLetters(str) {
+                var s = normalizeText(str);
+                var result = '';
+                for (var i = 0; i < s.length; i++) {
+                    var ch = s.charAt(i);
+                    if (FA_TO_EN_LETTERS[ch]) result += FA_TO_EN_LETTERS[ch];
+                    else result += ch;
+                }
+                return result;
+            }
+
+            function levenshtein(a, b) {
+                if (a.length === 0) return b.length;
+                if (b.length === 0) return a.length;
+                if (a === b) return 0;
+                var matrix = [];
+                for (var i = 0; i <= b.length; i++) matrix[i] = [i];
+                for (var j = 0; j <= a.length; j++) matrix[0][j] = j;
+                for (i = 1; i <= b.length; i++) {
+                    for (j = 1; j <= a.length; j++) {
+                        if (b.charAt(i - 1) === a.charAt(j - 1)) matrix[i][j] = matrix[i - 1][j - 1];
+                        else matrix[i][j] = Math.min(
+                            matrix[i - 1][j - 1] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j] + 1
+                        );
+                    }
+                }
+                return matrix[b.length][a.length];
+            }
+
+            function scoreMatch(haystack, needle) {
+                if (!haystack || !needle) return 0;
+                var h = normalizeText(haystack);
+                var n = normalizeText(needle);
+                if (!h || !n) return 0;
+
+                if (h === n) return 1000;
+                if (h.indexOf(n) === 0) return 800 + (n.length / h.length) * 100;
+                if (h.indexOf(n) > -1) return 600 + (n.length / h.length) * 100;
+
+                var hFa = toPersianLetters(haystack);
+                var nFa = toPersianLetters(needle);
+                if (hFa === nFa) return 950;
+                if (hFa.indexOf(nFa) === 0) return 750;
+                if (hFa.indexOf(nFa) > -1) return 550;
+
+                var hEn = toEnglishLetters(haystack);
+                var nEn = toEnglishLetters(needle);
+                if (hEn === nEn) return 900;
+                if (hEn.indexOf(nEn) === 0) return 700;
+                if (hEn.indexOf(nEn) > -1) return 500;
+
+                var hWords = h.split(/\s+/);
+                var nWords = n.split(/\s+/);
+                for (var i = 0; i < hWords.length; i++) {
+                    for (var j = 0; j < nWords.length; j++) {
+                        if (hWords[i] === nWords[j]) return 400;
+                        if (hWords[i].indexOf(nWords[j]) === 0) return 350;
+                        if (hWords[i].indexOf(nWords[j]) > -1) return 300;
+                    }
+                }
+
+                var maxLen = Math.max(h.length, n.length);
+                if (maxLen > 0 && maxLen <= 30) {
+                    var dist = levenshtein(h, n);
+                    if (dist <= Math.max(1, Math.floor(maxLen * 0.3))) {
+                        return Math.round(200 * (1 - dist / maxLen));
+                    }
+                }
+
+                var hTokens = h.split(/\s+/);
+                var nTokens = n.split(/\s+/);
+                var fuzzyScore = 0;
+                for (var k = 0; k < nTokens.length; k++) {
+                    var best = 0;
+                    for (var m = 0; m < hTokens.length; m++) {
+                        var d2 = levenshtein(hTokens[m], nTokens[k]);
+                        var ml = Math.max(hTokens[m].length, nTokens[k].length);
+                        if (ml > 0) {
+                            var sim = 1 - d2 / ml;
+                            if (sim > best) best = sim;
+                        }
+                    }
+                    if (best > 0.6) fuzzyScore += best * 100;
+                }
+                return Math.round(fuzzyScore / Math.max(1, nTokens.length));
+            }
+
+            function highlightText(text, query) {
+                if (!text || !query) return escapeHtml(text || '');
+                var escaped = escapeHtml(text);
+                var normQuery = normalizeText(query);
+                if (!normQuery || normQuery.length < 1) return escaped;
+
+                var variants = [query, normQuery];
+                var fa = toPersianLetters(query);
+                var en = toEnglishLetters(query);
+                if (fa && fa !== normQuery) variants.push(fa);
+                if (en && en !== normQuery) variants.push(en);
+
+                var result = escaped;
+                for (var v = 0; v < variants.length; v++) {
+                    var q = variants[v];
+                    if (!q || q.length < 1) continue;
+                    try {
+                        var escapedQ = escapeRegExp(q);
+                        var re = new RegExp('(' + escapedQ + ')', 'gi');
+                        result = result.replace(re, '<strong>$1</strong>');
+                    } catch(e) {}
+                }
+                return result;
+            }
+
+            function escapeRegExp(s) {
+                return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+            }
+
+            function renderBadges(badgesStr) {
+                if (!badgesStr) return '';
+                var badges = String(badgesStr).split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+                var html = '';
+                badges.forEach(function(b) {
+                    if (b === 'official') html += '<img src="../images/blueTic.png" class="badge-icon" alt="">';
+                    else if (b === 'premium') html += '<img src="../images/premium.png" class="badge-icon" alt="">';
+                    else if (b === 'supporter') html += '<img src="../images/tweitaaYar.png" class="badge-icon" alt="">';
+                });
+                return html;
+            }
+
+            function navigateTo(page) {
+                var routes = {
+                    'dashboard': '../dashboard/index.html',
+                    'explore': '../explore/index.html',
+                    'search': './index.html',
+                    'profile': '../profile/index.html',
+                    'settings': '../settings/index.html'
+                };
+                if (routes[page]) window.location.href = routes[page];
+            }
+
+            function openProfileById(userId) {
+                if (!userId) return;
+                if (currentUser && String(userId) === String(currentUser.id)) {
+                    window.location.href = '../profile/index.html';
+                    return;
+                }
+                window.location.href = '../profile/other/index.html?id=' + encodeURIComponent(userId);
+            }
+
+            function showProgress() { topProgressFill.style.width = '70%'; }
+            function finishProgress() {
+                topProgressFill.style.width = '100%';
+                setTimeout(function() { topProgressFill.style.width = '0%'; }, 400);
+            }
+
+            function showToast(msg, type) {
+                var toast = document.createElement('div');
+                toast.className = 'toast' + (type ? ' ' + type : '');
+                var icon = 'bi-exclamation-triangle-fill';
+                if (type === 'success') icon = 'bi-check-circle-fill';
+                else if (type === 'info') icon = 'bi-info-circle-fill';
+                toast.innerHTML = '<i class="bi ' + icon + '"></i><span>' + msg + '</span>';
+                toastContainer.appendChild(toast);
+                setTimeout(function() { toast.remove(); }, 4000);
+            }
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('tweitaa_theme', theme);
+            }
+
+            async function apiCall(action, params) {
+                try {
+                    var p = Object.assign({}, params || {});
+                    if (currentUser && currentUser.id && !p.eitaa_id) {
+                        p.eitaa_id = String(currentUser.id);
+                    }
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) {
+                        p.current_eitaa_id = String(currentUser.id);
+                    }
+                    var payload = {
+                        action: action,
+                        params: p,
+                        initData: initDataStr || ''
+                    };
+                    var r = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    return await r.json();
+                } catch(e) {
+                    return { ok: false, error: 'network' };
+                }
+            }
+
+            async function loadAllItems() {
+                if (isLoadingData) return;
+                isLoadingData = true;
+                showProgress();
+
+                try {
+                    var res = await apiCall('getRandomSuggestions', {});
+                    var items = [];
+                    if (res && res.ok && res.data) {
+                        if (Array.isArray(res.data)) items = res.data;
+                        else if (Array.isArray(res.data.items)) items = res.data.items;
+                        else if (Array.isArray(res.data.suggestions)) items = res.data.suggestions;
+                    }
+
+                    allItems = items
+                        .filter(function(item) {
+                            return String(item.eitaa_id) !== String(currentUser.id);
+                        })
+                        .map(function(item) {
+                            var type = item.type || 'user';
+                            var first = item.first_name || '';
+                            var last = item.last_name || '';
+                            var fullName = type === 'channel'
+                                ? (first || item.username || item.eitaa_id)
+                                : ((first + ' ' + last).trim() || 'کاربر');
+
+                            return {
+                                id: String(item.eitaa_id),
+                                type: type,
+                                first_name: first,
+                                last_name: last,
+                                fullName: fullName,
+                                username: item.username || '',
+                                bio: item.bio || '',
+                                image: item.profile_image || '',
+                                badges: item.badges || (item.is_official ? 'official' : ''),
+                                followers: item.followers_count || 0,
+                                following: item.following || '',
+                                is_official: item.is_official || false
+                            };
+                        });
+
+                    renderSuggestions();
+                    applySearch();
+                } catch(e) {
+                    console.error('loadAllItems error:', e);
+                    resultsList.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><h3>خطا در بارگذاری</h3><p>لطفاً دوباره تلاش کن</p></div>';
+                }
+
+                finishProgress();
+                isLoadingData = false;
+            }
+
+            function renderSuggestions() {
+                if (!allItems.length) {
+                    suggestions.innerHTML = '';
+                    return;
+                }
+
+                var officialChannels = allItems.filter(function(i) { return i.type === 'channel' && i.is_official; }).slice(0, 3);
+                var topUsers = allItems.slice().sort(function(a, b) { return b.followers - a.followers; }).slice(0, 3);
+
+                var chips = [];
+                officialChannels.forEach(function(c) {
+                    chips.push({ label: c.fullName, query: c.username || c.fullName, icon: 'bi-megaphone-fill' });
+                });
+                topUsers.forEach(function(u) {
+                    if (!chips.find(function(c) { return c.query === u.username; })) {
+                        chips.push({ label: u.fullName, query: u.username || u.fullName, icon: 'bi-person-fill' });
+                    }
+                });
+
+                if (chips.length === 0) {
+                    suggestions.innerHTML = '';
+                    return;
+                }
+
+                suggestionsChips.innerHTML = chips.map(function(c) {
+                    return '<button class="suggestion-chip" data-query="' + escapeHtml(c.query) + '">' +
+                        '<i class="bi ' + c.icon + '"></i>' +
+                        escapeHtml(c.label) +
+                    '</button>';
+                }).join('');
+
+                suggestionsChips.querySelectorAll('.suggestion-chip').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        searchInput.value = btn.dataset.query;
+                        searchClearBtn.classList.add('visible');
+                        applySearch();
+                    });
+                });
+            }
+
+            function applySearch() {
+                var query = searchInput.value.trim();
+
+                if (!query) {
+                    resultsList.innerHTML = '';
+                    searchStats.innerHTML = '';
+                    suggestions.style.display = 'block';
+                    return;
+                }
+
+                suggestions.style.display = 'none';
+                searchClearBtn.classList.add('visible');
+
+                var filterType = currentFilter;
+                var scored = [];
+
+                for (var i = 0; i < allItems.length; i++) {
+                    var item = allItems[i];
+                    if (filterType !== 'all' && item.type !== filterType) continue;
+
+                    var nameScore = scoreMatch(item.fullName, query);
+                    var usernameScore = scoreMatch(item.username, query);
+                    var idScore = scoreMatch(item.id, query);
+                    var bioScore = scoreMatch(item.bio, query) * 0.4;
+
+                    var bestScore = Math.max(nameScore, usernameScore, idScore, bioScore);
+
+                    if (bestScore > 0) {
+                        scored.push({
+                            item: item,
+                            score: bestScore,
+                            matchField: nameScore === bestScore ? 'name'
+                                : usernameScore === bestScore ? 'username'
+                                : idScore === bestScore ? 'id'
+                                : 'bio'
+                        });
+                    }
+                }
+
+                scored.sort(function(a, b) {
+                    if (b.score !== a.score) return b.score - a.score;
+                    if (b.item.followers !== a.item.followers) return b.item.followers - a.item.followers;
+                    return 0;
+                });
+
+                filteredItems = scored;
+
+                if (scored.length === 0) {
+                    resultsList.innerHTML = '<div class="empty-state">' +
+                        '<i class="bi bi-search"></i>' +
+                        '<h3>نتیجه‌ای پیدا نشد</h3>' +
+                        '<p>عبارت دیگری را امتحان کن یا فیلتر را تغییر بده</p>' +
+                    '</div>';
+                    searchStats.innerHTML = '<i class="bi bi-info-circle"></i> <span>هیچ نتیجه‌ای برای «' + escapeHtml(query) + '» پیدا نشد</span>';
+                    return;
+                }
+
+                var userCount = scored.filter(function(s) { return s.item.type === 'user'; }).length;
+                var channelCount = scored.filter(function(s) { return s.item.type === 'channel'; }).length;
+
+                var statsText = '<i class="bi bi-search"></i> <span class="count">' + scored.length + '</span> نتیجه برای «' + escapeHtml(query) + '»';
+                if (filterType === 'all' && userCount > 0 && channelCount > 0) {
+                    statsText += ' <span style="color:var(--text-light);font-weight:500;">(' + userCount + ' کاربر، ' + channelCount + ' کانال)</span>';
+                }
+                searchStats.innerHTML = statsText;
+
+                renderResults(scored, query);
+            }
+
+            function renderResults(scored, query) {
+                var html = scored.map(function(entry) {
+                    var item = entry.item;
+                    var isChannel = item.type === 'channel';
+                    var avatarClass = 'result-avatar' + (isChannel ? ' channel-avatar' : '');
+                    var avatarContent = item.image
+                        ? '<img src="' + escapeHtml(item.image) + '" alt="">'
+                        : '<i class="bi ' + (isChannel ? 'bi-megaphone-fill' : 'bi-person-fill') + '"></i>';
+                    var typeIcon = isChannel ? 'bi-megaphone-fill' : 'bi-person-fill';
+                    var badgesHtml = renderBadges(item.badges);
+
+                    var matchBadge = '';
+                    if (entry.matchField === 'username') matchBadge = '<span class="result-match-badge"><i class="bi bi-at"></i> یوزرنیم</span>';
+                    else if (entry.matchField === 'bio') matchBadge = '<span class="result-match-badge"><i class="bi bi-card-text"></i> بیو</span>';
+                    else if (entry.matchField === 'id') matchBadge = '<span class="result-match-badge"><i class="bi bi-hash"></i> آیدی</span>';
+                    else if (entry.matchField === 'name') matchBadge = '<span class="result-match-badge"><i class="bi bi-person"></i> نام</span>';
+
+                    var bioHtml = item.bio
+                        ? '<div class="result-bio">' + highlightText(item.bio, query) + '</div>'
+                        : '';
+
+                    var metaHtml = '<div class="result-meta">';
+                    if (isChannel) {
+                        metaHtml += '<span><i class="bi bi-megaphone"></i> کانال</span>';
+                        if (item.is_official) metaHtml += '<span><i class="bi bi-patch-check-fill"></i> رسمی</span>';
+                    } else {
+                        metaHtml += '<span><i class="bi bi-person"></i> کاربر</span>';
+                    }
+                    metaHtml += '<span><i class="bi bi-people-fill"></i> ' + item.followers + ' دنبال‌کننده</span>';
+                    metaHtml += '</div>';
+
+                    return '<div class="result-card" data-id="' + escapeHtml(item.id) + '">' +
+                        '<div class="' + avatarClass + '">' +
+                            avatarContent +
+                            '<div class="result-avatar-type ' + (isChannel ? 'channel' : 'user') + '">' +
+                                '<i class="bi ' + typeIcon + '"></i>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="result-info">' +
+                            '<div class="result-header">' +
+                                '<div class="result-name">' + highlightText(item.fullName, query) + badgesHtml + '</div>' +
+                                matchBadge +
+                            '</div>' +
+                            (item.username ? '<div class="result-username">@' + highlightText(item.username, query) + '</div>' : '') +
+                            bioHtml +
+                            metaHtml +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+
+                resultsList.innerHTML = html;
+
+                resultsList.querySelectorAll('.result-card').forEach(function(card) {
+                    card.addEventListener('click', function() {
+                        openProfileById(card.dataset.id);
+                    });
+                });
+            }
+
+            function handleInput() {
+                var val = searchInput.value.trim();
+                if (val) searchClearBtn.classList.add('visible');
+                else searchClearBtn.classList.remove('visible');
+
+                clearTimeout(searchDebounce);
+                searchDebounce = setTimeout(function() {
+                    applySearch();
+                }, 200);
+            }
+
+            filtersEl.querySelectorAll('.filter-chip').forEach(function(chip) {
+                chip.addEventListener('click', function() {
+                    filtersEl.querySelectorAll('.filter-chip').forEach(function(c) {
+                        c.classList.remove('active');
+                    });
+                    chip.classList.add('active');
+                    currentFilter = chip.dataset.filter;
+                    if (searchInput.value.trim()) {
+                        applySearch();
+                    }
+                });
+            });
+
+            searchInput.addEventListener('input', handleInput);
+            searchInput.addEventListener('search', handleInput);
+
+            searchClearBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                searchClearBtn.classList.remove('visible');
+                applySearch();
+                searchInput.focus();
+            });
+
+            async function init() {
+                if (webApp) {
+                    try {
+                        webApp.ready();
+                        webApp.expand();
+                        if (webApp.requestFullscreen) webApp.requestFullscreen();
+                        if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
+                    } catch(e) {}
+                }
+
+                initDataStr = (webApp && webApp.initData) ? webApp.initData : '';
+                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
+                    ? webApp.initDataUnsafe.user : null;
+
+                if (!currentUser || !currentUser.id) {
+                    window.location.href = '../index.html';
+                    return;
+                }
+
+                var theme = 'light';
+                if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
+                else theme = localStorage.getItem('tweitaa_theme') || 'light';
+                applyTheme(theme);
+
+                if (webApp && webApp.onEvent) {
+                    try {
+                        webApp.onEvent('themeChanged', function() {
+                            applyTheme(webApp.colorScheme || 'light');
+                        });
+                    } catch(e) {}
+                }
+
+                resultsList.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری داده‌ها...</span></div>';
+
+                await loadAllItems();
+
+                resultsList.innerHTML = '';
+
+                var urlParams = new URLSearchParams(window.location.search);
+                var qParam = urlParams.get('q') || urlParams.get('query');
+                if (qParam) {
+                    searchInput.value = qParam;
+                    searchClearBtn.classList.add('visible');
+                    applySearch();
+                }
+
+                setTimeout(function() {
+                    searchInput.focus();
+                }, 300);
+            }
+
+            window.navigateTo = navigateTo;
+            window.openProfileById = openProfileById;
+
+            init();
+        })();
+    </script>
+</body>
+</html>
