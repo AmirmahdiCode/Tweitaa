@@ -1969,22 +1969,57 @@
                         ctx.restore();
                     }
 
-                    var dataUrl = canvas.toDataURL('image/png');
-                    var link = document.createElement('a');
-                    link.download = 'tweitaa-' + shareTweetId + '.png';
-                    link.href = dataUrl;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                    var fileName = 'tweitaa-' + shareTweetId + '.png';
+                    var canUseSDK = webApp && typeof webApp.downloadFile === 'function';
 
-                    showToast('تصویر ذخیره شد', 'success');
+                    canvas.toBlob(function(blob) {
+                        if (!blob) {
+                            showToast('خطا در ساخت تصویر');
+                            shareDownloadBtn.disabled = false;
+                            shareDownloadBtn.innerHTML = originalHtml;
+                            return;
+                        }
+                        var blobUrl = URL.createObjectURL(blob);
+
+                        if (canUseSDK) {
+                            try {
+                                webApp.downloadFile({
+                                    url: blobUrl,
+                                    file_name: fileName
+                                });
+                                showToast('دانلود شروع شد', 'success');
+                            } catch(err) {
+                                console.error('downloadFile error:', err);
+                                var link = document.createElement('a');
+                                link.download = fileName;
+                                link.href = blobUrl;
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                                showToast('تصویر ذخیره شد', 'success');
+                            }
+                        } else {
+                            var link2 = document.createElement('a');
+                            link2.download = fileName;
+                            link2.href = blobUrl;
+                            document.body.appendChild(link2);
+                            link2.click();
+                            document.body.removeChild(link2);
+                            showToast('تصویر ذخیره شد', 'success');
+                        }
+
+                        setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 30000);
+
+                        shareDownloadBtn.disabled = false;
+                        shareDownloadBtn.innerHTML = originalHtml;
+                    }, 'image/png');
+
                 } catch (err) {
                     console.error('Download error:', err);
                     showToast('خطا در ساخت تصویر');
+                    shareDownloadBtn.disabled = false;
+                    shareDownloadBtn.innerHTML = originalHtml;
                 }
-
-                shareDownloadBtn.disabled = false;
-                shareDownloadBtn.innerHTML = originalHtml;
             }
 
             function copyShareLink() {
