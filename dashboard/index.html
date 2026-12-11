@@ -146,6 +146,45 @@
         .header-logo:hover { transform: rotate(-10deg) scale(1.05); }
         .header-typo { height: 26px; object-fit: contain; }
 
+        .refresh-fab {
+            position: fixed;
+            top: 118px;
+            right: 16px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 95;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .refresh-fab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: rotate(15deg) scale(1.05);
+        }
+        .refresh-fab:active { transform: scale(0.92); }
+        .refresh-fab.spinning i { animation: spin 1s linear infinite; }
+        .refresh-fab.success {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .refresh-fab.success i { animation: checkPop 0.5s ease; }
+        @keyframes checkPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+
         .main-container {
             flex: 1;
             max-width: 600px;
@@ -287,6 +326,7 @@
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
         }
         .trend-card::before {
             content: '';
@@ -378,12 +418,9 @@
             transition: all 0.25s ease;
             flex-shrink: 0;
             position: relative;
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
         }
         .suggest-item:hover { border-color: var(--primary); transform: translateY(-2px); }
-        .suggest-item.selected {
-            border-color: var(--primary);
-            background: rgba(249, 115, 22, 0.05);
-        }
         .suggest-avatar {
             width: 48px;
             height: 48px;
@@ -480,6 +517,67 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        .skeleton-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0.7;
+        }
+
+        .skeleton-line {
+            height: 10px;
+            border-radius: 6px;
+            background: linear-gradient(
+                90deg,
+                var(--bg2) 0%,
+                var(--bg3) 50%,
+                var(--bg2) 100%
+            );
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+        }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.tall { height: 14px; }
+
+        .skeleton-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .skeleton-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(
+                90deg,
+                var(--bg2) 0%,
+                var(--bg3) 50%,
+                var(--bg2) 100%
+            );
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .skeleton-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
         .feed-list {
             display: flex;
             flex-direction: column;
@@ -493,7 +591,7 @@
             border-radius: 14px;
             padding: 12px 14px;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
             position: relative;
             overflow: hidden;
         }
@@ -502,7 +600,7 @@
             box-shadow: 0 4px 20px rgba(249, 115, 22, 0.08);
         }
         @keyframes cardIn {
-            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            0% { opacity: 0; transform: translateY(15px) scale(0.98); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .tweet-head {
@@ -549,7 +647,6 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
         .tweet-menu-btn {
             width: 28px;
             height: 28px;
@@ -1098,6 +1195,10 @@
         </div>
     </header>
 
+    <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
+        <i class="bi bi-arrow-clockwise"></i>
+    </button>
+
     <main class="main-container">
         <div class="premium-banner" id="premiumBanner">
             <div class="premium-icon">
@@ -1113,16 +1214,12 @@
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-fire"></i> داغ‌ترین توئیت‌ها</div>
         </div>
-        <div class="trending-scroll" id="trendingScroll">
-            <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
-        </div>
+        <div class="trending-scroll" id="trendingScroll"></div>
 
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-people-fill"></i> پیشنهاد برای دنبال کردن</div>
         </div>
-        <div class="suggest-scroll" id="suggestScroll">
-            <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
-        </div>
+        <div class="suggest-scroll" id="suggestScroll"></div>
 
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-collection-fill"></i> همه توئیت‌ها</div>
@@ -1224,6 +1321,8 @@
 
             var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
+            var CACHE_TTL_MS = 5 * 60 * 1000;
+            var CACHE_KEY = 'tweitaa_dashboard_cache_v2';
 
             var trendingScroll = document.getElementById('trendingScroll');
             var suggestScroll = document.getElementById('suggestScroll');
@@ -1231,6 +1330,7 @@
             var feedLoading = document.getElementById('feedLoading');
             var fabCreate = document.getElementById('fabCreate');
             var topProgressFill = document.getElementById('topProgressFill');
+            var refreshFab = document.getElementById('refreshFab');
             var tweetModal = document.getElementById('tweetModal');
             var modalBody = document.getElementById('modalBody');
             var modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -1255,12 +1355,16 @@
             var feedSeed = Math.floor(Math.random() * 999999);
             var isLoadingFeed = false;
             var hasMoreFeed = true;
+            var isRefreshing = false;
             var currentOpenTweet = null;
             var dropdownEl = null;
             var composeMode = 'create';
             var composeTweetId = null;
             var shareTweetId = null;
             var tweetsCache = {};
+            var trendsCache = null;
+            var suggestionsCache = null;
+            var feedCache = null;
 
             function navigateTo(page) {
                 var routes = {
@@ -1271,38 +1375,33 @@
                     'settings': '../settings/index.html',
                     'premium': '../getPremium/index.html'
                 };
-                if (routes[page]) {
-                    window.location.href = routes[page];
-                }
+                if (routes[page]) window.location.href = routes[page];
             }
 
             function openEitaaLink(url) {
-                if (webApp && webApp.openEitaaLink) {
-                    webApp.openEitaaLink(url);
-                } else {
-                    window.open(url, '_blank');
-                }
+                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
+                else window.open(url, '_blank');
             }
 
             function handleInternalLink(path) {
                 if (!path) return;
                 var cleanPath = path.replace(/^\/+|\/+$/g, '');
                 if (!cleanPath) { navigateTo('dashboard'); return; }
-    
+
                 var query = '';
                 var qIndex = cleanPath.indexOf('?');
                 if (qIndex > -1) {
                     query = cleanPath.substring(qIndex);
                     cleanPath = cleanPath.substring(0, qIndex);
                 }
-    
+
                 var params = new URLSearchParams(query);
                 var startapp = params.get('startapp') || params.get('tgWebAppStartParam') || params.get('tweet') || params.get('id');
                 if (startapp) {
                     openTweetModal(startapp);
                     return;
                 }
-    
+
                 var routes = {
                     'dashboard': './index.html',
                     'explore': '../explore/index.html',
@@ -1311,50 +1410,32 @@
                     'settings': '../settings/index.html',
                     'getPremium': '../getPremium/index.html'
                 };
- 
-                if (routes[cleanPath]) {
-                    window.location.href = routes[cleanPath] + query;
-                    return;
-                }
-    
-                if (cleanPath.indexOf('profile/') === 0) {
-                    window.location.href = '../profile/index.html' + query;
-                    return;
-                }
-    
+
+                if (routes[cleanPath]) { window.location.href = routes[cleanPath] + query; return; }
+                if (cleanPath.indexOf('profile/') === 0) { window.location.href = '../profile/index.html' + query; return; }
                 window.location.href = '../index.html';
             }
 
             function handleLinkClick(href) {
                 if (!href) return;
-                
                 var lowerHref = href.toLowerCase();
-                
                 if (lowerHref.indexOf('eitaa.com/tweitaa_app/') > -1) {
                     var after = href.substring(href.indexOf('tweitaa_app/') + 'tweitaa_app/'.length);
                     handleInternalLink(after);
                     return;
                 }
-                
-                if (lowerHref.indexOf('eitaa.com') > -1) {
-                    openEitaaLink(href);
-                    return;
-                }
-                
+                if (lowerHref.indexOf('eitaa.com') > -1) { openEitaaLink(href); return; }
                 window.open(href, '_blank');
             }
 
             function linkifyText(text) {
                 if (!text) return '';
                 var escaped = escapeHtml(text);
-                
                 escaped = escaped.replace(/(^|[\s(])(@[a-zA-Z0-9_]{3,30})(?=[\s).,;:!?]|$)/g, function(match, prefix, username) {
                     var uname = username.substring(1);
                     return prefix + '<a class="tweet-link" href="javascript:void(0)" onclick="navigateToProfile(\'' + uname + '\'); return false;">' + username + '</a>';
                 });
-                
                 var urlRegex = /(https?:\/\/(?:www\.)?(?:eitaa\.com(?:\.ir|\.org)?|[a-z0-9\-]+\.(?:ir|org))(?:\/[^\s<>"']*)?)/gi;
-                
                 return escaped.replace(urlRegex, function(match) {
                     var cleanUrl = match.replace(/[.,;:!?]+$/, '');
                     return '<a class="tweet-link" href="javascript:void(0)" onclick="handleLinkClick(\'' + cleanUrl.replace(/'/g, "\\'") + '\'); return false;">' + cleanUrl + '</a>';
@@ -1362,7 +1443,7 @@
             }
 
             function navigateToProfile(username) {
-                window.location.href = '../profile/index.html?username=' + encodeURIComponent(username);
+                window.location.href = '../profile/other/index.html?username=' + encodeURIComponent(username);
             }
 
             function showProgress() { topProgressFill.style.width = '70%'; }
@@ -1372,14 +1453,13 @@
             }
 
             function showToast(msg, type) {
-                var container = document.getElementById('toastContainer');
                 var toast = document.createElement('div');
                 toast.className = 'toast' + (type ? ' ' + type : '');
                 var icon = 'bi-exclamation-triangle-fill';
                 if (type === 'success') icon = 'bi-check-circle-fill';
                 else if (type === 'info') icon = 'bi-info-circle-fill';
                 toast.innerHTML = '<i class="bi ' + icon + '"></i><span>' + msg + '</span>';
-                container.appendChild(toast);
+                document.getElementById('toastContainer').appendChild(toast);
                 setTimeout(function() { toast.remove(); }, 4000);
             }
 
@@ -1397,19 +1477,9 @@
 
             function askConfirm(msg, cb) {
                 if (webApp && webApp.showConfirm) {
-                    try {
-                        webApp.showConfirm(msg, cb);
-                        return;
-                    } catch(e) {}
+                    try { webApp.showConfirm(msg, cb); return; } catch(e) {}
                 }
                 cb(confirm(msg));
-            }
-
-            function showAlert(msg) {
-                if (webApp && webApp.showAlert) {
-                    try { webApp.showAlert(msg); return; } catch(e) {}
-                }
-                alert(msg);
             }
 
             function applyTheme(theme) {
@@ -1454,25 +1524,15 @@
                     'supporter': 'یعنی از کاربران وفادار توئیتا هست 🥰',
                     'premium': 'یعنی جزو کاربران پریمیوم توئیتا هست 💫'
                 };
-                if (messages[badgeType]) {
-                    showToast(messages[badgeType], 'info');
-                }
+                if (messages[badgeType]) showToast(messages[badgeType], 'info');
             }
 
             async function apiCall(action, params) {
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) {
-                        p.eitaa_id = String(currentUser.id);
-                    }
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) {
-                        p.current_eitaa_id = String(currentUser.id);
-                    }
-                    var payload = {
-                        action: action,
-                        params: p,
-                        initData: initDataStr || ''
-                    };
+                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1485,8 +1545,209 @@
             }
 
             function cacheTweet(t) {
-                if (t && t.message_number) {
-                    tweetsCache[t.message_number] = t;
+                if (t && t.message_number) tweetsCache[t.message_number] = t;
+            }
+
+            function saveCache() {
+                try {
+                    var payload = {
+                        trends: trendsCache,
+                        suggestions: suggestionsCache,
+                        feed: feedCache,
+                        feedOffset: feedOffset,
+                        hasMoreFeed: hasMoreFeed,
+                        timestamp: Date.now()
+                    };
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+                } catch(e) {}
+            }
+
+            function loadCache() {
+                try {
+                    var raw = localStorage.getItem(CACHE_KEY);
+                    if (!raw) return null;
+                    var data = JSON.parse(raw);
+                    if (!data || !data.timestamp) return null;
+                    if (Date.now() - data.timestamp > CACHE_TTL_MS) return null;
+                    return data;
+                } catch(e) { return null; }
+            }
+
+            function clearCache() {
+                try { localStorage.removeItem(CACHE_KEY); } catch(e) {}
+            }
+
+            function renderTrendingSkeleton() {
+                var html = '';
+                for (var i = 0; i < 3; i++) {
+                    html += '<div class="trend-card" style="opacity:0.7;">' +
+                        '<div class="skeleton-head">' +
+                            '<div class="skeleton-avatar" style="width:28px;height:28px;"></div>' +
+                            '<div class="skeleton-line short" style="height:10px;margin:0;"></div>' +
+                        '</div>' +
+                        '<div class="skeleton-line medium" style="margin-bottom:6px;"></div>' +
+                        '<div class="skeleton-line" style="margin-bottom:6px;"></div>' +
+                        '<div class="skeleton-line short"></div>' +
+                    '</div>';
+                }
+                trendingScroll.innerHTML = html;
+            }
+
+            function renderSuggestSkeleton() {
+                var html = '';
+                for (var i = 0; i < 5; i++) {
+                    html += '<div class="suggest-item" style="opacity:0.7;">' +
+                        '<div class="skeleton-avatar"></div>' +
+                        '<div class="skeleton-line short" style="height:10px;margin:0;width:70%;"></div>' +
+                        '<div class="skeleton-line" style="height:8px;margin:0;width:50%;"></div>' +
+                        '<div class="skeleton-line" style="height:20px;margin:0;width:80%;border-radius:6px;"></div>' +
+                    '</div>';
+                }
+                suggestScroll.innerHTML = html;
+            }
+
+            function renderFeedSkeleton(count) {
+                var html = '';
+                for (var i = 0; i < count; i++) {
+                    html += '<div class="skeleton-card">' +
+                        '<div class="skeleton-head">' +
+                            '<div class="skeleton-avatar"></div>' +
+                            '<div class="skeleton-info">' +
+                                '<div class="skeleton-line short" style="height:10px;margin:0;"></div>' +
+                                '<div class="skeleton-line" style="height:8px;width:30%;margin:0;"></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="skeleton-line" style="width:100%;"></div>' +
+                        '<div class="skeleton-line" style="width:80%;"></div>' +
+                        '<div class="skeleton-line short"></div>' +
+                    '</div>';
+                }
+                return html;
+            }
+
+            function renderTrending(data) {
+                trendingScroll.innerHTML = data.map(function(t, idx) {
+                    cacheTweet(t);
+                    var owner = t.owner || {};
+                    var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
+                    var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                    var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
+                    return '<div class="trend-card" data-id="' + escapeHtml(t.message_number) + '" style="animation-delay:' + (idx * 0.04) + 's">' +
+                        '<div class="trend-card-head">' +
+                            '<div class="trend-card-avatar">' + avatar + '</div>' +
+                            '<div class="trend-card-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
+                        '</div>' +
+                        '<div class="trend-card-text">' + linkifyText(t.text) + '</div>' +
+                        '<div class="trend-card-stats">' +
+                            '<span><i class="bi bi-heart-fill"></i> ' + (t.likes_count || 0) + '</span>' +
+                            '<span><i class="bi bi-chat-fill"></i> ' + (t.comments_count || 0) + '</span>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            async function loadTrending(forceRefresh) {
+                if (!forceRefresh && trendsCache) {
+                    renderTrending(trendsCache);
+                    return;
+                }
+                renderTrendingSkeleton();
+                try {
+                    var res = await apiCall('getTrendingTweets', { limit: 10 });
+                    if (res && res.ok && Array.isArray(res.data)) {
+                        trendsCache = res.data;
+                        if (res.data.length === 0) {
+                            trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>هنوز توئیت داغی نیست</p></div>';
+                            return;
+                        }
+                        renderTrending(res.data);
+                        saveCache();
+                    } else {
+                        trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>خطا در بارگذاری</p></div>';
+                    }
+                } catch(e) {
+                    trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>خطا در بارگذاری</p></div>';
+                }
+            }
+
+            function renderSuggestions(suggestions) {
+                var myId = currentUser ? String(currentUser.id) : '';
+                var myFollowing = userProfile && userProfile.following
+                    ? String(userProfile.following).split(',').map(function(s){return s.trim();})
+                    : [];
+                var filtered = suggestions.filter(function(s) { return String(s.eitaa_id) !== myId; });
+
+                if (filtered.length === 0) {
+                    suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>پیشنهادی نیست</p></div>';
+                    return;
+                }
+
+                suggestScroll.innerHTML = filtered.map(function(u, idx) {
+                    var isFollowing = myFollowing.indexOf(String(u.eitaa_id)) > -1;
+                    var displayName = u.type === 'channel' ? u.first_name : ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
+                    var avatar = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                    var badgesHtml = renderBadges(u.badges || (u.is_official ? 'official' : ''));
+                    return '<div class="suggest-item" data-id="' + escapeHtml(u.eitaa_id) + '" style="animation-delay:' + (idx * 0.03) + 's">' +
+                        '<div class="suggest-avatar">' + avatar + '</div>' +
+                        '<div class="suggest-info">' +
+                            '<div class="suggest-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
+                            '<div class="suggest-username">@' + escapeHtml(u.username || 'user') + '</div>' +
+                        '</div>' +
+                        '<button class="suggest-follow-btn' + (isFollowing ? ' following' : '') + '" data-id="' + escapeHtml(u.eitaa_id) + '">' + (isFollowing ? 'دنبال شده' : 'دنبال') + '</button>' +
+                    '</div>';
+                }).join('');
+
+                suggestScroll.querySelectorAll('.suggest-follow-btn').forEach(function(btn) {
+                    btn.addEventListener('click', async function(e) {
+                        e.stopPropagation();
+                        if (btn.disabled) return;
+                        var originalText = btn.textContent;
+                        btn.disabled = true;
+                        btn.innerHTML = '<span class="mini-spinner' + (btn.classList.contains('following') ? '' : ' white') + '"></span>';
+                        var targetId = btn.dataset.id;
+                        var res2 = await apiCall('toggleFollow', { target_id: targetId });
+                        btn.disabled = false;
+                        if (res2 && res2.ok) {
+                            if (res2.data.action === 'followed') {
+                                btn.textContent = 'دنبال شده';
+                                btn.classList.add('following');
+                                showToast('دنبال شد', 'success');
+                                hapticImpact('light');
+                            } else {
+                                btn.textContent = 'دنبال';
+                                btn.classList.remove('following');
+                            }
+                        } else {
+                            btn.textContent = originalText;
+                            showToast('خطا در فالو کردن');
+                        }
+                    });
+                });
+            }
+
+            async function loadSuggestions(forceRefresh) {
+                if (!forceRefresh && suggestionsCache) {
+                    renderSuggestions(suggestionsCache);
+                    return;
+                }
+                renderSuggestSkeleton();
+                try {
+                    var res = await apiCall('getRandomSuggestions', {});
+                    var suggestions = [];
+                    if (res && res.ok && res.data) {
+                        if (Array.isArray(res.data)) suggestions = res.data;
+                        else if (Array.isArray(res.data.items)) suggestions = res.data.items;
+                        else if (Array.isArray(res.data.suggestions)) suggestions = res.data.suggestions;
+                    }
+                    if (!res || !res.ok) {
+                        suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>خطا در بارگذاری</p></div>';
+                        return;
+                    }
+                    suggestionsCache = suggestions;
+                    renderSuggestions(suggestions);
+                    saveCache();
+                } catch(e) {
+                    suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>خطا در بارگذاری</p></div>';
                 }
             }
 
@@ -1496,14 +1757,12 @@
                 var owner = t.owner || {};
                 var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
                 var username = owner.username || (t.is_user_tweet ? 'user' : t.channel_id);
-                var avatar = owner.profile_image
-                    ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">'
-                    : '<i class="bi bi-person-fill"></i>';
+                var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
                 var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                 var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
-                var profileLink = t.is_user_tweet ? '../profile/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
+                var profileLink = t.is_user_tweet ? '../profile/other/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
 
                 return '<div class="tweet-card" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '">' +
                     '<div class="tweet-head">' +
@@ -1532,117 +1791,28 @@
                 '</div>';
             }
 
-            async function loadTrending() {
-                try {
-                    var res = await apiCall('getTrendingTweets', { limit: 10 });
-                    if (res && res.ok && Array.isArray(res.data)) {
-                        if (res.data.length === 0) {
-                            trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>هنوز توئیت داغی نیست</p></div>';
-                            return;
-                        }
-                        trendingScroll.innerHTML = res.data.map(function(t) {
-                            cacheTweet(t);
-                            var owner = t.owner || {};
-                            var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
-                            var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                            var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
-                            return '<div class="trend-card" data-id="' + escapeHtml(t.message_number) + '">' +
-                                '<div class="trend-card-head">' +
-                                    '<div class="trend-card-avatar">' + avatar + '</div>' +
-                                    '<div class="trend-card-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
-                                '</div>' +
-                                '<div class="trend-card-text">' + linkifyText(t.text) + '</div>' +
-                                '<div class="trend-card-stats">' +
-                                    '<span><i class="bi bi-heart-fill"></i> ' + (t.likes_count || 0) + '</span>' +
-                                    '<span><i class="bi bi-chat-fill"></i> ' + (t.comments_count || 0) + '</span>' +
-                                '</div>' +
-                            '</div>';
-                        }).join('');
-                    } else {
-                        trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>خطا در بارگذاری</p></div>';
-                    }
-                } catch(e) {
-                    trendingScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-fire"></i><p>خطا در بارگذاری</p></div>';
-                }
-            }
-
-            async function loadSuggestions() {
-                try {
-                    var res = await apiCall('getRandomSuggestions', {});
-                    var suggestions = [];
-                    if (res && res.ok && res.data) {
-                        if (Array.isArray(res.data)) suggestions = res.data;
-                        else if (Array.isArray(res.data.items)) suggestions = res.data.items;
-                        else if (Array.isArray(res.data.suggestions)) suggestions = res.data.suggestions;
-                    }
-                    if (!res || !res.ok) {
-                        suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>خطا در بارگذاری</p></div>';
-                        return;
-                    }
-                    if (suggestions.length === 0) {
-                        suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>پیشنهادی نیست</p></div>';
-                        return;
-                    }
-                    var myId = currentUser ? String(currentUser.id) : '';
-                    var myFollowing = userProfile && userProfile.following
-                        ? String(userProfile.following).split(',').map(function(s){return s.trim();})
-                        : [];
-                    var filtered = suggestions.filter(function(s) { return String(s.eitaa_id) !== myId; });
-                    if (filtered.length === 0) {
-                        suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>پیشنهادی نیست</p></div>';
-                        return;
-                    }
-                    suggestScroll.innerHTML = filtered.map(function(u) {
-                        var isFollowing = myFollowing.indexOf(String(u.eitaa_id)) > -1;
-                        var displayName = u.type === 'channel' ? u.first_name : ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
-                        var avatar = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var badgesHtml = renderBadges(u.badges || (u.is_official ? 'official' : ''));
-                        return '<div class="suggest-item" data-id="' + escapeHtml(u.eitaa_id) + '">' +
-                            '<div class="suggest-avatar">' + avatar + '</div>' +
-                            '<div class="suggest-info">' +
-                                '<div class="suggest-name">' + escapeHtml(displayName) + badgesHtml + '</div>' +
-                                '<div class="suggest-username">@' + escapeHtml(u.username || 'user') + '</div>' +
-                            '</div>' +
-                            '<button class="suggest-follow-btn' + (isFollowing ? ' following' : '') + '" data-id="' + escapeHtml(u.eitaa_id) + '">' + (isFollowing ? 'دنبال شده' : 'دنبال') + '</button>' +
-                        '</div>';
+            async function loadFeedPage(forceRefresh) {
+                if (!forceRefresh && feedCache && feedCache.length > 0 && feedList.children.length === 0) {
+                    feedList.innerHTML = feedCache.map(function(t, i) {
+                        return renderTweetCard(t).replace('class="tweet-card"', 'class="tweet-card" style="animation-delay:' + (i * 0.02) + 's"');
                     }).join('');
-
-                    suggestScroll.querySelectorAll('.suggest-follow-btn').forEach(function(btn) {
-                        btn.addEventListener('click', async function(e) {
-                            e.stopPropagation();
-                            if (btn.disabled) return;
-                            var originalText = btn.textContent;
-                            btn.disabled = true;
-                            btn.innerHTML = '<span class="mini-spinner' + (btn.classList.contains('following') ? '' : ' white') + '"></span>';
-                            var targetId = btn.dataset.id;
-                            var res2 = await apiCall('toggleFollow', { target_id: targetId });
-                            btn.disabled = false;
-                            if (res2 && res2.ok) {
-                                if (res2.data.action === 'followed') {
-                                    btn.textContent = 'دنبال شده';
-                                    btn.classList.add('following');
-                                    showToast('دنبال شد', 'success');
-                                    hapticImpact('light');
-                                } else {
-                                    btn.textContent = 'دنبال';
-                                    btn.classList.remove('following');
-                                }
-                            } else {
-                                btn.textContent = originalText;
-                                showToast('خطا در فالو کردن');
-                            }
-                        });
-                    });
-                } catch(e) {
-                    suggestScroll.innerHTML = '<div class="empty-state" style="width:100%"><i class="bi bi-people"></i><p>خطا در بارگذاری</p></div>';
+                    return;
                 }
-            }
 
-            async function loadFeedPage() {
-                if (isLoadingFeed || !hasMoreFeed) return;
+                if (isLoadingFeed || (!hasMoreFeed && !forceRefresh)) return;
                 isLoadingFeed = true;
-                feedLoading.style.display = 'flex';
                 showProgress();
+
+                if (forceRefresh) {
+                    feedList.innerHTML = renderFeedSkeleton(4);
+                    feedOffset = 0;
+                    feedCache = [];
+                    hasMoreFeed = true;
+                } else if (feedList.children.length === 0) {
+                    feedList.innerHTML = renderFeedSkeleton(4);
+                } else {
+                    feedLoading.style.display = 'flex';
+                }
 
                 try {
                     var res = await apiCall('getRandomFeed', {
@@ -1661,13 +1831,20 @@
                         else if (Array.isArray(res.data)) tweets = res.data;
                     }
 
+                    if (forceRefresh || feedOffset === 0) feedList.innerHTML = '';
+
                     if (tweets.length === 0 && feedOffset === 0) {
                         feedList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی وجود ندارد</p></div>';
                     } else {
-                        var html = tweets.map(renderTweetCard).join('');
+                        var html = tweets.map(function(t, i) {
+                            return renderTweetCard(t).replace('class="tweet-card"', 'class="tweet-card" style="animation-delay:' + (i * 0.02) + 's"');
+                        }).join('');
                         feedList.insertAdjacentHTML('beforeend', html);
                         feedOffset = (res.data && res.data.next_offset) ? res.data.next_offset : (feedOffset + tweets.length);
                         hasMoreFeed = (res.data && typeof res.data.has_more === 'boolean') ? res.data.has_more : (tweets.length >= 20);
+                        if (!feedCache) feedCache = [];
+                        feedCache = feedCache.concat(tweets);
+                        saveCache();
                     }
                 } catch(e) {
                     feedLoading.style.display = 'none';
@@ -1685,7 +1862,6 @@
                 var countEl = btn.querySelector('.like-count') || btn.querySelector('span');
                 var wasLiked = btn.classList.contains('liked');
                 var oldCount = parseInt(countEl.textContent) || 0;
-
                 iconEl.className = 'mini-spinner';
 
                 var res = await apiCall('toggleLike', { message_number: id });
@@ -1706,22 +1882,15 @@
                         tweetsCache[id].likes_count = res.data.likes_count;
                     }
                 } else {
-                    if (wasLiked) {
-                        btn.classList.add('liked');
-                        iconEl.className = 'bi bi-heart-fill';
-                    } else {
-                        btn.classList.remove('liked');
-                        iconEl.className = 'bi bi-heart';
-                    }
+                    if (wasLiked) { btn.classList.add('liked'); iconEl.className = 'bi bi-heart-fill'; }
+                    else { btn.classList.remove('liked'); iconEl.className = 'bi bi-heart'; }
                     countEl.textContent = oldCount;
                     showToast('خطا در لایک');
                 }
             }
 
             function closeDropdown() {
-                if (dropdownEl && dropdownEl.parentNode) {
-                    dropdownEl.parentNode.removeChild(dropdownEl);
-                }
+                if (dropdownEl && dropdownEl.parentNode) dropdownEl.parentNode.removeChild(dropdownEl);
                 dropdownEl = null;
             }
 
@@ -1756,9 +1925,7 @@
                 var menuWidth = 160;
                 var top = rect.bottom + window.scrollY + 4;
                 var left = rect.left + window.scrollX;
-                if (left + menuWidth > window.innerWidth - 10) {
-                    left = window.innerWidth - menuWidth - 10;
-                }
+                if (left + menuWidth > window.innerWidth - 10) left = window.innerWidth - menuWidth - 10;
                 menu.style.top = top + 'px';
                 menu.style.left = left + 'px';
 
@@ -1824,10 +1991,7 @@
             async function downloadShareImage() {
                 if (!shareTweetId) return;
                 var tweet = tweetsCache[shareTweetId];
-                if (!tweet) {
-                    showToast('اطلاعات توئیت موجود نیست');
-                    return;
-                }
+                if (!tweet) { showToast('اطلاعات توئیت موجود نیست'); return; }
 
                 shareDownloadBtn.disabled = true;
                 var originalHtml = shareDownloadBtn.innerHTML;
@@ -1876,9 +2040,7 @@
                     var headerHeight = 80;
                     var imgHeight = 0;
                     var imgWidth = W - padding * 2;
-                    if (tweetImg) {
-                        imgHeight = Math.min((tweetImg.height / tweetImg.width) * imgWidth, 400);
-                    }
+                    if (tweetImg) imgHeight = Math.min((tweetImg.height / tweetImg.width) * imgWidth, 400);
                     var footerHeight = 80;
                     var H = padding + headerHeight + 20 + textHeight + (tweetImg ? imgHeight + 20 : 0) + footerHeight + padding;
 
@@ -1974,10 +2136,7 @@
 
                     if (webApp && typeof webApp.downloadFile === 'function') {
                         try {
-                            webApp.downloadFile({
-                                url: dataUrl,
-                                file_name: fileName
-                            });
+                            webApp.downloadFile({ url: dataUrl, file_name: fileName });
                             showToast('دانلود شروع شد', 'success');
                         } catch(err) {
                             console.error('downloadFile error:', err);
@@ -1992,7 +2151,6 @@
                         document.body.removeChild(link);
                         showToast('تصویر ذخیره شد', 'success');
                     }
-
                 } catch (err) {
                     console.error('Download error:', err);
                     showToast('خطا در ساخت تصویر');
@@ -2009,9 +2167,7 @@
                     navigator.clipboard.writeText(url).then(function() {
                         showToast('لینک کپی شد', 'success');
                         hapticImpact('light');
-                    }).catch(function() {
-                        fallbackCopy(url);
-                    });
+                    }).catch(function() { fallbackCopy(url); });
                 } else {
                     fallbackCopy(url);
                 }
@@ -2024,12 +2180,8 @@
                 ta.style.left = '-9999px';
                 document.body.appendChild(ta);
                 ta.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('لینک کپی شد', 'success');
-                } catch (e) {
-                    showToast('خطا در کپی لینک');
-                }
+                try { document.execCommand('copy'); showToast('لینک کپی شد', 'success'); }
+                catch (e) { showToast('خطا در کپی لینک'); }
                 document.body.removeChild(ta);
             }
 
@@ -2043,9 +2195,7 @@
                 }
             }
 
-            function editTweet(tweetId) {
-                openEditTweetModal(tweetId);
-            }
+            function editTweet(tweetId) { openEditTweetModal(tweetId); }
 
             function deleteTweet(tweetId) {
                 askConfirm('آیا از حذف این توئیت مطمئن هستید؟', async function(ok) {
@@ -2100,9 +2250,7 @@
 
             function goToProfile(e, link) {
                 e.stopPropagation();
-                if (link && link !== '#') {
-                    window.location.href = link;
-                }
+                if (link && link !== '#') window.location.href = link;
             }
 
             async function openTweetModal(tweetId) {
@@ -2111,7 +2259,6 @@
                 updateBackButton();
 
                 var t = tweetsCache[tweetId];
-                
                 if (!t) {
                     modalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
                     showProgress();
@@ -2126,7 +2273,6 @@
                 }
 
                 currentOpenTweet = t;
-
                 renderTweetModal(t);
 
                 apiCall('incrementView', { message_number: tweetId }).then(function(vres) {
@@ -2156,7 +2302,7 @@
                 var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
                 var likedClass = t.liked_by_me ? ' liked' : '';
                 var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
-                var profileLink = t.is_user_tweet ? '../profile/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
+                var profileLink = t.is_user_tweet ? '../profile/other/index.html?id=' + encodeURIComponent(t.channel_id) : '#';
 
                 modalBody.innerHTML =
                     '<div class="modal-tweet-full">' +
@@ -2176,12 +2322,8 @@
                             '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '">' +
                                 '<i class="bi ' + heartIcon + '"></i><span class="like-count">' + (t.likes_count || 0) + '</span>' +
                             '</button>' +
-                            '<button class="tweet-action-btn">' +
-                                '<i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span>' +
-                            '</button>' +
-                            '<button class="tweet-action-btn view-btn">' +
-                                '<i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span>' +
-                            '</button>' +
+                            '<button class="tweet-action-btn"><i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span></button>' +
+                            '<button class="tweet-action-btn view-btn"><i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span></button>' +
                         '</div>' +
                         '<div class="comments-section">' +
                             '<div class="comments-title"><i class="bi bi-chat-dots"></i> کامنت‌ها</div>' +
@@ -2199,7 +2341,7 @@
             function renderComments(comments) {
                 var list = document.getElementById('commentsList');
                 if (!list) return;
-                
+
                 var html = comments.length === 0
                     ? '<div class="empty-state" style="padding:20px;"><i class="bi bi-chat" style="font-size:30px;"></i><p>هنوز کامنتی نیست. اولین نفر باش!</p></div>'
                     : comments.map(function(c) {
@@ -2208,7 +2350,7 @@
                         var cName = cu.first_name ? (cu.first_name + ' ' + (cu.last_name || '')).trim() : 'کاربر';
                         var cBadges = renderBadges(cu.badges || '');
                         var cIsOwn = currentUser && String(c.eitaa_id) === String(currentUser.id);
-                        var cProfileLink = '../profile/index.html?id=' + encodeURIComponent(c.eitaa_id);
+                        var cProfileLink = '../profile/other/index.html?id=' + encodeURIComponent(c.eitaa_id);
                         return '<div class="comment-item" data-comment-id="' + escapeHtml(c.comment_id) + '">' +
                             '<div class="comment-avatar" data-profile="' + escapeHtml(cProfileLink) + '">' + cAvatar + '</div>' +
                             '<div class="comment-body">' +
@@ -2232,9 +2374,7 @@
                 });
 
                 list.querySelectorAll('[data-profile]').forEach(function(el) {
-                    el.addEventListener('click', function(e) {
-                        goToProfile(e, el.dataset.profile);
-                    });
+                    el.addEventListener('click', function(e) { goToProfile(e, el.dataset.profile); });
                 });
             }
 
@@ -2252,14 +2392,10 @@
 
                 var sendBtn = document.getElementById('commentSendBtn');
                 var input = document.getElementById('commentInput');
-                if (sendBtn && input) {
-                    sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
-                }
+                if (sendBtn && input) sendBtn.addEventListener('click', function() { sendComment(tweetId, input, sendBtn); });
 
                 modalBody.querySelectorAll('[data-profile]').forEach(function(el) {
-                    el.addEventListener('click', function(e) {
-                        goToProfile(e, el.dataset.profile);
-                    });
+                    el.addEventListener('click', function(e) { goToProfile(e, el.dataset.profile); });
                 });
             }
 
@@ -2269,10 +2405,7 @@
                 btn.disabled = true;
                 btn.innerHTML = '<span class="mini-spinner white"></span>';
 
-                var res = await apiCall('addComment', {
-                    message_number: tweetId,
-                    text: text
-                });
+                var res = await apiCall('addComment', { message_number: tweetId, text: text });
 
                 btn.disabled = false;
                 btn.textContent = 'ارسال';
@@ -2288,9 +2421,7 @@
                         else if (commentsRes.data && Array.isArray(commentsRes.data.items)) comments = commentsRes.data.items;
                     }
                     renderComments(comments);
-                    if (tweetsCache[tweetId]) {
-                        tweetsCache[tweetId].comments_count = comments.length;
-                    }
+                    if (tweetsCache[tweetId]) tweetsCache[tweetId].comments_count = comments.length;
                 } else {
                     showToast('خطا در ارسال کامنت');
                 }
@@ -2316,10 +2447,7 @@
                     ev.stopPropagation();
                     closeDropdown();
                     showProgress();
-                    var res = await apiCall('deleteComment', {
-                        comment_id: commentId,
-                        message_number: tweetId
-                    });
+                    var res = await apiCall('deleteComment', { comment_id: commentId, message_number: tweetId });
                     finishProgress();
                     if (res && res.ok) {
                         showToast('کامنت حذف شد', 'success');
@@ -2407,21 +2535,16 @@
 
             function maybePromptAddToHomeScreen() {
                 if (!webApp || typeof webApp.addToHomeScreen !== 'function') return;
-
                 var KEY = 'tweitaa_homescreen_prompt_ts';
                 var now = Date.now();
                 var FORTY_EIGHT_HOURS = 48 * 60 * 60 * 1000;
-
                 var last = parseInt(localStorage.getItem(KEY) || '0', 10);
                 if (now - last < FORTY_EIGHT_HOURS) return;
-
                 setTimeout(function() {
                     if (webApp.showConfirm) {
                         try {
                             webApp.showConfirm('توئیتا رو به صفحه اصلی گوشیت اضافه کن تا سریع‌تر بازش کنی. اضافه کنم؟', function(ok) {
-                                if (ok) {
-                                    try { webApp.addToHomeScreen(); } catch(e) {}
-                                }
+                                if (ok) { try { webApp.addToHomeScreen(); } catch(e) {} }
                                 localStorage.setItem(KEY, String(Date.now()));
                             });
                             return;
@@ -2434,9 +2557,42 @@
                 }, 3000);
             }
 
-            premiumBanner.addEventListener('click', function() {
-                navigateTo('premium');
-            });
+            async function doRefresh() {
+                if (isRefreshing) return;
+                isRefreshing = true;
+                refreshFab.classList.add('spinning');
+
+                clearCache();
+                trendsCache = null;
+                suggestionsCache = null;
+                feedCache = null;
+                feedSeed = Math.floor(Math.random() * 999999);
+                feedOffset = 0;
+                hasMoreFeed = true;
+                feedList.innerHTML = '';
+
+                try {
+                    await Promise.all([
+                        loadTrending(true),
+                        loadSuggestions(true),
+                        loadFeedPage(true)
+                    ]);
+
+                    refreshFab.classList.remove('spinning');
+                    refreshFab.classList.add('success');
+                    showToast('به‌روزرسانی شد', 'success');
+                    hapticNotify('success');
+
+                    setTimeout(function() { refreshFab.classList.remove('success'); }, 1500);
+                } catch(e) {
+                    refreshFab.classList.remove('spinning');
+                    showToast('خطا در به‌روزرسانی');
+                }
+
+                isRefreshing = false;
+            }
+
+            premiumBanner.addEventListener('click', function() { navigateTo('premium'); });
 
             feedList.addEventListener('click', function(e) {
                 var link = e.target.closest('.tweet-link');
@@ -2446,18 +2602,11 @@
                 if (profileEl) {
                     e.stopPropagation();
                     var link2 = profileEl.dataset.profile;
-                    if (link2 && link2 !== '#') {
-                        window.location.href = link2;
-                        return;
-                    }
+                    if (link2 && link2 !== '#') { window.location.href = link2; return; }
                 }
 
                 var badgeEl = e.target.closest('.badge-icon-clickable');
-                if (badgeEl) {
-                    e.stopPropagation();
-                    showBadgeInfo(badgeEl.dataset.badge);
-                    return;
-                }
+                if (badgeEl) { e.stopPropagation(); showBadgeInfo(badgeEl.dataset.badge); return; }
 
                 var likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
@@ -2470,9 +2619,7 @@
                 }
 
                 var card = e.target.closest('.tweet-card');
-                if (card && !e.target.closest('button')) {
-                    openTweetModal(card.dataset.id);
-                }
+                if (card && !e.target.closest('button')) openTweetModal(card.dataset.id);
             });
 
             trendingScroll.addEventListener('click', function(e) {
@@ -2480,38 +2627,25 @@
                 if (link) return;
 
                 var badgeEl = e.target.closest('.badge-icon-clickable');
-                if (badgeEl) {
-                    e.stopPropagation();
-                    showBadgeInfo(badgeEl.dataset.badge);
-                    return;
-                }
+                if (badgeEl) { e.stopPropagation(); showBadgeInfo(badgeEl.dataset.badge); return; }
+
                 var card = e.target.closest('.trend-card');
                 if (card) openTweetModal(card.dataset.id);
             });
 
             suggestScroll.addEventListener('click', function(e) {
                 var badgeEl = e.target.closest('.badge-icon-clickable');
-                if (badgeEl) {
-                    e.stopPropagation();
-                    showBadgeInfo(badgeEl.dataset.badge);
-                    return;
-                }
+                if (badgeEl) { e.stopPropagation(); showBadgeInfo(badgeEl.dataset.badge); return; }
             });
 
             modalCloseBtn.addEventListener('click', closeModal);
-            tweetModal.addEventListener('click', function(e) {
-                if (e.target === tweetModal) closeModal();
-            });
+            tweetModal.addEventListener('click', function(e) { if (e.target === tweetModal) closeModal(); });
 
             composeCloseBtn.addEventListener('click', closeComposeModal);
-            composeModal.addEventListener('click', function(e) {
-                if (e.target === composeModal) closeComposeModal();
-            });
+            composeModal.addEventListener('click', function(e) { if (e.target === composeModal) closeComposeModal(); });
 
             shareCloseBtn.addEventListener('click', closeShareModal);
-            shareModal.addEventListener('click', function(e) {
-                if (e.target === shareModal) closeShareModal();
-            });
+            shareModal.addEventListener('click', function(e) { if (e.target === shareModal) closeShareModal(); });
 
             shareDownloadBtn.addEventListener('click', downloadShareImage);
             shareCopyBtn.addEventListener('click', copyShareLink);
@@ -2534,10 +2668,7 @@
                 if (composeMode === 'create') {
                     res = await apiCall('createUserTweet', { text: text });
                 } else {
-                    res = await apiCall('editPost', {
-                        message_number: composeTweetId,
-                        text: text
-                    });
+                    res = await apiCall('editPost', { message_number: composeTweetId, text: text });
                 }
 
                 finishProgress();
@@ -2553,7 +2684,9 @@
                         feedSeed = Math.floor(Math.random() * 999999);
                         feedList.innerHTML = '';
                         hasMoreFeed = true;
-                        loadFeedPage();
+                        feedCache = [];
+                        clearCache();
+                        loadFeedPage(true);
                     } else {
                         var savedId = composeTweetId;
                         closeComposeModal();
@@ -2561,8 +2694,6 @@
                         delete tweetsCache[savedId];
                         if (currentOpenTweet) openTweetModal(savedId);
                     }
-                } else if (res && res.error === 'content_rejected') {
-                    showToast('متن شما شامل محتوای غیرمجاز است. لطفاً بازنویسی کنید.');
                 } else {
                     showToast('خطا در ثبت. دوباره تلاش کنید.');
                 }
@@ -2570,9 +2701,11 @@
 
             window.addEventListener('scroll', function() {
                 if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 400) {
-                    loadFeedPage();
+                    loadFeedPage(false);
                 }
             });
+
+            refreshFab.addEventListener('click', doRefresh);
 
             async function init() {
                 if (webApp) {
@@ -2600,21 +2733,33 @@
 
                 if (webApp && webApp.onEvent) {
                     try {
-                        webApp.onEvent('themeChanged', function() {
-                            applyTheme(webApp.colorScheme || 'light');
-                        });
+                        webApp.onEvent('themeChanged', function() { applyTheme(webApp.colorScheme || 'light'); });
                     } catch(e) {}
                 }
 
                 var profRes = await apiCall('getUserProfile', { eitaa_id: String(currentUser.id) });
-                if (profRes && profRes.ok && profRes.data) {
-                    userProfile = profRes.data;
+                if (profRes && profRes.ok && profRes.data) userProfile = profRes.data;
+
+                var cached = loadCache();
+                if (cached) {
+                    trendsCache = cached.trends;
+                    suggestionsCache = cached.suggestions;
+                    feedCache = cached.feed;
+                    feedOffset = cached.feedOffset || 0;
+                    hasMoreFeed = cached.hasMoreFeed !== false;
+
+                    if (trendsCache) loadTrending(false);
+                    if (suggestionsCache) loadSuggestions(false);
+                    if (feedCache && feedCache.length > 0) loadFeedPage(false);
+                } else {
+                    await Promise.all([
+                        loadTrending(false),
+                        loadSuggestions(false),
+                        loadFeedPage(false)
+                    ]);
                 }
 
-                loadTrending();
-                loadSuggestions();
-                loadFeedPage();
-
+                saveCache();
                 maybePromptAddToHomeScreen();
 
                 var urlParams = new URLSearchParams(window.location.search);
@@ -2629,17 +2774,13 @@
                     var alreadyOpened = localStorage.getItem(openedKey);
                     if (!alreadyOpened) {
                         localStorage.setItem(openedKey, '1');
-
                         var keys = Object.keys(localStorage).filter(function(k) {
                             return k.indexOf('tweitaa_opened_startparam_') === 0;
                         });
                         if (keys.length > 30) {
                             keys.slice(0, keys.length - 30).forEach(function(k) { localStorage.removeItem(k); });
                         }
-
-                        setTimeout(function() {
-                            openTweetModal(tweetParam);
-                        }, 600);
+                        setTimeout(function() { openTweetModal(tweetParam); }, 600);
                     }
                     window.history.replaceState({}, '', window.location.pathname);
                 }
