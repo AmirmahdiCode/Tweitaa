@@ -485,9 +485,9 @@
         .bottom-nav {
             position: fixed;
             bottom: 12px;
-            left: 12%;
-            right: 12%;
-            max-width: 420px;
+            left: 8%;
+            right: 8%;
+            max-width: 460px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
@@ -497,10 +497,10 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 4px;
+            padding: 6px;
             z-index: 200;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-            gap: 2px;
+            gap: 3px;
         }
         [data-theme="dark"] .bottom-nav {
             background: rgba(30, 41, 59, 0.85);
@@ -510,29 +510,29 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
+            gap: 2px;
             cursor: pointer;
             text-decoration: none;
             color: var(--text-light);
-            padding: 4px 6px;
+            padding: 6px 10px;
             font-family: var(--font);
             background: none;
             border: none;
             transition: all 0.2s ease;
-            border-radius: 12px;
+            border-radius: 14px;
             flex: 1;
             min-width: 0;
         }
-        .nav-item i { font-size: 16px; }
-        .nav-item span { font-size: 8px; font-weight: 700; }
+        .nav-item i { font-size: 18px; }
+        .nav-item span { font-size: 9px; font-weight: 700; }
         .nav-item:active { transform: scale(0.92); }
         .nav-item.active { color: var(--primary); }
         .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
         @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 
         .refresh-fab {
-            width: 30px;
-            height: 30px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background: var(--bg2);
             border: 1.5px solid var(--bg3);
@@ -540,11 +540,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 15px;
             cursor: pointer;
             transition: all 0.25s ease;
             flex-shrink: 0;
-            margin-right: 4px;
+            margin-right: 6px;
         }
         .refresh-fab:hover {
             border-color: var(--primary);
@@ -609,6 +609,28 @@
             animation: spin 0.7s linear infinite;
             display: inline-block;
         }
+
+        .skeleton-line {
+            height: 10px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+        }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.long { width: 90%; }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .profile-skeleton {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
     </style>
 </head>
 <body>
@@ -639,9 +661,14 @@
                     <i class="bi bi-person-fill"></i>
                 </div>
                 <div class="profile-preview-info">
-                    <div class="profile-preview-name" id="previewName">در حال بارگذاری...</div>
-                    <div class="profile-preview-username" id="previewUsername">@user</div>
-                    <div class="profile-badges" id="previewBadges"></div>
+                    <div class="profile-skeleton" id="previewSkeleton">
+                        <div class="skeleton-line short" style="height:14px;"></div>
+                        <div class="skeleton-line" style="height:10px;width:50%;"></div>
+                        <div class="skeleton-line short" style="height:8px;"></div>
+                    </div>
+                    <div class="profile-preview-name" id="previewName" style="display:none;"></div>
+                    <div class="profile-preview-username" id="previewUsername" style="display:none;"></div>
+                    <div class="profile-badges" id="previewBadges" style="display:none;"></div>
                 </div>
             </div>
 
@@ -712,7 +739,10 @@
                     <div class="section-header-subtitle">افتخارات و اشتراک‌های فعال</div>
                 </div>
             </div>
-            <div id="badgesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            <div id="badgesList" style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="skeleton-line" style="height:52px;border-radius:12px;"></div>
+                <div class="skeleton-line" style="height:52px;border-radius:12px;"></div>
+            </div>
         </div>
 
         <div class="settings-section">
@@ -923,6 +953,7 @@
             var previewName = document.getElementById('previewName');
             var previewUsername = document.getElementById('previewUsername');
             var previewBadges = document.getElementById('previewBadges');
+            var previewSkeleton = document.getElementById('previewSkeleton');
             var badgesList = document.getElementById('badgesList');
             var refreshFab = document.getElementById('refreshFab');
             var cacheSizeText = document.getElementById('cacheSizeText');
@@ -999,6 +1030,11 @@
                 inputUsername.value = userProfile.username || '';
                 inputBio.value = userProfile.bio || '';
                 inputProfile.value = userProfile.profile_image || '';
+
+                previewSkeleton.style.display = 'none';
+                previewName.style.display = 'block';
+                previewUsername.style.display = 'block';
+                previewBadges.style.display = 'flex';
 
                 previewName.textContent = fullName || 'کاربر';
                 previewUsername.textContent = '@' + (userProfile.username || 'user');
@@ -1340,6 +1376,7 @@
                     loadUserData();
                 } else {
                     showToast('خطا در بارگذاری پروفایل');
+                    previewSkeleton.innerHTML = '<div style="color:var(--text-light);font-size:12px;padding:8px 0;">خطا در بارگذاری</div>';
                 }
             }
 
