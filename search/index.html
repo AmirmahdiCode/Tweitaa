@@ -167,7 +167,7 @@
             background: var(--card-bg);
             border: 1.5px solid var(--bg3);
             border-radius: 14px;
-            padding: 4px 4px 4px 4px;
+            padding: 4px;
             transition: all 0.2s ease;
             box-shadow: var(--shadow);
         }
@@ -332,9 +332,7 @@
             position: relative;
         }
         .result-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .result-avatar.channel-avatar {
-            border-radius: 14px;
-        }
+        .result-avatar.channel-avatar { border-radius: 14px; }
         .result-avatar-type {
             position: absolute;
             bottom: -2px;
@@ -524,14 +522,47 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        .skeleton-line {
+            height: 10px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+        }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.long { width: 90%; }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            opacity: 0.7;
+        }
+        .skeleton-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
         .bottom-nav {
             position: fixed;
             bottom: 12px;
-            left: 5%;
-            right: 5%;
-            max-width: 500px;
+            left: 8%;
+            right: 8%;
+            max-width: 460px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1.5px solid var(--bg3);
@@ -539,12 +570,13 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 6px 4px;
+            padding: 6px;
             z-index: 200;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            gap: 3px;
         }
         [data-theme="dark"] .bottom-nav {
-            background: rgba(30, 41, 59, 0.75);
+            background: rgba(30, 41, 59, 0.85);
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
         }
         .nav-item {
@@ -561,6 +593,8 @@
             border: none;
             transition: all 0.2s ease;
             border-radius: 14px;
+            flex: 1;
+            min-width: 0;
         }
         .nav-item i { font-size: 18px; }
         .nav-item span { font-size: 9px; font-weight: 700; }
@@ -568,6 +602,41 @@
         .nav-item.active { color: var(--primary); }
         .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
         @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+        .refresh-fab {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: 1.5px solid var(--bg3);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+            margin-right: 6px;
+        }
+        .refresh-fab:hover {
+            border-color: var(--primary);
+            background: rgba(249, 115, 22, 0.08);
+            transform: rotate(15deg);
+        }
+        .refresh-fab:active { transform: scale(0.92); }
+        .refresh-fab.spinning i { animation: spin 1s linear infinite; }
+        .refresh-fab.success {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .refresh-fab.success i { animation: checkPop 0.5s ease; }
+        @keyframes checkPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
 
         .toast-container {
             position: fixed;
@@ -674,6 +743,9 @@
             <i class="bi bi-gear"></i>
             <span>تنظیمات</span>
         </a>
+        <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
     </nav>
 
     <script>
@@ -682,6 +754,8 @@
 
             var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
+            var CACHE_TTL_MS = 5 * 60 * 1000;
+            var CACHE_KEY = 'tweitaa_search_cache_v1';
 
             var topProgressFill = document.getElementById('topProgressFill');
             var toastContainer = document.getElementById('toastContainer');
@@ -692,21 +766,16 @@
             var resultsList = document.getElementById('resultsList');
             var suggestions = document.getElementById('suggestions');
             var suggestionsChips = document.getElementById('suggestionsChips');
+            var refreshFab = document.getElementById('refreshFab');
 
             var currentUser = null;
             var initDataStr = '';
             var allItems = [];
-            var filteredItems = [];
             var currentFilter = 'all';
             var searchDebounce = null;
             var isLoadingData = false;
+            var isRefreshing = false;
 
-            var PERSIAN_CHARS = 'آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
-            var ARABIC_TO_PERSIAN = {
-                'ي': 'ی', 'ك': 'ک', 'ة': 'ه', 'ۀ': 'ه', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا',
-                'ؤ': 'و', 'ئ': 'ی', 'ء': '', '٠': '۰', '١': '۱', '٢': '۲', '٣': '۳', '٤': '۴',
-                '٥': '۵', '٦': '۶', '٧': '۷', '٨': '۸', '٩': '۹'
-            };
             var EN_TO_FA_DIGITS = { '0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹' };
             var FA_TO_EN_DIGITS = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
             var EN_TO_FA_LETTERS = {
@@ -730,9 +799,6 @@
                 s = s.replace(/[أإآ]/g, 'ا');
                 s = s.replace(/ة/g, 'ه');
                 s = s.replace(/[ؤئ]/g, function(m) { return m === 'ؤ' ? 'و' : 'ی'; });
-                for (var ar in ARABIC_TO_PERSIAN) {
-                    s = s.split(ar).join(ARABIC_TO_PERSIAN[ar]);
-                }
                 s = s.replace(/[۰-۹]/g, function(d) { return FA_TO_EN_DIGITS[d] || d; });
                 s = s.replace(/[^\w\s\u0600-\u06FF]/g, ' ');
                 s = s.replace(/\s+/g, ' ').trim();
@@ -930,17 +996,9 @@
             async function apiCall(action, params) {
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) {
-                        p.eitaa_id = String(currentUser.id);
-                    }
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) {
-                        p.current_eitaa_id = String(currentUser.id);
-                    }
-                    var payload = {
-                        action: action,
-                        params: p,
-                        initData: initDataStr || ''
-                    };
+                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -952,9 +1010,62 @@
                 }
             }
 
-            async function loadAllItems() {
+            function renderSkeletonResults(count) {
+                var html = '';
+                for (var i = 0; i < count; i++) {
+                    html += '<div class="skeleton-card">' +
+                        '<div class="skeleton-avatar"></div>' +
+                        '<div style="flex:1;display:flex;flex-direction:column;gap:6px;">' +
+                            '<div class="skeleton-line short" style="height:14px;"></div>' +
+                            '<div class="skeleton-line" style="height:10px;width:40%;"></div>' +
+                            '<div class="skeleton-line medium" style="height:8px;"></div>' +
+                        '</div>' +
+                    '</div>';
+                }
+                return html;
+            }
+
+            function saveCache() {
+                try {
+                    var payload = {
+                        items: allItems,
+                        timestamp: Date.now()
+                    };
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+                } catch(e) {}
+            }
+
+            function loadCache() {
+                try {
+                    var raw = localStorage.getItem(CACHE_KEY);
+                    if (!raw) return null;
+                    var data = JSON.parse(raw);
+                    if (!data || !data.timestamp) return null;
+                    if (Date.now() - data.timestamp > CACHE_TTL_MS) return null;
+                    return data;
+                } catch(e) { return null; }
+            }
+
+            function clearCache() {
+                try { localStorage.removeItem(CACHE_KEY); } catch(e) {}
+            }
+
+            async function loadAllItems(forceRefresh) {
                 if (isLoadingData) return;
                 isLoadingData = true;
+
+                if (!forceRefresh) {
+                    var cached = loadCache();
+                    if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+                        allItems = cached.items;
+                        renderSuggestions();
+                        if (searchInput.value.trim()) applySearch();
+                        isLoadingData = false;
+                        return;
+                    }
+                }
+
+                resultsList.innerHTML = renderSkeletonResults(4);
                 showProgress();
 
                 try {
@@ -967,9 +1078,7 @@
                     }
 
                     allItems = items
-                        .filter(function(item) {
-                            return String(item.eitaa_id) !== String(currentUser.id);
-                        })
+                        .filter(function(item) { return String(item.eitaa_id) !== String(currentUser.id); })
                         .map(function(item) {
                             var type = item.type || 'user';
                             var first = item.first_name || '';
@@ -994,8 +1103,10 @@
                             };
                         });
 
+                    saveCache();
                     renderSuggestions();
-                    applySearch();
+                    if (searchInput.value.trim()) applySearch();
+                    else resultsList.innerHTML = '';
                 } catch(e) {
                     console.error('loadAllItems error:', e);
                     resultsList.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><h3>خطا در بارگذاری</h3><p>لطفاً دوباره تلاش کن</p></div>';
@@ -1086,11 +1197,8 @@
 
                 scored.sort(function(a, b) {
                     if (b.score !== a.score) return b.score - a.score;
-                    if (b.item.followers !== a.item.followers) return b.item.followers - a.item.followers;
-                    return 0;
+                    return b.item.followers - a.item.followers;
                 });
-
-                filteredItems = scored;
 
                 if (scored.length === 0) {
                     resultsList.innerHTML = '<div class="empty-state">' +
@@ -1191,9 +1299,7 @@
                     });
                     chip.classList.add('active');
                     currentFilter = chip.dataset.filter;
-                    if (searchInput.value.trim()) {
-                        applySearch();
-                    }
+                    if (searchInput.value.trim()) applySearch();
                 });
             });
 
@@ -1206,6 +1312,30 @@
                 applySearch();
                 searchInput.focus();
             });
+
+            async function doRefresh() {
+                if (isRefreshing) return;
+                isRefreshing = true;
+                refreshFab.classList.add('spinning');
+
+                try {
+                    clearCache();
+                    await loadAllItems(true);
+                    refreshFab.classList.remove('spinning');
+                    refreshFab.classList.add('success');
+                    showToast('به‌روزرسانی شد', 'success');
+                    if (webApp && webApp.HapticFeedback) {
+                        try { webApp.HapticFeedback.notificationOccurred('success'); } catch(e) {}
+                    }
+                    setTimeout(function() { refreshFab.classList.remove('success'); }, 1500);
+                } catch(e) {
+                    refreshFab.classList.remove('spinning');
+                    showToast('خطا در به‌روزرسانی');
+                }
+                isRefreshing = false;
+            }
+
+            refreshFab.addEventListener('click', doRefresh);
 
             async function init() {
                 if (webApp) {
@@ -1239,11 +1369,7 @@
                     } catch(e) {}
                 }
 
-                resultsList.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری داده‌ها...</span></div>';
-
-                await loadAllItems();
-
-                resultsList.innerHTML = '';
+                await loadAllItems(false);
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var qParam = urlParams.get('q') || urlParams.get('query');
@@ -1253,9 +1379,7 @@
                     applySearch();
                 }
 
-                setTimeout(function() {
-                    searchInput.focus();
-                }, 300);
+                setTimeout(function() { searchInput.focus(); }, 300);
             }
 
             window.navigateTo = navigateTo;
