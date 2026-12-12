@@ -221,6 +221,13 @@
             border-radius: 12px;
             border-right: 3px solid var(--primary);
         }
+        .profile-bio a {
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+            word-break: break-all;
+        }
         .profile-stats {
             display: flex;
             gap: 10px;
@@ -532,6 +539,46 @@
         .mini-spinner.white { border-color: rgba(255,255,255,0.3); border-top-color: #fff; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        .skeleton-line {
+            height: 10px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+        }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.long { width: 90%; }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0.7;
+        }
+        .skeleton-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skeleton-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
         .fab-create {
             position: fixed;
             bottom: 90px;
@@ -561,11 +608,11 @@
         .bottom-nav {
             position: fixed;
             bottom: 12px;
-            left: 5%;
-            right: 5%;
-            max-width: 500px;
+            left: 8%;
+            right: 8%;
+            max-width: 460px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1.5px solid var(--bg3);
@@ -573,12 +620,13 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 6px 4px;
+            padding: 6px;
             z-index: 200;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            gap: 3px;
         }
         [data-theme="dark"] .bottom-nav {
-            background: rgba(30, 41, 59, 0.75);
+            background: rgba(30, 41, 59, 0.85);
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
         }
         .nav-item {
@@ -595,6 +643,8 @@
             border: none;
             transition: all 0.2s ease;
             border-radius: 14px;
+            flex: 1;
+            min-width: 0;
         }
         .nav-item i { font-size: 18px; }
         .nav-item span { font-size: 9px; font-weight: 700; }
@@ -602,6 +652,41 @@
         .nav-item.active { color: var(--primary); }
         .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
         @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+        .refresh-fab {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: 1.5px solid var(--bg3);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+            margin-right: 6px;
+        }
+        .refresh-fab:hover {
+            border-color: var(--primary);
+            background: rgba(249, 115, 22, 0.08);
+            transform: rotate(15deg);
+        }
+        .refresh-fab:active { transform: scale(0.92); }
+        .refresh-fab.spinning i { animation: spin 1s linear infinite; }
+        .refresh-fab.success {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .refresh-fab.success i { animation: checkPop 0.5s ease; }
+        @keyframes checkPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
 
         .toast-container {
             position: fixed;
@@ -643,7 +728,6 @@
             background: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
-            z-index: 1000;
             display: none;
             align-items: center;
             justify-content: center;
@@ -833,7 +917,6 @@
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
             min-width: 150px;
-            z-index: 5000;
             overflow: hidden;
             animation: dropIn 0.2s ease;
             direction: rtl;
@@ -1067,22 +1150,27 @@
         <div class="profile-card">
             <div class="profile-top">
                 <div class="profile-avatar" id="profileAvatar">
-                    <i class="bi bi-person-fill"></i>
+                    <div class="skeleton-line" style="width:100%;height:100%;border-radius:50%;"></div>
                 </div>
                 <div class="profile-head-info">
-                    <div class="profile-name" id="profileName">در حال بارگذاری...</div>
-                    <div class="profile-badges" id="profileBadges"></div>
-                    <div class="profile-username" id="profileUsername">@user</div>
+                    <div id="profileHeadSkeleton">
+                        <div class="skeleton-line" style="height:18px;width:60%;margin-bottom:6px;"></div>
+                        <div class="skeleton-line short" style="height:12px;margin-bottom:6px;"></div>
+                        <div class="skeleton-line" style="height:10px;width:40%;"></div>
+                    </div>
+                    <div class="profile-name" id="profileName" style="display:none;"></div>
+                    <div class="profile-badges" id="profileBadges" style="display:none;"></div>
+                    <div class="profile-username" id="profileUsername" style="display:none;"></div>
                 </div>
             </div>
             <div class="profile-bio" id="profileBio" style="display:none;"></div>
             <div class="profile-stats">
                 <div class="profile-stat-item" id="followersStat">
-                    <div class="profile-stat-number" id="followersCount">۰</div>
+                    <div class="profile-stat-number" id="followersCount">—</div>
                     <div class="profile-stat-label">دنبال‌کننده</div>
                 </div>
                 <div class="profile-stat-item" id="followingStat">
-                    <div class="profile-stat-number" id="followingCount">۰</div>
+                    <div class="profile-stat-number" id="followingCount">—</div>
                     <div class="profile-stat-label">دنبال‌شونده</div>
                 </div>
             </div>
@@ -1095,7 +1183,8 @@
                     </button>
                 </div>
                 <div class="channels-list" id="channelsList">
-                    <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
+                    <div class="skeleton-line" style="height:42px;border-radius:10px;margin-bottom:6px;"></div>
+                    <div class="skeleton-line" style="height:42px;border-radius:10px;"></div>
                 </div>
             </div>
         </div>
@@ -1103,9 +1192,7 @@
         <div class="section-title-row">
             <div class="section-title"><i class="bi bi-chat-square-text"></i> توئیت‌ها</div>
         </div>
-        <div class="feed-list" id="tweetsList">
-            <div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>
-        </div>
+        <div class="feed-list" id="tweetsList"></div>
     </main>
 
     <button class="fab-create" id="fabCreate" aria-label="توئیت جدید">
@@ -1133,6 +1220,9 @@
             <i class="bi bi-gear"></i>
             <span>تنظیمات</span>
         </a>
+        <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
     </nav>
 
     <div class="modal-overlay" id="profileViewModal">
@@ -1195,9 +1285,13 @@
 
             var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
+            var MODAL_ZINDEX_BASE = 1000;
+            var modalZIndexCounter = MODAL_ZINDEX_BASE;
+            var isRefreshing = false;
 
             var topProgressFill = document.getElementById('topProgressFill');
             var profileAvatar = document.getElementById('profileAvatar');
+            var profileHeadSkeleton = document.getElementById('profileHeadSkeleton');
             var profileName = document.getElementById('profileName');
             var profileBadges = document.getElementById('profileBadges');
             var profileUsername = document.getElementById('profileUsername');
@@ -1211,6 +1305,7 @@
             var addChannelBtn = document.getElementById('addChannelBtn');
             var followersStat = document.getElementById('followersStat');
             var followingStat = document.getElementById('followingStat');
+            var refreshFab = document.getElementById('refreshFab');
             var profileViewModal = document.getElementById('profileViewModal');
             var profileViewBody = document.getElementById('profileViewBody');
             var profileViewCloseBtn = document.getElementById('profileViewCloseBtn');
@@ -1236,11 +1331,27 @@
             var userProfile = null;
             var currentTheme = 'light';
             var targetUserId = null;
-            var isOwnProfile = true;
             var allUsersCache = [];
             var tweetsCache = {};
             var currentOpenTweet = null;
             var dropdownEl = null;
+
+            function nextModalZIndex() {
+                modalZIndexCounter += 10;
+                return modalZIndexCounter;
+            }
+
+            function showModal(modalEl) {
+                if (!modalEl) return;
+                modalEl.style.zIndex = String(nextModalZIndex());
+                modalEl.classList.add('show');
+            }
+
+            function hideModal(modalEl) {
+                if (!modalEl) return;
+                modalEl.classList.remove('show');
+                modalEl.style.zIndex = '';
+            }
 
             function navigateTo(page) {
                 var routes = {
@@ -1271,10 +1382,7 @@
                 }
 
                 var params = new URLSearchParams(query);
-                var startapp = params.get('startapp')
-                    || params.get('tgWebAppStartParam')
-                    || params.get('tweet')
-                    || params.get('id');
+                var startapp = params.get('startapp') || params.get('tgWebAppStartParam') || params.get('tweet') || params.get('id');
                 if (startapp) {
                     window.location.href = '../dashboard/index.html?tweet=' + encodeURIComponent(startapp);
                     return;
@@ -1374,17 +1482,9 @@
             async function apiCall(action, params) {
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) {
-                        p.eitaa_id = String(currentUser.id);
-                    }
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) {
-                        p.current_eitaa_id = String(currentUser.id);
-                    }
-                    var payload = {
-                        action: action,
-                        params: p,
-                        initData: initDataStr || ''
-                    };
+                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1398,6 +1498,39 @@
 
             function cacheTweet(t) {
                 if (t && t.message_number) tweetsCache[t.message_number] = t;
+            }
+
+            function renderSkeletonTweets(count) {
+                var html = '';
+                for (var i = 0; i < count; i++) {
+                    html += '<div class="skeleton-card">' +
+                        '<div class="skeleton-head">' +
+                            '<div class="skeleton-avatar"></div>' +
+                            '<div style="flex:1;display:flex;flex-direction:column;gap:6px;">' +
+                                '<div class="skeleton-line short"></div>' +
+                                '<div class="skeleton-line" style="height:8px;width:30%;"></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="skeleton-line long"></div>' +
+                        '<div class="skeleton-line medium"></div>' +
+                        '<div class="skeleton-line short"></div>' +
+                    '</div>';
+                }
+                return html;
+            }
+
+            function renderSkeletonSmall(count) {
+                var html = '';
+                for (var i = 0; i < count; i++) {
+                    html += '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bg3);">' +
+                        '<div class="skeleton-avatar" style="width:44px;height:44px;"></div>' +
+                        '<div style="flex:1;display:flex;flex-direction:column;gap:6px;">' +
+                            '<div class="skeleton-line short"></div>' +
+                            '<div class="skeleton-line" style="width:50%;height:8px;"></div>' +
+                        '</div>' +
+                    '</div>';
+                }
+                return html;
             }
 
             function renderTweetCard(t) {
@@ -1486,8 +1619,9 @@
 
             async function openLikesList(tweetId) {
                 likesListTitle.textContent = 'لایک‌کنندگان';
-                likesListBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
-                likesListModal.classList.add('show');
+                likesListBody.innerHTML = renderSkeletonSmall(3);
+                showModal(likesListModal);
+
                 var res = await apiCall('getPostLikes', { message_number: tweetId });
                 if (!res || !res.ok || !Array.isArray(res.data)) {
                     likesListBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>خطا در دریافت لیست</p></div>';
@@ -1526,6 +1660,7 @@
                 var rect = btn.getBoundingClientRect();
                 var menu = document.createElement('div');
                 menu.className = 'dropdown-menu';
+                menu.style.zIndex = String(nextModalZIndex());
 
                 var isOwn = String(targetUserId) === String(currentUser.id);
                 var items = [];
@@ -1601,7 +1736,7 @@
                 composeSubmitBtn.textContent = 'ذخیره تغییرات';
                 composeSubmitBtn.dataset.mode = 'edit';
                 composeSubmitBtn.dataset.id = tweetId;
-                composeModal.classList.add('show');
+                showModal(composeModal);
             }
 
             async function reportTweet(tweetId) {
@@ -1618,8 +1753,8 @@
 
             async function openTweetModal(tweetId) {
                 if (!tweetId) return;
-                tweetModal.classList.add('show');
-                tweetModalBody.innerHTML = '<div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div>';
+                showModal(tweetModal);
+                tweetModalBody.innerHTML = renderSkeletonTweets(2);
                 showProgress();
 
                 var t = tweetsCache[tweetId];
@@ -1676,7 +1811,7 @@
                                 '<textarea class="comment-input" id="commentInput" placeholder="کامنتت رو بنویس..."></textarea>' +
                                 '<button class="comment-send-btn" id="commentSendBtn">ارسال</button>' +
                             '</div>' +
-                            '<div id="commentsList"><div class="feed-loading"><div class="mini-spinner"></div><span>در حال بارگذاری...</span></div></div>' +
+                            '<div id="commentsList">' + renderSkeletonSmall(3) + '</div>' +
                         '</div>' +
                     '</div>';
 
@@ -1760,7 +1895,7 @@
             }
 
             function closeTweetModal() {
-                tweetModal.classList.remove('show');
+                hideModal(tweetModal);
                 currentOpenTweet = null;
             }
 
@@ -1784,6 +1919,7 @@
             }
 
             async function loadUserTweets() {
+                tweetsList.innerHTML = renderSkeletonTweets(3);
                 var res = await apiCall('getUserTweets', { eitaa_id: targetUserId });
                 var arr = [];
                 if (res && res.ok) {
@@ -1800,46 +1936,76 @@
             }
 
             async function loadStats() {
-                var res = await apiCall('getRandomSuggestions', {});
-                if (!res || !res.ok || !Array.isArray(res.data)) return;
-                var followers = res.data.filter(function(u) {
-                    if (u.type !== 'user') return false;
-                    var followStr = u.following || '';
-                    if (!followStr) return false;
-                    return followStr.split(',').map(function(s) { return s.trim(); }).indexOf(String(targetUserId)) > -1;
-                });
-                followersCount.textContent = followers.length;
-                var myFollowingStr = (userProfile && userProfile.following) || '';
-                var followingList = myFollowingStr ? myFollowingStr.split(',').map(function(s) { return s.trim(); }).filter(Boolean) : [];
-                followingCount.textContent = followingList.length;
+                var folRes = await apiCall('getUserFollowers', { eitaa_id: targetUserId });
+                if (folRes && folRes.ok && Array.isArray(folRes.data)) {
+                    followersCount.textContent = folRes.data.length;
+                } else {
+                    followersCount.textContent = '0';
+                }
+
+                var fgRes = await apiCall('getFollowingList', { eitaa_id: targetUserId });
+                var arr = [];
+                if (fgRes && fgRes.ok) {
+                    if (Array.isArray(fgRes.data)) arr = fgRes.data;
+                    else if (fgRes.data && Array.isArray(fgRes.data.items)) arr = fgRes.data.items;
+                }
+                followingCount.textContent = arr.length;
             }
 
             function renderProfile() {
                 if (!userProfile) return;
                 var fullName = ((userProfile.first_name || '') + ' ' + (userProfile.last_name || '')).trim() || 'کاربر';
+
+                profileHeadSkeleton.style.display = 'none';
+                profileName.style.display = 'flex';
+                profileBadges.style.display = 'flex';
+                profileUsername.style.display = 'block';
+
                 profileName.textContent = fullName;
                 profileBadges.innerHTML = renderBadges(userProfile.badges || '');
                 profileUsername.textContent = '@' + (userProfile.username || 'user');
+
                 if (userProfile.bio) {
-                    profileBio.textContent = userProfile.bio;
+                    profileBio.innerHTML = linkifyText(userProfile.bio);
                     profileBio.style.display = 'block';
-                } else profileBio.style.display = 'none';
-                if (userProfile.profile_image) profileAvatar.innerHTML = '<img src="' + userProfile.profile_image + '" alt="">';
-                if (!isOwnProfile) {
-                    fabCreate.style.display = 'none';
-                    addChannelBtn.style.display = 'none';
+                } else {
+                    profileBio.style.display = 'none';
+                }
+
+                if (userProfile.profile_image) {
+                    profileAvatar.innerHTML = '<img src="' + userProfile.profile_image + '" alt="">';
+                } else {
+                    profileAvatar.innerHTML = '<i class="bi bi-person-fill"></i>';
                 }
             }
 
             async function openProfileModalById(userId) {
                 if (!userId) return;
                 if (String(userId) === String(currentUser.id)) { navigateTo('profile'); return; }
+
+                profileViewBody.innerHTML = renderSkeletonSmall(3);
+                showModal(profileViewModal);
+
                 var res = await apiCall('getUserProfile', { eitaa_id: userId });
-                if (!res || !res.ok || !res.data) { showToast('کاربر پیدا نشد'); return; }
+                if (!res || !res.ok || !res.data) {
+                    profileViewBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>کاربر پیدا نشد</p></div>';
+                    return;
+                }
                 var u = res.data;
                 var fullName = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
                 var avatarHtml = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
                 var badgesHtml = renderBadges(u.badges || '');
+
+                var folRes = await apiCall('getUserFollowers', { eitaa_id: userId });
+                var folCount = (folRes && folRes.ok && Array.isArray(folRes.data)) ? folRes.data.length : 0;
+
+                var fgRes = await apiCall('getFollowingList', { eitaa_id: userId });
+                var fgArr = [];
+                if (fgRes && fgRes.ok) {
+                    if (Array.isArray(fgRes.data)) fgArr = fgRes.data;
+                    else if (fgRes.data && Array.isArray(fgRes.data.items)) fgArr = fgRes.data.items;
+                }
+
                 profileViewBody.innerHTML =
                     '<div class="profile-view-modal">' +
                         '<div class="profile-view-avatar">' + avatarHtml + '</div>' +
@@ -1848,11 +2014,11 @@
                         (u.bio ? '<div class="profile-view-bio">' + escapeHtml(u.bio) + '</div>' : '') +
                         '<div class="profile-view-stats">' +
                             '<div class="profile-view-stat" onclick="openFollowersList(\'' + escapeHtml(userId) + '\')">' +
-                                '<div class="profile-view-stat-number">—</div>' +
+                                '<div class="profile-view-stat-number">' + folCount + '</div>' +
                                 '<div class="profile-view-stat-label">دنبال‌کننده</div>' +
                             '</div>' +
                             '<div class="profile-view-stat" onclick="openFollowingList(\'' + escapeHtml(userId) + '\')">' +
-                                '<div class="profile-view-stat-number">—</div>' +
+                                '<div class="profile-view-stat-number">' + fgArr.length + '</div>' +
                                 '<div class="profile-view-stat-label">دنبال‌شونده</div>' +
                             '</div>' +
                         '</div>' +
@@ -1860,7 +2026,6 @@
                             '<i class="bi bi-person-lines-fill"></i><span>دیدن اطلاعات بیشتر</span>' +
                         '</button>' +
                     '</div>';
-                profileViewModal.classList.add('show');
             }
 
             function openProfileModalByUsername(username) {
@@ -1874,60 +2039,77 @@
             }
 
             async function openFollowersList(userId) {
-                var res = await apiCall('getRandomSuggestions', {});
-                if (!res || !res.ok || !Array.isArray(res.data)) { showToast('خطا'); return; }
-                var followers = res.data.filter(function(u) {
-                    if (u.type !== 'user') return false;
-                    var followStr = u.following || '';
-                    if (!followStr) return false;
-                    return followStr.split(',').map(function(s) { return s.trim(); }).indexOf(String(userId)) > -1;
-                });
-                usersListTitle.textContent = 'دنبال‌کننده‌ها (' + followers.length + ')';
-                if (followers.length === 0) {
-                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>کسی رو دنبال نمی‌کنه</p></div>';
-                } else {
-                    usersListBody.innerHTML = followers.map(function(u) {
-                        var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
-                        var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var bh = renderBadges(u.badges || '');
-                        return '<div class="user-list-item" onclick="openProfileModalById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
-                            '<div class="user-list-avatar">' + av + '</div>' +
-                            '<div class="user-list-info">' +
-                                '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
-                                '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
+                if (!userId) userId = targetUserId;
+
+                usersListTitle.textContent = 'دنبال‌کننده‌ها';
+                usersListBody.innerHTML = renderSkeletonSmall(4);
+                showModal(usersListModal);
+
+                var res = await apiCall('getUserFollowers', { eitaa_id: userId });
+                if (!res || !res.ok) {
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>خطا در دریافت لیست</p></div>';
+                    return;
                 }
-                usersListModal.classList.add('show');
+
+                var arr = [];
+                if (Array.isArray(res.data)) arr = res.data;
+                else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
+
+                usersListTitle.textContent = 'دنبال‌کننده‌ها (' + arr.length + ')';
+                if (arr.length === 0) {
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>کسی او را دنبال نمی‌کند</p></div>';
+                    return;
+                }
+
+                usersListBody.innerHTML = arr.map(function(u) {
+                    var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
+                    var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                    var bh = renderBadges(u.badges || '');
+                    return '<div class="user-list-item" onclick="openProfileModalById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
+                        '<div class="user-list-avatar">' + av + '</div>' +
+                        '<div class="user-list-info">' +
+                            '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
+                            '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
             }
 
             async function openFollowingList(userId) {
+                if (!userId) userId = targetUserId;
+
+                usersListTitle.textContent = 'دنبال‌شونده‌ها';
+                usersListBody.innerHTML = renderSkeletonSmall(4);
+                showModal(usersListModal);
+
                 var res = await apiCall('getFollowingList', { eitaa_id: userId });
+                if (!res || !res.ok) {
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-x-circle"></i><p>خطا در دریافت لیست</p></div>';
+                    return;
+                }
+
                 var arr = [];
-                if (res && res.ok) {
-                    if (Array.isArray(res.data)) arr = res.data;
-                    else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
-                } else { showToast('خطا'); return; }
+                if (Array.isArray(res.data)) arr = res.data;
+                else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
+
                 usersListTitle.textContent = 'دنبال‌شونده‌ها (' + arr.length + ')';
                 if (arr.length === 0) {
-                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-person-plus"></i><p>کسی رو دنبال نمی‌کنه</p></div>';
-                } else {
-                    usersListBody.innerHTML = arr.map(function(u) {
-                        if (u.not_found) return '';
-                        var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
-                        var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
-                        var bh = renderBadges(u.badges || '');
-                        return '<div class="user-list-item" onclick="openProfileModalById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
-                            '<div class="user-list-avatar">' + av + '</div>' +
-                            '<div class="user-list-info">' +
-                                '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
-                                '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-person-plus"></i><p>کسی را دنبال نمی‌کند</p></div>';
+                    return;
                 }
-                usersListModal.classList.add('show');
+
+                usersListBody.innerHTML = arr.filter(function(u) { return !u.not_found; }).map(function(u) {
+                    var fn = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'کاربر';
+                    var av = u.profile_image ? '<img src="' + escapeHtml(u.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                    var bh = renderBadges(u.badges || '');
+                    return '<div class="user-list-item" onclick="openProfileModalById(\'' + escapeHtml(u.eitaa_id) + '\')">' +
+                        '<div class="user-list-avatar">' + av + '</div>' +
+                        '<div class="user-list-info">' +
+                            '<div class="user-list-name">' + escapeHtml(fn) + bh + '</div>' +
+                            '<div class="user-list-username">@' + escapeHtml(u.username || 'user') + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
             }
 
             function openCreateTweetModal() {
@@ -1936,28 +2118,59 @@
                 composeSubmitBtn.textContent = 'ثبت توئیت';
                 composeSubmitBtn.dataset.mode = 'create';
                 composeSubmitBtn.dataset.id = '';
-                composeModal.classList.add('show');
+                showModal(composeModal);
                 setTimeout(function() { composeInput.focus(); }, 200);
             }
 
-            function closeComposeModal() { composeModal.classList.remove('show'); }
+            function closeComposeModal() { hideModal(composeModal); }
+
+            async function doRefresh() {
+                if (isRefreshing) return;
+                isRefreshing = true;
+                refreshFab.classList.add('spinning');
+
+                try {
+                    var profRes = await apiCall('getUserProfile', { eitaa_id: targetUserId });
+                    if (profRes && profRes.ok && profRes.data) {
+                        userProfile = profRes.data;
+                        renderProfile();
+                    }
+                    await loadChannels();
+                    await loadUserTweets();
+                    await loadStats();
+
+                    refreshFab.classList.remove('spinning');
+                    refreshFab.classList.add('success');
+                    showToast('به‌روزرسانی شد', 'success');
+                    if (webApp && webApp.HapticFeedback) {
+                        try { webApp.HapticFeedback.notificationOccurred('success'); } catch(e) {}
+                    }
+                    setTimeout(function() { refreshFab.classList.remove('success'); }, 1500);
+                } catch(e) {
+                    refreshFab.classList.remove('spinning');
+                    showToast('خطا در به‌روزرسانی');
+                }
+
+                isRefreshing = false;
+            }
 
             followersStat.addEventListener('click', function() { openFollowersList(targetUserId); });
             followingStat.addEventListener('click', function() { openFollowingList(targetUserId); });
             addChannelBtn.addEventListener('click', function() { window.location.href = '../addChannel/index.html'; });
             fabCreate.addEventListener('click', openCreateTweetModal);
+            refreshFab.addEventListener('click', doRefresh);
 
             composeCloseBtn.addEventListener('click', closeComposeModal);
             composeModal.addEventListener('click', function(e) { if (e.target === composeModal) closeComposeModal(); });
 
-            profileViewCloseBtn.addEventListener('click', function() { profileViewModal.classList.remove('show'); });
-            profileViewModal.addEventListener('click', function(e) { if (e.target === profileViewModal) profileViewModal.classList.remove('show'); });
+            profileViewCloseBtn.addEventListener('click', function() { hideModal(profileViewModal); });
+            profileViewModal.addEventListener('click', function(e) { if (e.target === profileViewModal) hideModal(profileViewModal); });
 
-            usersListCloseBtn.addEventListener('click', function() { usersListModal.classList.remove('show'); });
-            usersListModal.addEventListener('click', function(e) { if (e.target === usersListModal) usersListModal.classList.remove('show'); });
+            usersListCloseBtn.addEventListener('click', function() { hideModal(usersListModal); });
+            usersListModal.addEventListener('click', function(e) { if (e.target === usersListModal) hideModal(usersListModal); });
 
-            likesListCloseBtn.addEventListener('click', function() { likesListModal.classList.remove('show'); });
-            likesListModal.addEventListener('click', function(e) { if (e.target === likesListModal) likesListModal.classList.remove('show'); });
+            likesListCloseBtn.addEventListener('click', function() { hideModal(likesListModal); });
+            likesListModal.addEventListener('click', function(e) { if (e.target === likesListModal) hideModal(likesListModal); });
 
             tweetModalCloseBtn.addEventListener('click', closeTweetModal);
             tweetModal.addEventListener('click', function(e) { if (e.target === tweetModal) closeTweetModal(); });
@@ -2058,7 +2271,6 @@
                 }
 
                 targetUserId = currentUser.id;
-                isOwnProfile = true;
 
                 showProgress();
 
