@@ -33,6 +33,7 @@
             --border: 1px solid rgba(0, 0, 0, 0.08);
             --success: #10b981;
             --danger: #ef4444;
+            --link-color: #3b82f6;
             --font: 'Kamva', Tahoma, sans-serif;
         }
 
@@ -45,6 +46,7 @@
             --text-light: #64748b;
             --card-bg: #1e293b;
             --border: 1px solid rgba(255, 255, 255, 0.08);
+            --link-color: #60a5fa;
         }
 
         * {
@@ -76,9 +78,7 @@
             z-index: 99;
             pointer-events: none;
         }
-        [data-theme="dark"] body::before {
-            background: rgba(15, 23, 42, 0.85);
-        }
+        [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
         .bg-animation {
             position: fixed;
@@ -113,16 +113,7 @@
             background: rgba(15, 23, 42, 0.85);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .header-inner {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            animation: logoFadeIn 0.6s ease;
-        }
-        @keyframes logoFadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .header-inner { display: flex; align-items: center; gap: 10px; }
         .header-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
         .header-typo { height: 26px; object-fit: contain; }
 
@@ -147,12 +138,6 @@
             from { opacity: 0; transform: translateY(15px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .settings-section:nth-child(1) { animation-delay: 0.05s; }
-        .settings-section:nth-child(2) { animation-delay: 0.1s; }
-        .settings-section:nth-child(3) { animation-delay: 0.15s; }
-        .settings-section:nth-child(4) { animation-delay: 0.2s; }
-        .settings-section:nth-child(5) { animation-delay: 0.25s; }
-        .settings-section:nth-child(6) { animation-delay: 0.3s; }
 
         .section-header {
             display: flex;
@@ -326,42 +311,6 @@
         }
         .save-profile-btn:active { transform: scale(0.98); }
         .save-profile-btn:disabled { opacity: 0.6; cursor: wait; }
-
-        .theme-options { display: flex; gap: 10px; }
-        .theme-option {
-            flex: 1;
-            padding: 16px 10px;
-            background: var(--bg2);
-            border: 2px solid var(--bg3);
-            border-radius: 14px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font);
-        }
-        .theme-option:hover { border-color: var(--primary); transform: translateY(-2px); }
-        .theme-option.active {
-            border-color: var(--primary);
-            background: rgba(249, 115, 22, 0.08);
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
-        }
-        .theme-option-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            transition: transform 0.3s ease;
-        }
-        .theme-option.active .theme-option-icon { transform: scale(1.1); }
-        .theme-option-light .theme-option-icon { background: linear-gradient(135deg, #fff, #f5f5f5); color: #f59e0b; }
-        .theme-option-dark .theme-option-icon { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fbbf24; }
-        .theme-option-label { font-size: 11px; font-weight: 700; color: var(--text); }
 
         .list-item {
             display: flex;
@@ -559,7 +508,6 @@
             background: rgba(16, 185, 129, 0.08);
         }
         .refresh-fab.success i { animation: checkPop 0.5s ease; }
-        @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes checkPop {
             0% { transform: scale(1); }
             40% { transform: scale(1.4); }
@@ -712,27 +660,6 @@
 
         <div class="settings-section">
             <div class="section-header">
-                <div class="section-header-icon"><i class="bi bi-palette"></i></div>
-                <div class="section-header-text">
-                    <div class="section-header-title">ظاهر برنامه</div>
-                    <div class="section-header-subtitle">حالت نمایش رو انتخاب کن</div>
-                </div>
-            </div>
-
-            <div class="theme-options">
-                <div class="theme-option theme-option-light" data-theme-val="light">
-                    <div class="theme-option-icon"><i class="bi bi-sun-fill"></i></div>
-                    <div class="theme-option-label">روشن</div>
-                </div>
-                <div class="theme-option theme-option-dark" data-theme-val="dark">
-                    <div class="theme-option-icon"><i class="bi bi-moon-stars-fill"></i></div>
-                    <div class="theme-option-label">تاریک</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="settings-section">
-            <div class="section-header">
                 <div class="section-header-icon"><i class="bi bi-award"></i></div>
                 <div class="section-header-text">
                     <div class="section-header-title">نشان‌های شما</div>
@@ -804,7 +731,7 @@
                 <div class="list-item-icon"><i class="bi bi-trash3-fill"></i></div>
                 <div class="list-item-content">
                     <div class="list-item-title">پاک‌کردن کامل داده‌ها</div>
-                    <div class="list-item-subtitle">تمام حافظه‌ی محلی برنامه (تم، تنظیمات، کش)</div>
+                    <div class="list-item-subtitle">تمام حافظه‌ی محلی برنامه (تنظیمات، کش)</div>
                 </div>
                 <i class="bi bi-chevron-left list-item-arrow"></i>
             </div>
@@ -927,7 +854,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbzaOOOa_h2OPMmddFBC4EQ8j_63PAUaGExqOkqoVJ1fjgnnhn06TBMRC1j9dwozFQV90w/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
@@ -936,7 +863,6 @@
             var currentUser = null;
             var initDataStr = '';
             var userProfile = null;
-            var currentTheme = 'light';
             var isUsernameAvailable = false;
             var usernameCheckTimer = null;
             var isRefreshing = false;
@@ -985,13 +911,7 @@
             }
 
             function applyTheme(theme) {
-                currentTheme = theme;
                 document.documentElement.setAttribute('data-theme', theme);
-                localStorage.setItem('tweitaa_theme', theme);
-                document.querySelectorAll('.theme-option').forEach(function(el) {
-                    if (el.dataset.themeVal === theme) el.classList.add('active');
-                    else el.classList.remove('active');
-                });
             }
 
             function renderBadges(str) {
@@ -1157,13 +1077,6 @@
                 window.location.href = 'https://imgurl.ir/';
             });
 
-            document.querySelectorAll('.theme-option').forEach(function(el) {
-                el.addEventListener('click', function() {
-                    applyTheme(el.dataset.themeVal);
-                    showToast('تم تغییر کرد', 'success');
-                });
-            });
-
             saveProfileBtn.addEventListener('click', async function() {
                 var name = inputName.value.trim();
                 var uname = inputUsername.value.trim();
@@ -1281,19 +1194,19 @@
             document.getElementById('clearCacheBtn').addEventListener('click', function() {
                 if (webApp && webApp.showConfirm) {
                     try {
-                        webApp.showConfirm('حافظه موقت پاک شود؟ (تم و تنظیمات حفظ می‌شوند)', function(ok) {
+                        webApp.showConfirm('حافظه موقت پاک شود؟ (تنظیمات حفظ می‌شوند)', function(ok) {
                             if (ok) clearCacheOnly();
                         });
                         return;
                     } catch(e) {}
                 }
-                if (confirm('حافظه موقت پاک شود؟ (تم و تنظیمات حفظ می‌شوند)')) clearCacheOnly();
+                if (confirm('حافظه موقت پاک شود؟ (تنظیمات حفظ می‌شوند)')) clearCacheOnly();
             });
 
             document.getElementById('clearAllDataBtn').addEventListener('click', function() {
                 if (webApp && webApp.showConfirm) {
                     try {
-                        webApp.showConfirm('هشدار! تمام داده‌های محلی (تم، تنظیمات، کش) پاک می‌شوند. ادامه می‌دهی؟', function(ok) {
+                        webApp.showConfirm('هشدار! تمام داده‌های محلی (تنظیمات، کش) پاک می‌شوند. ادامه می‌دهی؟', function(ok) {
                             if (ok) clearAllData();
                         });
                         return;
@@ -1347,9 +1260,6 @@
             refreshFab.addEventListener('click', doRefresh);
 
             async function init() {
-                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
-                applyTheme(savedTheme);
-
                 if (webApp) {
                     try {
                         webApp.ready();
@@ -1368,9 +1278,22 @@
                     return;
                 }
 
+                var theme = 'light';
+                if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+                applyTheme(theme);
+
+                if (webApp && webApp.onEvent) {
+                    try {
+                        webApp.onEvent('themeChanged', function() {
+                            if (webApp.colorScheme) applyTheme(webApp.colorScheme);
+                        });
+                    } catch(e) {}
+                }
+
                 updateCacheSize();
 
-                var res = await apiCall('getUserProfile', { eitaa_id: currentUser.id });
+                var res = await apiCall('getUserProfile', { eitaa_id: String(currentUser.id) });
                 if (res && res.ok && res.data) {
                     userProfile = res.data;
                     loadUserData();
