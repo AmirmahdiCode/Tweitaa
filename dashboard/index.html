@@ -812,7 +812,10 @@
             animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
-        .toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
+        .toast.info { 
+            background: linear-gradient(135deg, #3b82f6, #2563eb); 
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); 
+        }
         @keyframes toastIn {
             from { opacity: 0; transform: translateY(-20px) scale(0.9); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1279,7 +1282,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbx9yngg3JxaNUwJDuHlS6H7rHqTamJVoXF2dWqsZG3eQSxGehtkqnIBksB1pwMo_IQfyg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbzaOOOa_h2OPMmddFBC4EQ8j_63PAUaGExqOkqoVJ1fjgnnhn06TBMRC1j9dwozFQV90w/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
             var CACHE_TTL_MS = 5 * 60 * 1000;
             var CACHE_KEY = 'tweitaa_dashboard_cache_v3';
