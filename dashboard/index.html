@@ -812,10 +812,7 @@
             animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
-        .toast.info { 
-            background: linear-gradient(135deg, #3b82f6, #2563eb); 
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); 
-        }
+        .toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
         @keyframes toastIn {
             from { opacity: 0; transform: translateY(-20px) scale(0.9); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1009,6 +1006,21 @@
             font-weight: 700;
             word-break: break-all;
         }
+        .comment-menu-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: auto;
+        }
+        .comment-menu-btn:active { background: var(--bg3); }
 
         .dropdown-menu {
             position: absolute;
@@ -1267,7 +1279,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbx9yngg3JxaNUwJDuHlS6H7rHqTamJVoXF2dWqsZG3eQSxGehtkqnIBksB1pwMo_IQfyg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
             var CACHE_TTL_MS = 5 * 60 * 1000;
             var CACHE_KEY = 'tweitaa_dashboard_cache_v3';
@@ -1461,7 +1473,6 @@
             function applyTheme(theme) {
                 currentTheme = theme;
                 document.documentElement.setAttribute('data-theme', theme);
-                localStorage.setItem('tweitaa_theme', theme);
             }
 
             function timeAgo(iso) {
@@ -2114,16 +2125,51 @@
                             showToast('دانلود شروع شد', 'success');
                         } catch(err) {
                             console.error('downloadFile error:', err);
-                            showToast('خطا در دانلود');
+                            // پلن B
+                            if (webApp.openLink) {
+                                try {
+                                    webApp.openLink(dataUrl);
+                                    showToast('تصویر در مرورگر باز شد، ذخیره کن', 'info');
+                                } catch(e) {
+                                    var newWin = window.open();
+                                    if (newWin) {
+                                        newWin.document.write('<html><body style="margin:0;background:#000;"><img src="' + dataUrl + '" style="max-width:100%;height:auto;display:block;margin:0 auto;"></body></html>');
+                                        newWin.document.close();
+                                        showToast('تصویر در پنجره جدید باز شد', 'info');
+                                    } else {
+                                        showToast('خطا در دانلود');
+                                    }
+                                }
+                            } else {
+                                var newWin2 = window.open();
+                                if (newWin2) {
+                                    newWin2.document.write('<html><body style="margin:0;background:#000;"><img src="' + dataUrl + '" style="max-width:100%;height:auto;display:block;margin:0 auto;"></body></html>');
+                                    newWin2.document.close();
+                                    showToast('تصویر در پنجره جدید باز شد', 'info');
+                                } else {
+                                    showToast('خطا در دانلود');
+                                }
+                            }
                         }
                     } else {
-                        var link = document.createElement('a');
-                        link.download = fileName;
-                        link.href = dataUrl;
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                        showToast('تصویر ذخیره شد', 'success');
+                        try {
+                            var link = document.createElement('a');
+                            link.download = fileName;
+                            link.href = dataUrl;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            showToast('تصویر ذخیره شد', 'success');
+                        } catch(e) {
+                            var newWin3 = window.open();
+                            if (newWin3) {
+                                newWin3.document.write('<html><body style="margin:0;background:#000;"><img src="' + dataUrl + '" style="max-width:100%;height:auto;display:block;margin:0 auto;"></body></html>');
+                                newWin3.document.close();
+                                showToast('تصویر در پنجره جدید باز شد', 'info');
+                            } else {
+                                showToast('خطا در دانلود');
+                            }
+                        }
                     }
                 } catch (err) {
                     console.error('Download error:', err);
@@ -2656,12 +2702,14 @@
 
                 var theme = 'light';
                 if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
-                else theme = localStorage.getItem('tweitaa_theme') || 'light';
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
                 applyTheme(theme);
 
                 if (webApp && webApp.onEvent) {
                     try {
-                        webApp.onEvent('themeChanged', function() { applyTheme(webApp.colorScheme || 'light'); });
+                        webApp.onEvent('themeChanged', function() {
+                            if (webApp.colorScheme) applyTheme(webApp.colorScheme);
+                        });
                     } catch(e) {}
                 }
 
