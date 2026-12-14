@@ -79,50 +79,21 @@
             background: rgba(15, 23, 42, 0.85);
         }
 
-        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             z-index: -1;
-            overflow: hidden;
-            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
         }
         [data-theme="dark"] .bg-animation {
-            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            background: 
+                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
         }
-        .bg-bubble {
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.06) 55%, rgba(249, 115, 22, 0.01) 100%);
-            box-shadow:
-                inset 8px 8px 20px rgba(255, 255, 255, 0.55),
-                inset -8px -8px 24px rgba(249, 115, 22, 0.15),
-                0 12px 28px rgba(249, 115, 22, 0.08);
-            animation: bubbleFloat linear infinite;
-            will-change: transform;
-            pointer-events: none;
-        }
-        [data-theme="dark"] .bg-bubble {
-            background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.22), rgba(249, 115, 22, 0.08) 55%, rgba(249, 115, 22, 0.01) 100%);
-            box-shadow:
-                inset 8px 8px 20px rgba(255, 255, 255, 0.08),
-                inset -8px -8px 24px rgba(249, 115, 22, 0.18),
-                0 12px 28px rgba(0, 0, 0, 0.25);
-        }
-        @keyframes bubbleFloat {
-            0%   { transform: translate3d(0, 0, 0) scale(1); }
-            25%  { transform: translate3d(30px, -40px, 0) scale(1.06); }
-            50%  { transform: translate3d(-20px, -80px, 0) scale(0.96); }
-            75%  { transform: translate3d(25px, -40px, 0) scale(1.04); }
-            100% { transform: translate3d(0, 0, 0) scale(1); }
-        }
-        .bg-bubble.b1 { width: 180px; height: 180px; top: 8%;  left: 6%;  animation-duration: 18s; animation-delay: 0s; }
-        .bg-bubble.b2 { width: 140px; height: 140px; top: 35%; left: 70%; animation-duration: 22s; animation-delay: -4s; }
-        .bg-bubble.b3 { width: 220px; height: 220px; top: 65%; left: 15%; animation-duration: 26s; animation-delay: -8s; }
-        .bg-bubble.b4 { width: 110px; height: 110px; top: 82%; left: 65%; animation-duration: 20s; animation-delay: -12s; }
-        .bg-bubble.b5 { width: 160px; height: 160px; top: 50%; left: 45%; animation-duration: 30s; animation-delay: -6s; }
-        .bg-bubble.b6 { width: 90px;  height: 90px;  top: 18%; left: 82%; animation-duration: 16s; animation-delay: -10s; }
-        .bg-bubble.b7 { width: 200px; height: 200px; top: 90%; left: 40%; animation-duration: 28s; animation-delay: -14s; }
 
         .header {
             position: sticky;
@@ -176,112 +147,14 @@
             animation: fadeIn 0.4s ease;
             margin: auto;
         }
-
-        /* ===== انیمیشن دست‌ساز بالای متن لودینگ ===== */
-        .loading-figure {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* نقطه‌های پرشی */
-        .loading-dots {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-        }
-        .loading-dots span {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            box-shadow: 0 3px 8px rgba(249, 115, 22, 0.4);
-            animation: dotBounce 1.4s ease-in-out infinite;
-        }
-        .loading-dots span:nth-child(1) { animation-delay: 0s; }
-        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes dotBounce {
-            0%, 80%, 100% { transform: translateY(0) scale(1); }
-            40% { transform: translateY(-12px) scale(1.15); }
-        }
-        /* شکلک متحرک وسط */
-        .loading-face {
-            position: relative;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
-            animation: faceBob 1.6s ease-in-out infinite;
-        }
-        @keyframes faceBob {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-4px) rotate(3deg); }
-        }
-        .loading-face::before {
-            /* چشم چپ */
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 13px;
-            width: 8px;
-            height: 8px;
-            background: #fff;
-            border-radius: 50%;
-            animation: eyeBlink 2.4s ease-in-out infinite;
-        }
-        .loading-face::after {
-            /* چشم راست */
-            content: '';
-            position: absolute;
-            top: 20px;
-            right: 13px;
-            width: 8px;
-            height: 8px;
-            background: #fff;
-            border-radius: 50%;
-            animation: eyeBlink 2.4s ease-in-out infinite;
-        }
-        @keyframes eyeBlink {
-            0%, 45%, 55%, 100% { transform: scaleY(1); }
-            50% { transform: scaleY(0.1); }
-        }
-        .loading-face .mouth {
-            position: absolute;
-            bottom: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 18px;
-            height: 9px;
-            border-bottom: 3px solid #fff;
-            border-left: 3px solid transparent;
-            border-right: 3px solid transparent;
-            border-radius: 0 0 50% 50%;
-            animation: mouthOpen 1.6s ease-in-out infinite;
-        }
-        @keyframes mouthOpen {
-            0%, 100% { height: 9px; }
-            50% { height: 4px; }
-        }
-        .loading-face .cheek {
-            position: absolute;
-            top: 30px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.45);
-        }
-        .loading-face .cheek.left { left: 7px; }
-        .loading-face .cheek.right { right: 7px; }
-
         .loader-spinner {
-            display: none;
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
         }
         .loading-text { font-size: 15px; font-weight: 700; color: var(--text); }
         .loading-subtext { font-size: 12px; color: var(--text-light); }
@@ -630,15 +503,7 @@
 </head>
 <body>
 
-    <div class="bg-animation">
-        <div class="bg-bubble b1"></div>
-        <div class="bg-bubble b2"></div>
-        <div class="bg-bubble b3"></div>
-        <div class="bg-bubble b4"></div>
-        <div class="bg-bubble b5"></div>
-        <div class="bg-bubble b6"></div>
-        <div class="bg-bubble b7"></div>
-    </div>
+    <div class="bg-animation"></div>
     <div class="toast-container" id="toastContainer"></div>
 
     <header class="header">
@@ -650,18 +515,7 @@
 
     <main class="main-container">
         <div class="loading-state" id="loadingState">
-            <div class="loading-figure">
-                <div class="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="loading-face">
-                    <span class="cheek left"></span>
-                    <span class="cheek right"></span>
-                    <span class="mouth"></span>
-                </div>
-            </div>
+            <div class="loader-spinner"></div>
             <div class="loading-text">در حال آماده‌سازی...</div>
             <div class="loading-subtext">لطفاً چند لحظه صبر کنید</div>
         </div>
@@ -730,7 +584,7 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbxCIjs_XsLbPv-co-o6wfDl4l0y5RHM4UGRp2VyFAO7qZShZyA7IIQohOftaEIjVuD9Gg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbw56D6FqM20sIUp6acJKmWqWymR0qEbglwOjQZQemhIqX0PP3dDsvX1118tL4vGsEKyyw/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
@@ -788,6 +642,7 @@
             function applyTheme(theme) {
                 currentTheme = theme;
                 document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('tweitaa_theme', theme);
             }
 
             function getStartParam() {
@@ -1016,26 +871,15 @@
             });
 
             async function init() {
+                var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
+                applyTheme(savedTheme);
+
                 if (webApp) {
                     try {
                         webApp.ready();
                         webApp.expand();
                         if (webApp.requestFullscreen) webApp.requestFullscreen();
                         if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
-                    } catch(e) {}
-                }
-
-                // تم از ایتا (مثل داشبورد)
-                var theme = 'light';
-                if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
-                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-                applyTheme(theme);
-
-                if (webApp && webApp.onEvent) {
-                    try {
-                        webApp.onEvent('themeChanged', function() {
-                            if (webApp.colorScheme) applyTheme(webApp.colorScheme);
-                        });
                     } catch(e) {}
                 }
 
