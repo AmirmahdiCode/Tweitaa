@@ -82,6 +82,7 @@
         }
         [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
+        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -737,7 +738,7 @@
             z-index: 200;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
             gap: 3px;
-            overflow: hidden; /* برای اینکه نشانگر از کادر بیرون نزنه */
+            overflow: hidden;
         }
         [data-theme="dark"] .bottom-nav {
             background: rgba(30, 41, 59, 0.85);
@@ -768,7 +769,7 @@
         .nav-item.active { color: var(--primary); }
         .nav-item.active span { color: #fff; }
 
-        /* ===== مربع گرد شناور (indicator) - نسخه‌ی پایدار ===== */
+        /* ===== نشانگر: transition جدا ===== */
         .nav-indicator {
             position: absolute;
             top: 0;
@@ -778,12 +779,14 @@
             border-radius: 14px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
             z-index: 0;
             pointer-events: none;
             opacity: 0;
             will-change: transform, width, height;
             transform-origin: 0 0;
+        }
+        .nav-indicator.animate {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
         }
         .nav-indicator.visible { opacity: 1; }
 
@@ -798,7 +801,7 @@
             z-index: 2;
         }
 
-        /* ===== آیکون داشبورد: خونه ===== */
+        /* آیکون داشبورد: خونه */
         .icon-home {
             position: relative;
             width: 20px;
@@ -820,8 +823,7 @@
             position: absolute;
             bottom: 1px; left: 50%;
             transform: translateX(-50%);
-            width: 14px;
-            height: 10px;
+            width: 14px; height: 10px;
             background: currentColor;
             border-radius: 2px 2px 3px 3px;
         }
@@ -829,8 +831,7 @@
             position: absolute;
             bottom: 1px; left: 50%;
             transform: translateX(-50%);
-            width: 4px;
-            height: 6px;
+            width: 4px; height: 6px;
             background: var(--bg);
             border-radius: 2px 2px 0 0;
             z-index: 2;
@@ -839,8 +840,7 @@
             position: absolute;
             top: 11px; left: 50%;
             transform: translateX(-50%);
-            width: 2.5px;
-            height: 2.5px;
+            width: 2.5px; height: 2.5px;
             background: var(--bg);
             border-radius: 50%;
             z-index: 3;
@@ -864,7 +864,7 @@
             75% { transform: translateX(-10%); }
         }
 
-        /* ===== آیکون اکسپلور: ویدیو/پلی ===== */
+        /* آیکون اکسپلور: ویدیو */
         .icon-explore {
             position: relative;
             width: 22px;
@@ -891,9 +891,7 @@
             width: 14px; height: 3px;
             background: currentColor;
             border-radius: 2px;
-            box-shadow:
-                -5px 0 0 -1px currentColor,
-                5px 0 0 -1px currentColor;
+            box-shadow: -5px 0 0 -1px currentColor, 5px 0 0 -1px currentColor;
             opacity: 0.85;
         }
         @keyframes videoPulse {
@@ -901,7 +899,7 @@
             50% { transform: scale(1.12); }
         }
 
-        /* ===== آیکون جستجو: ذره‌بین واضح ===== */
+        /* آیکون جستجو: ذره‌بین */
         .icon-search {
             position: relative;
             width: 22px;
@@ -933,7 +931,7 @@
             75% { transform: rotate(10deg) translateY(1px); }
         }
 
-        /* ===== آیکون پروفایل ===== */
+        /* آیکون پروفایل: آدم */
         .icon-profile {
             position: relative;
             width: 20px;
@@ -963,7 +961,7 @@
             50% { transform: translateY(-2px); }
         }
 
-        /* ===== آیکون تنظیمات ===== */
+        /* آیکون تنظیمات: چرخ‌دنده */
         .icon-settings {
             position: relative;
             width: 20px;
@@ -1629,17 +1627,22 @@
                 modalEl.style.zIndex = '';
             }
 
-            /* ===== نشانگر: محاسبه‌ی موقعیت پایدار با offsetLeft/Top ===== */
-            function moveIndicatorTo(navItem) {
+            /* ===== نشانگر: animate اختیاری ===== */
+            function moveIndicatorTo(navItem, animate) {
                 if (!navItem || !navIndicator) return;
                 activeIndicatorItem = navItem;
+
+                if (animate) {
+                    navIndicator.classList.add('animate');
+                } else {
+                    navIndicator.classList.remove('animate');
+                }
 
                 var itemOffsetLeft = navItem.offsetLeft;
                 var itemOffsetTop = navItem.offsetTop;
                 var itemWidth = navItem.offsetWidth;
                 var itemHeight = navItem.offsetHeight;
 
-                // نشانگر کمی کوچک‌تر از آیتم، دقیقاً در مرکز
                 var indicatorWidth = Math.max(40, Math.round(itemWidth * 0.72));
                 var indicatorHeight = Math.max(40, Math.round(itemHeight * 0.86));
                 var left = itemOffsetLeft + (itemWidth - indicatorWidth) / 2;
@@ -1653,7 +1656,7 @@
 
             function repositionIndicator() {
                 if (activeIndicatorItem) {
-                    moveIndicatorTo(activeIndicatorItem);
+                    moveIndicatorTo(activeIndicatorItem, false);
                 }
             }
 
@@ -1674,7 +1677,7 @@
                         it.classList.remove('active');
                     });
                     targetItem.classList.add('active');
-                    moveIndicatorTo(targetItem);
+                    moveIndicatorTo(targetItem, true);
                     setTimeout(function() {
                         window.location.href = routes[page];
                     }, 320);
@@ -1841,10 +1844,14 @@
             }
 
             async function apiCall(action, params) {
+                if (!currentUser || !currentUser.id) {
+                    console.warn('[توئیتا] apiCall: currentUser موجود نیست', { action: action });
+                    return { ok: false, error: 'no_user' };
+                }
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    if (!p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (!p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
                     var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
@@ -3038,15 +3045,14 @@
                     } catch(e) {}
                 }
 
-                // نشانگر: با تاخیر کوتاه تا layout کامل بشه
+                // نشانگر: بی‌انیمیشن روی آیتم فعال (dashboard)
                 var activeItem = bottomNav.querySelector('.nav-item.active');
                 if (activeItem) {
                     setTimeout(function() {
-                        moveIndicatorTo(activeItem);
+                        moveIndicatorTo(activeItem, false);
                     }, 50);
                 }
 
-                // ResizeObserver برای آپدیت نشانگر با تغییر سایز
                 if (window.ResizeObserver) {
                     try {
                         var ro = new ResizeObserver(function() {
