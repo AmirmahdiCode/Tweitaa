@@ -254,7 +254,6 @@
         .skeleton-head { display: flex; align-items: center; gap: 10px; }
         .skeleton-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%); background-size: 200% 100%; animation: skeletonShimmer 1.5s ease-in-out infinite; flex-shrink: 0; }
 
-        /* ===== BOTTOM NAV ===== */
         .bottom-nav {
             position: fixed;
             bottom: 12px;
@@ -813,7 +812,6 @@
                 modalEl.style.zIndex = '';
             }
 
-            /* ===== نشانگر: animate اختیاری ===== */
             function moveIndicatorTo(navItem, animate) {
                 if (!navItem || !navIndicator) return;
                 activeIndicatorItem = navItem;
@@ -1239,11 +1237,9 @@
                 });
             }
 
-            /* ===== فالو / پیوستن ===== */
             function updateFollowButton() {
                 if (!followBtn) return;
                 if (isChannelTarget) {
-                    // کانال → پیوستن / عضو شده
                     if (isFollowing) {
                         followBtn.className = 'profile-action-btn following';
                         followBtn.innerHTML = '<i class="bi bi-check2"></i><span>عضو شده</span>';
@@ -1252,7 +1248,6 @@
                         followBtn.innerHTML = '<i class="bi bi-person-plus"></i><span>پیوستن</span>';
                     }
                 } else {
-                    // کاربر عادی → دنبال کردن / دنبال شده
                     if (isFollowing) {
                         followBtn.className = 'profile-action-btn following';
                         followBtn.innerHTML = '<i class="bi bi-check2"></i><span>دنبال شده</span>';
@@ -1302,7 +1297,6 @@
                 }
 
                 if (isChannelTarget) {
-                    // کانال → دنبال‌شونده‌ها رو نشون نده (چون کانال کسی رو دنبال نمی‌کنه)
                     followingStat.style.display = 'none';
                     followersStat.style.flex = '1';
                 } else {
@@ -1320,7 +1314,6 @@
 
             async function loadChannels() {
                 if (isChannelTarget) {
-                    // کانال → بخش کانال‌ها نمایش داده نشه
                     channelsSection.style.display = 'none';
                     return;
                 }
@@ -1347,9 +1340,15 @@
                 }
             }
 
+            /* ===== تغییر اصلی: پشتیبانی از کانال‌ها ===== */
             async function loadUserTweets() {
                 tweetsList.innerHTML = renderSkeletonTweets(3);
-                var res = await apiCall('getUserTweets', { eitaa_id: targetUserId });
+                var res;
+                if (isChannelTarget) {
+                    res = await apiCall('getPosts', { channel_id: targetUserId, limit: 50 });
+                } else {
+                    res = await apiCall('getUserTweets', { eitaa_id: targetUserId });
+                }
                 var arr = [];
                 if (res && res.ok) {
                     if (Array.isArray(res.data)) arr = res.data;
@@ -1357,7 +1356,7 @@
                 }
                 var filtered = arr.filter(function(t) { return t.status !== 'deleted' && t.status !== 'rejected' && !t.not_found; });
                 if (filtered.length === 0) {
-                    tweetsList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>هنوز توئیتی ندارد</p></div>';
+                    tweetsList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><p>' + (isChannelTarget ? 'این کانال هنوز توئیتی ندارد' : 'هنوز توئیتی ندارد') + '</p></div>';
                     return;
                 }
                 filtered.sort(function(a, b) { return new Date(b.iso_time) - new Date(a.iso_time); });
@@ -1622,7 +1621,6 @@
                     profileAvatar.innerHTML = '<i class="bi bi-person-fill"></i>';
                 }
 
-                // برچسب دنبال‌کننده/عضو
                 if (isChannelTarget) {
                     followersLabel.textContent = 'عضو';
                 } else {
@@ -1632,7 +1630,6 @@
                 updateFollowButton();
                 followBtn.disabled = false;
 
-                // دکمه مشاهده کانال
                 if (isChannelTarget) {
                     viewChannelBtn.style.display = 'flex';
                 } else {
@@ -1780,7 +1777,6 @@
                     return;
                 }
 
-                // نشانگر
                 var activeItem = bottomNav.querySelector('.nav-item.active');
                 if (activeItem) {
                     setTimeout(function() {
