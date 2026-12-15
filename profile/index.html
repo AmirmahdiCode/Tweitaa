@@ -80,21 +80,50 @@
         }
         [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
+        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             z-index: -1;
-            background: 
-                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
-                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
         }
         [data-theme="dark"] .bg-animation {
-            background: 
-                radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 100%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
-                linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
         }
+        .bg-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.06) 55%, rgba(249, 115, 22, 0.01) 100%);
+            box-shadow:
+                inset 8px 8px 20px rgba(255, 255, 255, 0.55),
+                inset -8px -8px 24px rgba(249, 115, 22, 0.15),
+                0 12px 28px rgba(249, 115, 22, 0.08);
+            animation: bubbleFloat linear infinite;
+            will-change: transform;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .bg-bubble {
+            background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.22), rgba(249, 115, 22, 0.08) 55%, rgba(249, 115, 22, 0.01) 100%);
+            box-shadow:
+                inset 8px 8px 20px rgba(255, 255, 255, 0.08),
+                inset -8px -8px 24px rgba(249, 115, 22, 0.18),
+                0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+        @keyframes bubbleFloat {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            25%  { transform: translate3d(30px, -40px, 0) scale(1.06); }
+            50%  { transform: translate3d(-20px, -80px, 0) scale(0.96); }
+            75%  { transform: translate3d(25px, -40px, 0) scale(1.04); }
+            100% { transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .bg-bubble.b1 { width: 180px; height: 180px; top: 8%;  left: 6%;  animation-duration: 18s; animation-delay: 0s; }
+        .bg-bubble.b2 { width: 140px; height: 140px; top: 35%; left: 70%; animation-duration: 22s; animation-delay: -4s; }
+        .bg-bubble.b3 { width: 220px; height: 220px; top: 65%; left: 15%; animation-duration: 26s; animation-delay: -8s; }
+        .bg-bubble.b4 { width: 110px; height: 110px; top: 82%; left: 65%; animation-duration: 20s; animation-delay: -12s; }
+        .bg-bubble.b5 { width: 160px; height: 160px; top: 50%; left: 45%; animation-duration: 30s; animation-delay: -6s; }
+        .bg-bubble.b6 { width: 90px;  height: 90px;  top: 18%; left: 82%; animation-duration: 16s; animation-delay: -10s; }
+        .bg-bubble.b7 { width: 200px; height: 200px; top: 90%; left: 40%; animation-duration: 28s; animation-delay: -14s; }
 
         .top-progress {
             position: fixed;
@@ -605,6 +634,7 @@
         }
         .fab-create:active { transform: scale(0.9) rotate(90deg); }
 
+        /* ===== BOTTOM NAV ===== */
         .bottom-nav {
             position: fixed;
             bottom: 12px;
@@ -624,6 +654,7 @@
             z-index: 200;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
             gap: 3px;
+            overflow: hidden;
         }
         [data-theme="dark"] .bottom-nav {
             background: rgba(30, 41, 59, 0.85);
@@ -645,13 +676,248 @@
             border-radius: 14px;
             flex: 1;
             min-width: 0;
+            position: relative;
+            z-index: 1;
         }
-        .nav-item i { font-size: 18px; }
-        .nav-item span { font-size: 9px; font-weight: 700; }
+        .nav-item span { font-size: 9px; font-weight: 700; transition: color 0.2s ease; position: relative; z-index: 2; }
+        .nav-item:hover { color: var(--primary); }
         .nav-item:active { transform: scale(0.92); }
         .nav-item.active { color: var(--primary); }
-        .nav-item.active i { animation: navBounce 2s ease-in-out infinite; }
-        @keyframes navBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        .nav-item.active span { color: #fff; }
+
+        /* نشانگر */
+        .nav-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 46px;
+            width: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            will-change: transform, width, height;
+            transform-origin: 0 0;
+        }
+        .nav-indicator.animate {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+        .nav-indicator.visible { opacity: 1; }
+
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.25s ease;
+            z-index: 2;
+        }
+
+        /* آیکون داشبورد: خونه */
+        .icon-home {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            animation: homeWiggle 1.6s ease-in-out infinite;
+        }
+        .icon-home::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            width: 0; height: 0;
+            transform: translateX(-50%);
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-bottom: 9px solid currentColor;
+        }
+        .icon-home::after {
+            content: '';
+            position: absolute;
+            bottom: 1px; left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 10px;
+            background: currentColor;
+            border-radius: 2px 2px 3px 3px;
+        }
+        .icon-home .door {
+            position: absolute;
+            bottom: 1px; left: 50%;
+            transform: translateX(-50%);
+            width: 4px; height: 6px;
+            background: var(--bg);
+            border-radius: 2px 2px 0 0;
+            z-index: 2;
+        }
+        .icon-home .eye {
+            position: absolute;
+            top: 11px; left: 50%;
+            transform: translateX(-50%);
+            width: 2.5px; height: 2.5px;
+            background: var(--bg);
+            border-radius: 50%;
+            z-index: 3;
+            animation: eyeLook 2.4s ease-in-out infinite;
+        }
+        [data-theme="dark"] .icon-home .door,
+        [data-theme="dark"] .icon-home .eye { background: #1e293b; }
+        .nav-item.active .icon-home .door,
+        .nav-item.active .icon-home .eye { background: var(--primary-dark); }
+        @keyframes homeWiggle {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            20% { transform: rotate(-6deg) translateY(-1px); }
+            40% { transform: rotate(6deg) translateY(0); }
+            60% { transform: rotate(-4deg) translateY(-1px); }
+            80% { transform: rotate(4deg) translateY(0); }
+        }
+        @keyframes eyeLook {
+            0%, 100% { transform: translateX(-50%); }
+            25% { transform: translateX(-90%); }
+            50% { transform: translateX(-50%); }
+            75% { transform: translateX(-10%); }
+        }
+
+        /* آیکون اکسپلور: ویدیو */
+        .icon-explore {
+            position: relative;
+            width: 22px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid currentColor;
+            animation: videoPulse 2s ease-in-out infinite;
+        }
+        .icon-explore::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-40%, -50%);
+            width: 0; height: 0;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            border-right: 6px solid currentColor;
+        }
+        .icon-explore::after {
+            content: '';
+            position: absolute;
+            top: -6px; left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 3px;
+            background: currentColor;
+            border-radius: 2px;
+            box-shadow: -5px 0 0 -1px currentColor, 5px 0 0 -1px currentColor;
+            opacity: 0.85;
+        }
+        @keyframes videoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        /* آیکون جستجو: ذره‌بین */
+        .icon-search {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            animation: searchWiggle 2s ease-in-out infinite;
+        }
+        .icon-search::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 14px; height: 14px;
+            border: 2.5px solid currentColor;
+            border-radius: 50%;
+            background: transparent;
+        }
+        .icon-search::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 1px;
+            width: 10px; height: 3px;
+            background: currentColor;
+            border-radius: 3px;
+            transform: rotate(45deg);
+            transform-origin: left center;
+        }
+        @keyframes searchWiggle {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(-10deg) translateY(-1px); }
+            75% { transform: rotate(10deg) translateY(1px); }
+        }
+
+        /* آیکون پروفایل: آدم */
+        .icon-profile {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            animation: profileBob 2.4s ease-in-out infinite;
+        }
+        .icon-profile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .icon-profile::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 10px;
+            background: currentColor;
+            border-radius: 8px 8px 3px 3px;
+        }
+        @keyframes profileBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* آیکون تنظیمات: چرخ‌دنده */
+        .icon-settings {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            animation: gearSpin 3s linear infinite;
+        }
+        .icon-settings::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow:
+                0 -8px 0 -5px currentColor,
+                0 8px 0 -5px currentColor,
+                8px 0 0 -5px currentColor,
+                -8px 0 0 -5px currentColor,
+                5.6px 5.6px 0 -5px currentColor,
+                -5.6px -5.6px 0 -5px currentColor,
+                5.6px -5.6px 0 -5px currentColor,
+                -5.6px 5.6px 0 -5px currentColor;
+        }
+        .icon-settings::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--bg);
+            z-index: 1;
+        }
+        [data-theme="dark"] .icon-settings::after { background: #1e293b; }
+        .nav-item.active .icon-settings::after { background: var(--primary-dark); }
+        @keyframes gearSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
 
         .refresh-fab {
             width: 36px;
@@ -1135,7 +1401,15 @@
 </head>
 <body>
 
-    <div class="bg-animation"></div>
+    <div class="bg-animation">
+        <div class="bg-bubble b1"></div>
+        <div class="bg-bubble b2"></div>
+        <div class="bg-bubble b3"></div>
+        <div class="bg-bubble b4"></div>
+        <div class="bg-bubble b5"></div>
+        <div class="bg-bubble b6"></div>
+        <div class="bg-bubble b7"></div>
+    </div>
     <div class="top-progress" id="topProgress"><div class="top-progress-fill" id="topProgressFill"></div></div>
     <div class="toast-container" id="toastContainer"></div>
 
@@ -1199,25 +1473,31 @@
         <i class="bi bi-plus-lg"></i>
     </button>
 
-    <nav class="bottom-nav">
-        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item">
-            <i class="bi bi-house-door-fill"></i>
+    <nav class="bottom-nav" id="bottomNav">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item" data-page="dashboard">
+            <div class="nav-icon">
+                <div class="icon-home">
+                    <span class="door"></span>
+                    <span class="eye"></span>
+                </div>
+            </div>
             <span>داشبورد</span>
         </a>
-        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item">
-            <i class="bi bi-compass"></i>
+        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item" data-page="explore">
+            <div class="nav-icon"><div class="icon-explore"></div></div>
             <span>اکسپلور</span>
         </a>
-        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item">
-            <i class="bi bi-search"></i>
+        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item" data-page="search">
+            <div class="nav-icon"><div class="icon-search"></div></div>
             <span>جستجو</span>
         </a>
-        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item active">
-            <i class="bi bi-person"></i>
+        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item active" data-page="profile">
+            <div class="nav-icon"><div class="icon-profile"></div></div>
             <span>پروفایل</span>
         </a>
-        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item">
-            <i class="bi bi-gear"></i>
+        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item" data-page="settings">
+            <div class="nav-icon"><div class="icon-settings"></div></div>
             <span>تنظیمات</span>
         </a>
         <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
@@ -1283,11 +1563,12 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbyQreisF9oxoZ7yacKAIUgiHlcro98VLJEbdgjViC73F-q1jZnn1HNsMATj8OtQOflBFg/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbye_ktBM5UD9CMwZL9Jsen87HE3DQBMO96kgIcdBE_LUUmozkkAHhk_046ivvISucEGOQ/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
             var MODAL_ZINDEX_BASE = 1000;
             var modalZIndexCounter = MODAL_ZINDEX_BASE;
             var isRefreshing = false;
+            var activeIndicatorItem = null;
 
             var topProgressFill = document.getElementById('topProgressFill');
             var profileAvatar = document.getElementById('profileAvatar');
@@ -1325,6 +1606,8 @@
             var composeCounter = document.getElementById('composeCounter');
             var composeSubmitBtn = document.getElementById('composeSubmitBtn');
             var composeCloseBtn = document.getElementById('composeCloseBtn');
+            var bottomNav = document.getElementById('bottomNav');
+            var navIndicator = document.getElementById('navIndicator');
 
             var currentUser = null;
             var initDataStr = '';
@@ -1353,6 +1636,39 @@
                 modalEl.style.zIndex = '';
             }
 
+            /* ===== نشانگر: animate اختیاری ===== */
+            function moveIndicatorTo(navItem, animate) {
+                if (!navItem || !navIndicator) return;
+                activeIndicatorItem = navItem;
+
+                if (animate) {
+                    navIndicator.classList.add('animate');
+                } else {
+                    navIndicator.classList.remove('animate');
+                }
+
+                var itemOffsetLeft = navItem.offsetLeft;
+                var itemOffsetTop = navItem.offsetTop;
+                var itemWidth = navItem.offsetWidth;
+                var itemHeight = navItem.offsetHeight;
+
+                var indicatorWidth = Math.max(40, Math.round(itemWidth * 0.72));
+                var indicatorHeight = Math.max(40, Math.round(itemHeight * 0.86));
+                var left = itemOffsetLeft + (itemWidth - indicatorWidth) / 2;
+                var top = itemOffsetTop + (itemHeight - indicatorHeight) / 2;
+
+                navIndicator.style.width = indicatorWidth + 'px';
+                navIndicator.style.height = indicatorHeight + 'px';
+                navIndicator.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+                navIndicator.classList.add('visible');
+            }
+
+            function repositionIndicator() {
+                if (activeIndicatorItem) {
+                    moveIndicatorTo(activeIndicatorItem, false);
+                }
+            }
+
             function navigateTo(page) {
                 var routes = {
                     'dashboard': '../dashboard/index.html',
@@ -1361,7 +1677,21 @@
                     'profile': './index.html',
                     'settings': '../settings/index.html'
                 };
-                if (routes[page]) window.location.href = routes[page];
+                if (!routes[page]) return;
+
+                var targetItem = bottomNav.querySelector('.nav-item[data-page="' + page + '"]');
+                if (targetItem) {
+                    bottomNav.querySelectorAll('.nav-item').forEach(function(it) {
+                        it.classList.remove('active');
+                    });
+                    targetItem.classList.add('active');
+                    moveIndicatorTo(targetItem, true);
+                    setTimeout(function() {
+                        window.location.href = routes[page];
+                    }, 320);
+                } else {
+                    window.location.href = routes[page];
+                }
             }
 
             function openEitaaLink(url) {
@@ -1449,7 +1779,6 @@
             function applyTheme(theme) {
                 currentTheme = theme;
                 document.documentElement.setAttribute('data-theme', theme);
-                localStorage.setItem('tweitaa_theme', theme);
             }
 
             function timeAgo(iso) {
@@ -1480,10 +1809,14 @@
             }
 
             async function apiCall(action, params) {
+                if (!currentUser || !currentUser.id) {
+                    console.warn('[توئیتا] apiCall: currentUser موجود نیست', { action: action });
+                    return { ok: false, error: 'no_user' };
+                }
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    if (!p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (!p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
                     var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
@@ -2251,16 +2584,46 @@
                 currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user ? webApp.initDataUnsafe.user : null;
 
                 if (!currentUser || !currentUser.id) {
-                    var savedTheme = localStorage.getItem('tweitaa_theme') || 'light';
-                    applyTheme(savedTheme);
                     window.location.href = '../index.html';
                     return;
                 }
 
                 var theme = 'light';
                 if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
-                else theme = localStorage.getItem('tweitaa_theme') || 'light';
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
                 applyTheme(theme);
+
+                if (webApp && webApp.onEvent) {
+                    try {
+                        webApp.onEvent('themeChanged', function() {
+                            if (webApp.colorScheme) applyTheme(webApp.colorScheme);
+                        });
+                    } catch(e) {}
+                }
+
+                // نشانگر: بی‌انیمیشن روی آیتم فعال (profile)
+                var activeItem = bottomNav.querySelector('.nav-item.active');
+                if (activeItem) {
+                    setTimeout(function() {
+                        moveIndicatorTo(activeItem, false);
+                    }, 50);
+                }
+
+                if (window.ResizeObserver) {
+                    try {
+                        var ro = new ResizeObserver(function() {
+                            repositionIndicator();
+                        });
+                        ro.observe(bottomNav);
+                        bottomNav.querySelectorAll('.nav-item').forEach(function(it) {
+                            ro.observe(it);
+                        });
+                    } catch(e) {}
+                }
+                window.addEventListener('resize', repositionIndicator);
+                window.addEventListener('orientationchange', function() {
+                    setTimeout(repositionIndicator, 300);
+                });
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var idParam = urlParams.get('id') || urlParams.get('username') || urlParams.get('user');
