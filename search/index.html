@@ -6,6 +6,7 @@
     <title>توئیتا - جستجو</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'Kamva';
@@ -80,7 +81,6 @@
         }
         [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
-        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -664,208 +664,7 @@
             position: relative;
             transition: transform 0.25s ease;
             z-index: 2;
-        }
-
-        /* آیکون داشبورد: خونه */
-        .icon-home {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: homeWiggle 1.6s ease-in-out infinite;
-        }
-        .icon-home::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            width: 0; height: 0;
-            transform: translateX(-50%);
-            border-left: 11px solid transparent;
-            border-right: 11px solid transparent;
-            border-bottom: 9px solid currentColor;
-        }
-        .icon-home::after {
-            content: '';
-            position: absolute;
-            bottom: 1px; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 10px;
-            background: currentColor;
-            border-radius: 2px 2px 3px 3px;
-        }
-        .icon-home .door {
-            position: absolute;
-            bottom: 1px; left: 50%;
-            transform: translateX(-50%);
-            width: 4px; height: 6px;
-            background: var(--bg);
-            border-radius: 2px 2px 0 0;
-            z-index: 2;
-        }
-        .icon-home .eye {
-            position: absolute;
-            top: 11px; left: 50%;
-            transform: translateX(-50%);
-            width: 2.5px; height: 2.5px;
-            background: var(--bg);
-            border-radius: 50%;
-            z-index: 3;
-            animation: eyeLook 2.4s ease-in-out infinite;
-        }
-        [data-theme="dark"] .icon-home .door,
-        [data-theme="dark"] .icon-home .eye { background: #1e293b; }
-        .nav-item.active .icon-home .door,
-        .nav-item.active .icon-home .eye { background: var(--primary-dark); }
-        @keyframes homeWiggle {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            20% { transform: rotate(-6deg) translateY(-1px); }
-            40% { transform: rotate(6deg) translateY(0); }
-            60% { transform: rotate(-4deg) translateY(-1px); }
-            80% { transform: rotate(4deg) translateY(0); }
-        }
-        @keyframes eyeLook {
-            0%, 100% { transform: translateX(-50%); }
-            25% { transform: translateX(-90%); }
-            50% { transform: translateX(-50%); }
-            75% { transform: translateX(-10%); }
-        }
-
-        /* آیکون اکسپلور: ویدیو */
-        .icon-explore {
-            position: relative;
-            width: 22px;
-            height: 18px;
-            border-radius: 4px;
-            border: 2px solid currentColor;
-            animation: videoPulse 2s ease-in-out infinite;
-        }
-        .icon-explore::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-40%, -50%);
-            width: 0; height: 0;
-            border-top: 4px solid transparent;
-            border-bottom: 4px solid transparent;
-            border-right: 6px solid currentColor;
-        }
-        .icon-explore::after {
-            content: '';
-            position: absolute;
-            top: -6px; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 3px;
-            background: currentColor;
-            border-radius: 2px;
-            box-shadow: -5px 0 0 -1px currentColor, 5px 0 0 -1px currentColor;
-            opacity: 0.85;
-        }
-        @keyframes videoPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
-
-        /* آیکون جستجو: ذره‌بین */
-        .icon-search {
-            position: relative;
-            width: 22px;
-            height: 22px;
-            animation: searchWiggle 2s ease-in-out infinite;
-        }
-        .icon-search::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 14px; height: 14px;
-            border: 2.5px solid currentColor;
-            border-radius: 50%;
-            background: transparent;
-        }
-        .icon-search::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 1px;
-            width: 10px; height: 3px;
-            background: currentColor;
-            border-radius: 3px;
-            transform: rotate(45deg);
-            transform-origin: left center;
-        }
-        @keyframes searchWiggle {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            25% { transform: rotate(-10deg) translateY(-1px); }
-            75% { transform: rotate(10deg) translateY(1px); }
-        }
-
-        /* آیکون پروفایل: آدم */
-        .icon-profile {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: profileBob 2.4s ease-in-out infinite;
-        }
-        .icon-profile::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-        .icon-profile::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 10px;
-            background: currentColor;
-            border-radius: 8px 8px 3px 3px;
-        }
-        @keyframes profileBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
-        }
-
-        /* آیکون تنظیمات: چرخ‌دنده */
-        .icon-settings {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: gearSpin 3s linear infinite;
-        }
-        .icon-settings::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 16px; height: 16px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow:
-                0 -8px 0 -5px currentColor,
-                0 8px 0 -5px currentColor,
-                8px 0 0 -5px currentColor,
-                -8px 0 0 -5px currentColor,
-                5.6px 5.6px 0 -5px currentColor,
-                -5.6px -5.6px 0 -5px currentColor,
-                5.6px -5.6px 0 -5px currentColor,
-                -5.6px 5.6px 0 -5px currentColor;
-        }
-        .icon-settings::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--bg);
-            z-index: 1;
-        }
-        [data-theme="dark"] .icon-settings::after { background: #1e293b; }
-        .nav-item.active .icon-settings::after { background: var(--primary-dark); }
-        @keyframes gearSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            font-size: 20px;
         }
 
         .refresh-fab {
@@ -998,28 +797,23 @@
     <nav class="bottom-nav" id="bottomNav">
         <div class="nav-indicator" id="navIndicator"></div>
         <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item" data-page="dashboard">
-            <div class="nav-icon">
-                <div class="icon-home">
-                    <span class="door"></span>
-                    <span class="eye"></span>
-                </div>
-            </div>
+            <div class="nav-icon"><i class="fa-solid fa-house fa-bounce"></i></div>
             <span>داشبورد</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item" data-page="explore">
-            <div class="nav-icon"><div class="icon-explore"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-video fa-float"></i></div>
             <span>اکسپلور</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item active" data-page="search">
-            <div class="nav-icon"><div class="icon-search"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-magnifying-glass fa-flip-360"></i></div>
             <span>جستجو</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item" data-page="profile">
-            <div class="nav-icon"><div class="icon-profile"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-user fa-jello"></i></div>
             <span>پروفایل</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item" data-page="settings">
-            <div class="nav-icon"><div class="icon-settings"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-gear fa-spin-snap-4"></i></div>
             <span>تنظیمات</span>
         </a>
         <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
@@ -1233,7 +1027,6 @@
                 return html;
             }
 
-            /* ===== نشانگر: animate اختیاری ===== */
             function moveIndicatorTo(navItem, animate) {
                 if (!navItem || !navIndicator) return;
                 activeIndicatorItem = navItem;
@@ -1701,7 +1494,6 @@
                     } catch(e) {}
                 }
 
-                // نشانگر: بی‌انیمیشن روی آیتم فعال (search)
                 var activeItem = bottomNav.querySelector('.nav-item.active');
                 if (activeItem) {
                     setTimeout(function() {
