@@ -168,6 +168,7 @@
         }
         .tab-btn i { font-size: 14px; }
 
+        /* ===== Masonry (سراسری) ===== */
         .masonry {
             column-count: 2;
             column-gap: 8px;
@@ -237,6 +238,48 @@
         }
         .masonry-overlay-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
+        /* ===== Feed List (شخصی - کارت کامل مثل داشبورد) ===== */
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 8px 12px 12px;
+        }
+        .tweet-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .tweet-card:hover { border-color: rgba(249, 115, 22, 0.3); box-shadow: 0 4px 20px rgba(249, 115, 22, 0.08); }
+        .tweet-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .tweet-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--bg3), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text-light); flex-shrink: 0; overflow: hidden; cursor: pointer; transition: transform 0.2s ease; }
+        .tweet-avatar:hover { transform: scale(1.08); }
+        .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .tweet-info { flex: 1; min-width: 0; }
+        .tweet-name-row { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--dark); flex-wrap: wrap; cursor: pointer; }
+        .tweet-name-row:hover .tweet-display-name { text-decoration: underline; }
+        .tweet-meta { font-size: 10px; color: var(--text-light); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge-icon { width: 14px; height: 14px; object-fit: contain; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+        .tweet-text { font-size: 12.5px; line-height: 1.85; color: var(--text); margin-bottom: 8px; white-space: pre-wrap; word-wrap: break-word; }
+        .tweet-text a.tweet-link { color: var(--link-color); text-decoration: underline; cursor: pointer; font-weight: 700; word-break: break-all; }
+        .tweet-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--bg3); }
+        .tweet-actions { display: flex; gap: 16px; padding-top: 8px; border-top: 1px solid var(--bg3); }
+        .tweet-action-btn { display: flex; align-items: center; gap: 5px; background: none; border: none; font-family: var(--font); font-size: 11px; font-weight: 700; color: var(--text-light); cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: all 0.2s ease; min-height: 24px; }
+        .tweet-action-btn:hover { background: var(--bg2); color: var(--primary); }
+        .tweet-action-btn:active { transform: scale(0.95); }
+        .tweet-action-btn i { font-size: 15px; display: inline-block; }
+        .tweet-action-btn.liked { color: var(--danger); }
+        .tweet-action-btn.liked:hover { color: var(--danger); }
+        .tweet-action-btn.liked i { animation: heartPop 0.5s ease; }
+        .tweet-action-btn:disabled { opacity: 0.6; cursor: wait; }
+        @keyframes heartPop { 0% { transform: scale(1); } 30% { transform: scale(1.5) rotate(-10deg); } 60% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0deg); } }
+
         .feed-loading {
             display: flex;
             align-items: center;
@@ -284,6 +327,22 @@
             animation: skeletonShimmer 1.5s ease-in-out infinite;
         }
         @keyframes skeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0.7;
+        }
+        .skeleton-head { display: flex; align-items: center; gap: 10px; }
+        .skeleton-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%); background-size: 200% 100%; animation: skeletonShimmer 1.5s ease-in-out infinite; flex-shrink: 0; }
+        .skeleton-line { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%); background-size: 200% 100%; animation: skeletonShimmer 1.5s ease-in-out infinite; }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.long { width: 90%; }
 
         .bottom-nav {
             position: fixed;
@@ -394,29 +453,6 @@
         .modal-close:hover { background: var(--bg2); transform: rotate(90deg); }
         .modal-body { flex: 1; overflow-y: auto; padding: 16px 18px; }
 
-        .tweet-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-        .tweet-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--bg3), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-light); flex-shrink: 0; overflow: hidden; cursor: pointer; transition: transform 0.2s ease; }
-        .tweet-avatar:hover { transform: scale(1.08); }
-        .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .tweet-info { flex: 1; min-width: 0; }
-        .tweet-name-row { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--dark); flex-wrap: wrap; cursor: pointer; }
-        .tweet-name-row:hover .tweet-display-name { text-decoration: underline; }
-        .tweet-meta { font-size: 10px; color: var(--text-light); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        .badge-icon { width: 14px; height: 14px; object-fit: contain; display: inline-block; vertical-align: middle; flex-shrink: 0; }
-
-        .tweet-text { font-size: 13px; line-height: 1.9; color: var(--text); margin-bottom: 10px; white-space: pre-wrap; word-wrap: break-word; }
-        .tweet-text a.tweet-link { color: var(--link-color); text-decoration: underline; cursor: pointer; font-weight: 700; word-break: break-all; }
-        .tweet-image { width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--bg3); }
-        .tweet-actions { display: flex; gap: 16px; padding-top: 10px; border-top: 1px solid var(--bg3); }
-        .tweet-action-btn { display: flex; align-items: center; gap: 5px; background: none; border: none; font-family: var(--font); font-size: 12px; font-weight: 700; color: var(--text-light); cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: all 0.2s ease; min-height: 26px; }
-        .tweet-action-btn:hover { background: var(--bg2); color: var(--primary); }
-        .tweet-action-btn:active { transform: scale(0.95); }
-        .tweet-action-btn i { font-size: 16px; display: inline-block; }
-        .tweet-action-btn.liked { color: var(--danger); }
-        .tweet-action-btn.liked:hover { color: var(--danger); }
-        .tweet-action-btn.liked i { animation: heartPop 0.5s ease; }
-        @keyframes heartPop { 0% { transform: scale(1); } 30% { transform: scale(1.5) rotate(-10deg); } 60% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0deg); } }
-
         .comments-section { margin-top: 20px; border-top: 1px solid var(--bg3); padding-top: 16px; }
         .comments-title { font-size: 13px; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
         .comments-title i { color: var(--primary); }
@@ -479,6 +515,7 @@
         </div>
 
         <div class="masonry" id="masonry"></div>
+        <div class="feed-list" id="feedList" style="display:none;"></div>
         <div class="feed-loading" id="feedLoading" style="display:none;">
             <div class="mini-spinner"></div><span>در حال دریافت...</span>
         </div>
@@ -535,6 +572,7 @@
             var topProgressFill = document.getElementById('topProgressFill');
             var toastContainer = document.getElementById('toastContainer');
             var masonryEl = document.getElementById('masonry');
+            var feedList = document.getElementById('feedList');
             var feedLoading = document.getElementById('feedLoading');
             var refreshFab = document.getElementById('refreshFab');
             var tweetModal = document.getElementById('tweetModal');
@@ -549,15 +587,16 @@
             var tweetsCache = {};
             var currentOpenTweet = null;
             var isLoading = false;
-            var hasMore = true;
-            var offset = 0;
-            var seed = Math.floor(Math.random() * 999999);
+            var hasMoreGlobal = true;
+            var globalOffset = 0;
+            var globalSeed = Math.floor(Math.random() * 999999);
             var followingIds = [];
             var followingLoaded = false;
             var personalTweets = [];
             var personalLoaded = false;
-            var personalOffset = 0;
             var personalHasMore = true;
+            var personalProcessedIndex = 0;
+            var personalDisplayedCount = 0;
 
             function nextModalZIndex() { modalZIndexCounter += 10; return modalZIndexCounter; }
             function showModal(modalEl) { if (!modalEl) return; modalEl.style.zIndex = String(nextModalZIndex()); modalEl.classList.add('show'); }
@@ -735,6 +774,7 @@
 
             function cacheTweet(t) { if (t && t.message_number) tweetsCache[t.message_number] = t; }
 
+            /* ===== Skeleton ===== */
             function renderSkeletonMasonry(count) {
                 var html = '';
                 var heights = [180, 220, 140, 260, 160, 200];
@@ -754,11 +794,30 @@
                 return html;
             }
 
+            function renderSkeletonFeed(count) {
+                var html = '';
+                for (var i = 0; i < count; i++) {
+                    html += '<div class="skeleton-card">' +
+                        '<div class="skeleton-head">' +
+                            '<div class="skeleton-avatar"></div>' +
+                            '<div style="flex:1;display:flex;flex-direction:column;gap:6px;">' +
+                                '<div class="skeleton-line short"></div>' +
+                                '<div class="skeleton-line" style="height:8px;width:30%;"></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="skeleton-line long"></div>' +
+                        '<div class="skeleton-line medium"></div>' +
+                        '<div class="skeleton-line short"></div>' +
+                    '</div>';
+                }
+                return html;
+            }
+
+            /* ===== Masonry (سراسری) ===== */
             function renderMasonryItem(t, idx) {
                 if (!t || !t.image_link) return '';
                 cacheTweet(t);
                 var owner = t.owner || {};
-                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
                 var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
                 var likedByMe = t.liked_by_me || false;
 
@@ -775,14 +834,13 @@
                 '</div>';
             }
 
-            /* ===== تب سراسری ===== */
             async function loadGlobal(forceRefresh) {
                 if (isLoading) return;
                 isLoading = true;
                 if (forceRefresh) {
-                    offset = 0; hasMore = true;
+                    globalOffset = 0; hasMoreGlobal = true;
                     masonryEl.innerHTML = renderSkeletonMasonry(6);
-                    seed = Math.floor(Math.random() * 999999);
+                    globalSeed = Math.floor(Math.random() * 999999);
                 } else if (masonryEl.children.length === 0) {
                     masonryEl.innerHTML = renderSkeletonMasonry(6);
                 } else {
@@ -790,7 +848,7 @@
                 }
 
                 try {
-                    var res = await apiCall('getRandomFeed', { offset: offset, limit: 20, seed: seed });
+                    var res = await apiCall('getRandomFeed', { offset: globalOffset, limit: 20, seed: globalSeed });
                     feedLoading.style.display = 'none';
 
                     var tweets = [];
@@ -802,14 +860,14 @@
 
                     var filtered = tweets.filter(function(t) { return t.image_link && t.image_link.trim(); });
 
-                    if (forceRefresh || offset === 0) masonryEl.innerHTML = '';
+                    if (forceRefresh || globalOffset === 0) masonryEl.innerHTML = '';
 
-                    if (filtered.length === 0 && offset === 0) {
+                    if (filtered.length === 0 && globalOffset === 0) {
                         masonryEl.innerHTML = '<div class="empty-state"><i class="bi bi-image"></i><h3>هنوز تصویری نیست</h3><p>به زودی توئیت‌های تصویردار اینجا نمایش داده می‌شن</p></div>';
                     } else {
                         masonryEl.insertAdjacentHTML('beforeend', filtered.map(function(t, i) { return renderMasonryItem(t, i); }).join(''));
-                        offset = (res.data && res.data.next_offset) ? res.data.next_offset : (offset + tweets.length);
-                        hasMore = (res.data && typeof res.data.has_more === 'boolean') ? res.data.has_more : (tweets.length >= 20);
+                        globalOffset = (res.data && res.data.next_offset) ? res.data.next_offset : (globalOffset + tweets.length);
+                        hasMoreGlobal = (res.data && typeof res.data.has_more === 'boolean') ? res.data.has_more : (tweets.length >= 20);
                     }
                 } catch(e) {
                     feedLoading.style.display = 'none';
@@ -818,7 +876,37 @@
                 isLoading = false;
             }
 
-            /* ===== تب شخصی ===== */
+            /* ===== Feed List (شخصی - کارت کامل) ===== */
+            function renderTweetCard(t, idx) {
+                cacheTweet(t);
+                var isOwn = currentUser && String(t.channel_id) === String(currentUser.id);
+                var owner = t.owner || {};
+                var displayName = owner.first_name ? (owner.first_name + ' ' + (owner.last_name || '')).trim() : (t.is_user_tweet ? 'کاربر' : t.channel_id);
+                var username = owner.username || (t.is_user_tweet ? 'user' : t.channel_id);
+                var avatar = owner.profile_image ? '<img src="' + escapeHtml(owner.profile_image) + '" alt="">' : '<i class="bi bi-person-fill"></i>';
+                var badgesHtml = renderBadges(owner.badges || (t.is_official_channel ? 'official' : ''));
+                var imageHtml = t.image_link ? '<img class="tweet-image" src="' + escapeHtml(t.image_link) + '" alt="" loading="lazy">' : '';
+                var likedClass = t.liked_by_me ? ' liked' : '';
+                var heartIcon = t.liked_by_me ? 'bi-heart-fill' : 'bi-heart';
+
+                return '<div class="tweet-card" data-id="' + escapeHtml(t.message_number) + '" data-own="' + (isOwn ? '1' : '0') + '" style="animation-delay:' + Math.min(idx * 0.02, 0.3) + 's">' +
+                    '<div class="tweet-head">' +
+                        '<div class="tweet-avatar" onclick="openProfileById(\'' + escapeHtml(t.channel_id) + '\')">' + avatar + '</div>' +
+                        '<div class="tweet-info">' +
+                            '<div class="tweet-name-row" onclick="openProfileById(\'' + escapeHtml(t.channel_id) + '\')"><span class="tweet-display-name">' + escapeHtml(displayName) + '</span>' + badgesHtml + '</div>' +
+                            '<div class="tweet-meta">@' + escapeHtml(username) + ' · ' + timeAgo(t.iso_time) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="tweet-text">' + linkifyText(t.text) + '</div>' +
+                    imageHtml +
+                    '<div class="tweet-actions">' +
+                        '<button class="tweet-action-btn like-btn' + likedClass + '" data-id="' + escapeHtml(t.message_number) + '"><i class="bi ' + heartIcon + '"></i><span class="like-count">' + (t.likes_count || 0) + '</span></button>' +
+                        '<button class="tweet-action-btn comment-btn" data-id="' + escapeHtml(t.message_number) + '"><i class="bi bi-chat"></i><span>' + (t.comments_count || 0) + '</span></button>' +
+                        '<button class="tweet-action-btn view-btn"><i class="bi bi-eye"></i><span>' + (t.views || 0) + '</span></button>' +
+                    '</div>' +
+                '</div>';
+            }
+
             async function loadFollowingIds() {
                 if (followingLoaded) return;
                 var res = await apiCall('getFollowingList', { eitaa_id: String(currentUser.id) });
@@ -836,13 +924,14 @@
                 isLoading = true;
 
                 if (forceRefresh || !personalLoaded) {
-                    masonryEl.innerHTML = renderSkeletonMasonry(6);
+                    feedList.innerHTML = renderSkeletonFeed(4);
                     personalTweets = [];
-                    personalOffset = 0;
+                    personalProcessedIndex = 0;
+                    personalDisplayedCount = 0;
                     personalHasMore = true;
                     personalLoaded = true;
-                } else if (masonryEl.children.length === 0) {
-                    masonryEl.innerHTML = renderSkeletonMasonry(6);
+                } else if (feedList.children.length === 0) {
+                    feedList.innerHTML = renderSkeletonFeed(4);
                 } else {
                     feedLoading.style.display = 'flex';
                 }
@@ -851,16 +940,17 @@
                     await loadFollowingIds();
 
                     if (followingIds.length === 0) {
-                        masonryEl.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><h3>کسی رو دنبال نمی‌کنی</h3><p>برای دیدن توئیت‌های تصویری، اول چند کاربر رو دنبال کن</p></div>';
+                        feedList.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><h3>کسی رو دنبال نمی‌کنی</h3><p>برای دیدن توئیت‌ها، اول چند کاربر یا کانال رو دنبال کن</p></div>';
+                        feedLoading.style.display = 'none';
                         isLoading = false;
                         return;
                     }
 
                     var BATCH = 3;
-                    var PER_USER = 10;
-                    var processedUsers = 0;
+                    var PER_USER = 20;
+                    var processedThisRound = 0;
 
-                    for (var i = personalOffset; i < followingIds.length && processedUsers < BATCH; i++) {
+                    for (var i = personalProcessedIndex; i < followingIds.length && processedThisRound < BATCH; i++) {
                         var uid = followingIds[i];
                         var userRes = await apiCall('getPosts', { channel_id: uid, limit: PER_USER });
                         var userTweets = [];
@@ -868,26 +958,27 @@
                             if (Array.isArray(userRes.data)) userTweets = userRes.data;
                             else if (Array.isArray(userRes.data.items)) userTweets = userRes.data.items;
                         }
-                        var withImage = userTweets.filter(function(t) { return t.image_link && t.image_link.trim() && t.status !== 'deleted' && t.status !== 'rejected'; });
-                        personalTweets = personalTweets.concat(withImage);
-                        processedUsers++;
+                        var valid = userTweets.filter(function(t) { return t.status !== 'deleted' && t.status !== 'rejected' && t.text; });
+                        personalTweets = personalTweets.concat(valid);
+                        processedThisRound++;
                     }
 
-                    personalOffset = Math.min(personalOffset + processedUsers, followingIds.length);
-                    personalHasMore = personalOffset < followingIds.length;
+                    personalProcessedIndex = Math.min(personalProcessedIndex + processedThisRound, followingIds.length);
+                    personalHasMore = personalProcessedIndex < followingIds.length;
 
                     personalTweets.sort(function(a, b) { return new Date(b.iso_time) - new Date(a.iso_time); });
 
-                    var slice = personalTweets.slice(0, 30);
+                    var nextSlice = personalTweets.slice(personalDisplayedCount, personalDisplayedCount + 20);
+                    personalDisplayedCount = Math.min(personalDisplayedCount + 20, personalTweets.length);
 
-                    if (forceRefresh || masonryEl.children.length === 0 || masonryEl.querySelector('.skeleton-item')) {
-                        masonryEl.innerHTML = '';
+                    if (forceRefresh || (feedList.querySelectorAll('.tweet-card').length === 0)) {
+                        feedList.innerHTML = '';
                     }
 
-                    if (slice.length === 0) {
-                        masonryEl.innerHTML = '<div class="empty-state"><i class="bi bi-image"></i><h3>توئیت تصویری نیست</h3><p>کاربرانی که دنبال می‌کنی هنوز توئیت تصویری ندارن</p></div>';
-                    } else {
-                        masonryEl.insertAdjacentHTML('beforeend', slice.map(function(t, idx) { return renderMasonryItem(t, idx); }).join(''));
+                    if (personalTweets.length === 0 && !personalHasMore) {
+                        feedList.innerHTML = '<div class="empty-state"><i class="bi bi-chat-square-text"></i><h3>توئیتی نیست</h3><p>کاربرانی که دنبال می‌کنی هنوز توئیتی ندارن</p></div>';
+                    } else if (nextSlice.length > 0) {
+                        feedList.insertAdjacentHTML('beforeend', nextSlice.map(function(t, i) { return renderTweetCard(t, i); }).join(''));
                     }
 
                     feedLoading.style.display = 'none';
@@ -1015,6 +1106,7 @@
                     if (res.data.liked) { btn.classList.add('liked'); iconEl.className = 'bi bi-heart-fill'; hapticImpact('light'); }
                     else { btn.classList.remove('liked'); iconEl.className = 'bi bi-heart'; }
                     if (tweetsCache[id]) { tweetsCache[id].liked_by_me = res.data.liked; tweetsCache[id].likes_count = res.data.likes_count; }
+
                     var masonryItem = masonryEl.querySelector('.masonry-item[data-id="' + id + '"]');
                     if (masonryItem) {
                         var heartSpan = masonryItem.querySelector('.masonry-overlay-stats span:first-child');
@@ -1100,6 +1192,15 @@
                 }
             });
 
+            feedList.addEventListener('click', function(e) {
+                var link = e.target.closest('.tweet-link'); if (link) return;
+                var likeBtn = e.target.closest('.like-btn'); if (likeBtn) { e.stopPropagation(); handleLike(likeBtn); return; }
+                var card = e.target.closest('.tweet-card');
+                if (card && !e.target.closest('button') && !e.target.closest('.tweet-avatar') && !e.target.closest('.tweet-name-row')) {
+                    openTweetModal(card.dataset.id);
+                }
+            });
+
             document.querySelectorAll('.tab-btn').forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     var tab = btn.dataset.tab;
@@ -1107,11 +1208,14 @@
                     document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
                     btn.classList.add('active');
                     currentTab = tab;
-                    masonryEl.innerHTML = '';
                     if (currentTab === 'global') {
-                        offset = 0; hasMore = true;
+                        masonryEl.style.display = '';
+                        feedList.style.display = 'none';
+                        globalOffset = 0; hasMoreGlobal = true;
                         loadGlobal(false);
                     } else {
+                        masonryEl.style.display = 'none';
+                        feedList.style.display = 'flex';
                         personalLoaded = false;
                         loadPersonal(false);
                     }
@@ -1123,8 +1227,8 @@
 
             window.addEventListener('scroll', function() {
                 if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 500) {
-                    if (currentTab === 'global' && hasMore && !isLoading) loadGlobal(false);
-                    else if (currentTab === 'personal' && personalHasMore && !isLoading) loadPersonal(false);
+                    if (currentTab === 'global' && hasMoreGlobal && !isLoading) loadGlobal(false);
+                    else if (currentTab === 'personal' && (personalHasMore || personalDisplayedCount < personalTweets.length) && !isLoading) loadPersonal(false);
                 }
             });
 
@@ -1135,7 +1239,7 @@
 
                 try {
                     if (currentTab === 'global') {
-                        offset = 0; hasMore = true;
+                        globalOffset = 0; hasMoreGlobal = true;
                         await loadGlobal(true);
                     } else {
                         personalLoaded = false; followingLoaded = false;
