@@ -77,7 +77,6 @@
         }
         [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
-        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -177,13 +176,15 @@
         .profile-stat-number { font-size: 18px; font-weight: 900; color: var(--primary); direction: ltr; }
         .profile-stat-label { font-size: 10.5px; font-weight: 700; color: var(--text-light); margin-top: 2px; }
 
-        .profile-actions { display: flex; gap: 8px; position: relative; z-index: 1; margin-bottom: 16px; }
-        .profile-action-btn { flex: 1; padding: 10px; background: var(--bg2); border: 1.5px solid var(--bg3); border-radius: 10px; font-family: var(--font); font-size: 12px; font-weight: 800; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s ease; min-height: 40px; }
+        .profile-actions { display: flex; gap: 8px; position: relative; z-index: 1; margin-bottom: 16px; flex-wrap: wrap; }
+        .profile-action-btn { flex: 1; min-width: 130px; padding: 10px; background: var(--bg2); border: 1.5px solid var(--bg3); border-radius: 10px; font-family: var(--font); font-size: 12px; font-weight: 800; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s ease; min-height: 40px; }
         .profile-action-btn:hover { border-color: var(--primary); background: rgba(249, 115, 22, 0.05); }
         .profile-action-btn:active { transform: scale(0.97); }
         .profile-action-btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); }
         .profile-action-btn.following { background: var(--bg3); color: var(--text); border-color: var(--border-light); }
         .profile-action-btn:disabled { opacity: 0.6; cursor: wait; }
+        .profile-action-btn.view-channel-btn { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+        .profile-action-btn.view-channel-btn:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: transparent; }
 
         .profile-channels { position: relative; z-index: 1; }
         .profile-channels-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -335,7 +336,6 @@
             z-index: 2;
         }
 
-        /* آیکون داشبورد: خونه */
         .icon-home {
             position: relative;
             width: 20px;
@@ -398,7 +398,6 @@
             75% { transform: translateX(-10%); }
         }
 
-        /* آیکون اکسپلور: ویدیو */
         .icon-explore {
             position: relative;
             width: 22px;
@@ -433,7 +432,6 @@
             50% { transform: scale(1.12); }
         }
 
-        /* آیکون جستجو: ذره‌بین */
         .icon-search {
             position: relative;
             width: 22px;
@@ -465,7 +463,6 @@
             75% { transform: rotate(10deg) translateY(1px); }
         }
 
-        /* آیکون پروفایل: آدم */
         .icon-profile {
             position: relative;
             width: 20px;
@@ -495,7 +492,6 @@
             50% { transform: translateY(-2px); }
         }
 
-        /* آیکون تنظیمات: چرخ‌دنده */
         .icon-settings {
             position: relative;
             width: 20px;
@@ -651,7 +647,7 @@
             <div class="profile-stats">
                 <div class="profile-stat-item" id="followersStat">
                     <div class="profile-stat-number" id="followersCount">—</div>
-                    <div class="profile-stat-label">دنبال‌کننده</div>
+                    <div class="profile-stat-label" id="followersLabel">دنبال‌کننده</div>
                 </div>
                 <div class="profile-stat-item" id="followingStat">
                     <div class="profile-stat-number" id="followingCount">—</div>
@@ -661,6 +657,10 @@
             <div class="profile-actions">
                 <button class="profile-action-btn" id="followBtn" disabled>
                     <span class="skeleton-line" style="width:60%;height:14px;"></span>
+                </button>
+                <button class="profile-action-btn view-channel-btn" id="viewChannelBtn" style="display:none;">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    <span>مشاهده کانال</span>
                 </button>
             </div>
             <div class="profile-channels" id="channelsSection">
@@ -764,9 +764,12 @@
             var profileBio = document.getElementById('profileBio');
             var followersCount = document.getElementById('followersCount');
             var followingCount = document.getElementById('followingCount');
+            var followersLabel = document.getElementById('followersLabel');
             var followersStat = document.getElementById('followersStat');
             var followingStat = document.getElementById('followingStat');
             var followBtn = document.getElementById('followBtn');
+            var viewChannelBtn = document.getElementById('viewChannelBtn');
+            var channelsSection = document.getElementById('channelsSection');
             var channelsList = document.getElementById('channelsList');
             var tweetsList = document.getElementById('tweetsList');
             var refreshFab = document.getElementById('refreshFab');
@@ -789,6 +792,7 @@
             var targetUserId = null;
             var userProfile = null;
             var isFollowing = false;
+            var isChannelTarget = false;
             var tweetsCache = {};
             var dropdownEl = null;
 
@@ -1235,6 +1239,30 @@
                 });
             }
 
+            /* ===== فالو / پیوستن ===== */
+            function updateFollowButton() {
+                if (!followBtn) return;
+                if (isChannelTarget) {
+                    // کانال → پیوستن / عضو شده
+                    if (isFollowing) {
+                        followBtn.className = 'profile-action-btn following';
+                        followBtn.innerHTML = '<i class="bi bi-check2"></i><span>عضو شده</span>';
+                    } else {
+                        followBtn.className = 'profile-action-btn primary';
+                        followBtn.innerHTML = '<i class="bi bi-person-plus"></i><span>پیوستن</span>';
+                    }
+                } else {
+                    // کاربر عادی → دنبال کردن / دنبال شده
+                    if (isFollowing) {
+                        followBtn.className = 'profile-action-btn following';
+                        followBtn.innerHTML = '<i class="bi bi-check2"></i><span>دنبال شده</span>';
+                    } else {
+                        followBtn.className = 'profile-action-btn primary';
+                        followBtn.innerHTML = '<i class="bi bi-person-plus"></i><span>دنبال کردن</span>';
+                    }
+                }
+            }
+
             async function toggleFollow() {
                 if (!currentUser || !targetUserId) return;
                 if (!followBtn || followBtn.disabled) return;
@@ -1248,15 +1276,12 @@
 
                 if (res && res.ok && res.data) {
                     isFollowing = res.data.action === 'followed';
+                    updateFollowButton();
                     if (isFollowing) {
-                        followBtn.className = 'profile-action-btn following';
-                        followBtn.innerHTML = '<i class="bi bi-check2"></i><span>دنبال شده</span>';
-                        showToast('دنبال شد', 'success');
+                        showToast(isChannelTarget ? 'عضو شدی' : 'دنبال شد', 'success');
                         hapticImpact('light');
                     } else {
-                        followBtn.className = 'profile-action-btn primary';
-                        followBtn.innerHTML = '<i class="bi bi-person-plus"></i><span>دنبال کردن</span>';
-                        showToast('لغو دنبال کردن', 'info');
+                        showToast(isChannelTarget ? 'لغو عضویت' : 'لغو دنبال کردن', 'info');
                     }
                     updateFollowStats();
                 } else {
@@ -1265,22 +1290,41 @@
                 }
             }
 
+            function openViewChannel() {
+                if (!targetUserId) return;
+                openEitaaLink('https://eitaa.com/' + encodeURIComponent(String(targetUserId)));
+            }
+
             async function updateFollowStats() {
                 var folRes = await apiCall('getUserFollowers', { eitaa_id: targetUserId });
                 if (folRes && folRes.ok && Array.isArray(folRes.data)) {
                     followersCount.textContent = folRes.data.length;
                 }
 
-                var fgRes = await apiCall('getFollowingList', { eitaa_id: targetUserId });
-                var arr = [];
-                if (fgRes && fgRes.ok) {
-                    if (Array.isArray(fgRes.data)) arr = fgRes.data;
-                    else if (fgRes.data && Array.isArray(fgRes.data.items)) arr = fgRes.data.items;
+                if (isChannelTarget) {
+                    // کانال → دنبال‌شونده‌ها رو نشون نده (چون کانال کسی رو دنبال نمی‌کنه)
+                    followingStat.style.display = 'none';
+                    followersStat.style.flex = '1';
+                } else {
+                    followingStat.style.display = '';
+                    followersStat.style.flex = '1';
+                    var fgRes = await apiCall('getFollowingList', { eitaa_id: targetUserId });
+                    var arr = [];
+                    if (fgRes && fgRes.ok) {
+                        if (Array.isArray(fgRes.data)) arr = fgRes.data;
+                        else if (fgRes.data && Array.isArray(fgRes.data.items)) arr = fgRes.data.items;
+                    }
+                    followingCount.textContent = arr.length;
                 }
-                followingCount.textContent = arr.length;
             }
 
             async function loadChannels() {
+                if (isChannelTarget) {
+                    // کانال → بخش کانال‌ها نمایش داده نشه
+                    channelsSection.style.display = 'none';
+                    return;
+                }
+                channelsSection.style.display = '';
                 var res = await apiCall('getUserChannels', { eitaa_id: targetUserId });
                 if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
                     var statusLabels = { 'approved': 'تأیید شده', 'pending': 'در انتظار', 'rejected': 'رد شده', 'unknown': 'نامشخص' };
@@ -1321,7 +1365,7 @@
             }
 
             async function openFollowersList() {
-                usersListTitle.textContent = 'دنبال‌کننده‌ها';
+                usersListTitle.textContent = isChannelTarget ? 'اعضا' : 'دنبال‌کننده‌ها';
                 usersListBody.innerHTML = renderSkeletonSmall(4);
                 showModal(usersListModal);
 
@@ -1334,9 +1378,9 @@
                 if (Array.isArray(res.data)) arr = res.data;
                 else if (res.data && Array.isArray(res.data.items)) arr = res.data.items;
 
-                usersListTitle.textContent = 'دنبال‌کننده‌ها (' + arr.length + ')';
+                usersListTitle.textContent = (isChannelTarget ? 'اعضا' : 'دنبال‌کننده‌ها') + ' (' + arr.length + ')';
                 if (arr.length === 0) {
-                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>کسی او را دنبال نمی‌کند</p></div>';
+                    usersListBody.innerHTML = '<div class="empty-state"><i class="bi bi-people"></i><p>' + (isChannelTarget ? 'هنوز عضوی ندارد' : 'کسی او را دنبال نمی‌کند') + '</p></div>';
                     return;
                 }
                 usersListBody.innerHTML = arr.map(function(u) {
@@ -1354,6 +1398,7 @@
             }
 
             async function openFollowingList() {
+                if (isChannelTarget) return;
                 usersListTitle.textContent = 'دنبال‌شونده‌ها';
                 usersListBody.innerHTML = renderSkeletonSmall(4);
                 showModal(usersListModal);
@@ -1577,14 +1622,22 @@
                     profileAvatar.innerHTML = '<i class="bi bi-person-fill"></i>';
                 }
 
-                if (isFollowing) {
-                    followBtn.className = 'profile-action-btn following';
-                    followBtn.innerHTML = '<i class="bi bi-check2"></i><span>دنبال شده</span>';
+                // برچسب دنبال‌کننده/عضو
+                if (isChannelTarget) {
+                    followersLabel.textContent = 'عضو';
                 } else {
-                    followBtn.className = 'profile-action-btn primary';
-                    followBtn.innerHTML = '<i class="bi bi-person-plus"></i><span>دنبال کردن</span>';
+                    followersLabel.textContent = 'دنبال‌کننده';
                 }
+
+                updateFollowButton();
                 followBtn.disabled = false;
+
+                // دکمه مشاهده کانال
+                if (isChannelTarget) {
+                    viewChannelBtn.style.display = 'flex';
+                } else {
+                    viewChannelBtn.style.display = 'none';
+                }
             }
 
             async function resolveUserId(param) {
@@ -1622,6 +1675,7 @@
                     var profRes = await apiCall('getUserProfile', { eitaa_id: targetUserId });
                     if (profRes && profRes.ok && profRes.data) {
                         userProfile = profRes.data;
+                        isChannelTarget = userProfile.is_channel === true;
                         renderProfile();
                     }
                     await loadChannels();
@@ -1641,6 +1695,7 @@
             }
 
             followBtn.addEventListener('click', toggleFollow);
+            viewChannelBtn.addEventListener('click', openViewChannel);
             followersStat.addEventListener('click', openFollowersList);
             followingStat.addEventListener('click', openFollowingList);
             refreshFab.addEventListener('click', doRefresh);
@@ -1725,7 +1780,7 @@
                     return;
                 }
 
-                // نشانگر: بی‌انیمیشن روی آیتم فعال (profile)
+                // نشانگر
                 var activeItem = bottomNav.querySelector('.nav-item.active');
                 if (activeItem) {
                     setTimeout(function() {
@@ -1790,6 +1845,7 @@
                 }
 
                 userProfile = profRes.data;
+                isChannelTarget = userProfile.is_channel === true;
 
                 var followRes = await apiCall('getFollowingList', { eitaa_id: String(currentUser.id) });
                 var followingIds = [];
