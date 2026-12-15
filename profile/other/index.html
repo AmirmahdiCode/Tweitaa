@@ -6,6 +6,7 @@
     <title>توئیتا - پروفایل</title>
     <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'Kamva';
@@ -35,6 +36,7 @@
             --danger: #ef4444;
             --link-color: #3b82f6;
             --font: 'Kamva', Tahoma, sans-serif;
+            --nav-active-color: #000000;
         }
 
         [data-theme="dark"] {
@@ -47,6 +49,7 @@
             --card-bg: #1e293b;
             --border: 1px solid rgba(255, 255, 255, 0.08);
             --link-color: #60a5fa;
+            --nav-active-color: #ffffff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -301,8 +304,10 @@
         .nav-item span { font-size: 9px; font-weight: 700; transition: color 0.2s ease; position: relative; z-index: 2; }
         .nav-item:hover { color: var(--primary); }
         .nav-item:active { transform: scale(0.92); }
-        .nav-item.active { color: var(--primary); }
-        .nav-item.active span { color: #fff; }
+        .nav-item.active { color: var(--nav-active-color); }
+        .nav-item.active span { color: var(--nav-active-color); }
+
+        .nav-item:not(.active) i { animation: none !important; }
 
         .nav-indicator {
             position: absolute;
@@ -333,210 +338,37 @@
             position: relative;
             transition: transform 0.25s ease;
             z-index: 2;
+            font-size: 20px;
         }
 
-        .icon-home {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: homeWiggle 1.6s ease-in-out infinite;
-        }
-        .icon-home::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            width: 0; height: 0;
-            transform: translateX(-50%);
-            border-left: 11px solid transparent;
-            border-right: 11px solid transparent;
-            border-bottom: 9px solid currentColor;
-        }
-        .icon-home::after {
-            content: '';
-            position: absolute;
-            bottom: 1px; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 10px;
-            background: currentColor;
-            border-radius: 2px 2px 3px 3px;
-        }
-        .icon-home .door {
-            position: absolute;
-            bottom: 1px; left: 50%;
-            transform: translateX(-50%);
-            width: 4px; height: 6px;
-            background: var(--bg);
-            border-radius: 2px 2px 0 0;
-            z-index: 2;
-        }
-        .icon-home .eye {
-            position: absolute;
-            top: 11px; left: 50%;
-            transform: translateX(-50%);
-            width: 2.5px; height: 2.5px;
-            background: var(--bg);
+        .refresh-fab {
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            z-index: 3;
-            animation: eyeLook 2.4s ease-in-out infinite;
+            background: var(--bg2);
+            border: 1.5px solid var(--bg3);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+            margin-right: 6px;
         }
-        [data-theme="dark"] .icon-home .door,
-        [data-theme="dark"] .icon-home .eye { background: #1e293b; }
-        .nav-item.active .icon-home .door,
-        .nav-item.active .icon-home .eye { background: var(--primary-dark); }
-        @keyframes homeWiggle {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            20% { transform: rotate(-6deg) translateY(-1px); }
-            40% { transform: rotate(6deg) translateY(0); }
-            60% { transform: rotate(-4deg) translateY(-1px); }
-            80% { transform: rotate(4deg) translateY(0); }
+        .refresh-fab:hover {
+            border-color: var(--primary);
+            background: rgba(249, 115, 22, 0.08);
+            transform: rotate(15deg);
         }
-        @keyframes eyeLook {
-            0%, 100% { transform: translateX(-50%); }
-            25% { transform: translateX(-90%); }
-            50% { transform: translateX(-50%); }
-            75% { transform: translateX(-10%); }
-        }
-
-        .icon-explore {
-            position: relative;
-            width: 22px;
-            height: 18px;
-            border-radius: 4px;
-            border: 2px solid currentColor;
-            animation: videoPulse 2s ease-in-out infinite;
-        }
-        .icon-explore::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-40%, -50%);
-            width: 0; height: 0;
-            border-top: 4px solid transparent;
-            border-bottom: 4px solid transparent;
-            border-right: 6px solid currentColor;
-        }
-        .icon-explore::after {
-            content: '';
-            position: absolute;
-            top: -6px; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 3px;
-            background: currentColor;
-            border-radius: 2px;
-            box-shadow: -5px 0 0 -1px currentColor, 5px 0 0 -1px currentColor;
-            opacity: 0.85;
-        }
-        @keyframes videoPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
-
-        .icon-search {
-            position: relative;
-            width: 22px;
-            height: 22px;
-            animation: searchWiggle 2s ease-in-out infinite;
-        }
-        .icon-search::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 14px; height: 14px;
-            border: 2.5px solid currentColor;
-            border-radius: 50%;
-            background: transparent;
-        }
-        .icon-search::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 1px;
-            width: 10px; height: 3px;
-            background: currentColor;
-            border-radius: 3px;
-            transform: rotate(45deg);
-            transform-origin: left center;
-        }
-        @keyframes searchWiggle {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            25% { transform: rotate(-10deg) translateY(-1px); }
-            75% { transform: rotate(10deg) translateY(1px); }
-        }
-
-        .icon-profile {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: profileBob 2.4s ease-in-out infinite;
-        }
-        .icon-profile::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-        .icon-profile::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 14px; height: 10px;
-            background: currentColor;
-            border-radius: 8px 8px 3px 3px;
-        }
-        @keyframes profileBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
-        }
-
-        .icon-settings {
-            position: relative;
-            width: 20px;
-            height: 20px;
-            animation: gearSpin 3s linear infinite;
-        }
-        .icon-settings::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 16px; height: 16px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow:
-                0 -8px 0 -5px currentColor,
-                0 8px 0 -5px currentColor,
-                8px 0 0 -5px currentColor,
-                -8px 0 0 -5px currentColor,
-                5.6px 5.6px 0 -5px currentColor,
-                -5.6px -5.6px 0 -5px currentColor,
-                5.6px -5.6px 0 -5px currentColor,
-                -5.6px 5.6px 0 -5px currentColor;
-        }
-        .icon-settings::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--bg);
-            z-index: 1;
-        }
-        [data-theme="dark"] .icon-settings::after { background: #1e293b; }
-        .nav-item.active .icon-settings::after { background: var(--primary-dark); }
-        @keyframes gearSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .refresh-fab { width: 36px; height: 36px; border-radius: 50%; background: var(--bg2); border: 1.5px solid var(--bg3); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: all 0.25s ease; flex-shrink: 0; margin-right: 6px; }
-        .refresh-fab:hover { border-color: var(--primary); background: rgba(249, 115, 22, 0.08); transform: rotate(15deg); }
         .refresh-fab:active { transform: scale(0.92); }
         .refresh-fab.spinning i { animation: spin 1s linear infinite; }
-        .refresh-fab.success { border-color: var(--success); color: var(--success); background: rgba(16, 185, 129, 0.08); }
+        .refresh-fab.success {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
         .refresh-fab.success i { animation: checkPop 0.5s ease; }
         @keyframes checkPop { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }
 
@@ -682,28 +514,23 @@
     <nav class="bottom-nav" id="bottomNav">
         <div class="nav-indicator" id="navIndicator"></div>
         <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item" data-page="dashboard">
-            <div class="nav-icon">
-                <div class="icon-home">
-                    <span class="door"></span>
-                    <span class="eye"></span>
-                </div>
-            </div>
+            <div class="nav-icon"><i class="fa-solid fa-house fa-bounce"></i></div>
             <span>داشبورد</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item" data-page="explore">
-            <div class="nav-icon"><div class="icon-explore"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-video fa-float"></i></div>
             <span>اکسپلور</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item" data-page="search">
-            <div class="nav-icon"><div class="icon-search"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-magnifying-glass fa-flip-360"></i></div>
             <span>جستجو</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item active" data-page="profile">
-            <div class="nav-icon"><div class="icon-profile"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-user fa-jello"></i></div>
             <span>پروفایل</span>
         </a>
         <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item" data-page="settings">
-            <div class="nav-icon"><div class="icon-settings"></div></div>
+            <div class="nav-icon"><i class="fa-solid fa-gear fa-spin-snap-4"></i></div>
             <span>تنظیمات</span>
         </a>
         <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
@@ -795,32 +622,16 @@
             var tweetsCache = {};
             var dropdownEl = null;
 
-            function nextModalZIndex() {
-                modalZIndexCounter += 10;
-                return modalZIndexCounter;
-            }
-
-            function showModal(modalEl) {
-                if (!modalEl) return;
-                modalEl.style.zIndex = String(nextModalZIndex());
-                modalEl.classList.add('show');
-            }
-
-            function hideModal(modalEl) {
-                if (!modalEl) return;
-                modalEl.classList.remove('show');
-                modalEl.style.zIndex = '';
-            }
+            function nextModalZIndex() { modalZIndexCounter += 10; return modalZIndexCounter; }
+            function showModal(modalEl) { if (!modalEl) return; modalEl.style.zIndex = String(nextModalZIndex()); modalEl.classList.add('show'); }
+            function hideModal(modalEl) { if (!modalEl) return; modalEl.classList.remove('show'); modalEl.style.zIndex = ''; }
 
             function moveIndicatorTo(navItem, animate) {
                 if (!navItem || !navIndicator) return;
                 activeIndicatorItem = navItem;
 
-                if (animate) {
-                    navIndicator.classList.add('animate');
-                } else {
-                    navIndicator.classList.remove('animate');
-                }
+                if (animate) navIndicator.classList.add('animate');
+                else navIndicator.classList.remove('animate');
 
                 var itemOffsetLeft = navItem.offsetLeft;
                 var itemOffsetTop = navItem.offsetTop;
@@ -838,11 +649,7 @@
                 navIndicator.classList.add('visible');
             }
 
-            function repositionIndicator() {
-                if (activeIndicatorItem) {
-                    moveIndicatorTo(activeIndicatorItem, false);
-                }
-            }
+            function repositionIndicator() { if (activeIndicatorItem) moveIndicatorTo(activeIndicatorItem, false); }
 
             function navigateTo(page) {
                 var routes = {
@@ -856,23 +663,16 @@
 
                 var targetItem = bottomNav.querySelector('.nav-item[data-page="' + page + '"]');
                 if (targetItem) {
-                    bottomNav.querySelectorAll('.nav-item').forEach(function(it) {
-                        it.classList.remove('active');
-                    });
+                    bottomNav.querySelectorAll('.nav-item').forEach(function(it) { it.classList.remove('active'); });
                     targetItem.classList.add('active');
                     moveIndicatorTo(targetItem, true);
-                    setTimeout(function() {
-                        window.location.href = routes[page];
-                    }, 320);
+                    setTimeout(function() { window.location.href = routes[page]; }, 320);
                 } else {
                     window.location.href = routes[page];
                 }
             }
 
-            function openEitaaLink(url) {
-                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
-                else window.open(url, '_blank');
-            }
+            function openEitaaLink(url) { if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url); else window.open(url, '_blank'); }
 
             function handleInternalLink(path) {
                 if (!path) return;
@@ -881,17 +681,11 @@
 
                 var query = '';
                 var qIndex = cleanPath.indexOf('?');
-                if (qIndex > -1) {
-                    query = cleanPath.substring(qIndex);
-                    cleanPath = cleanPath.substring(0, qIndex);
-                }
+                if (qIndex > -1) { query = cleanPath.substring(qIndex); cleanPath = cleanPath.substring(0, qIndex); }
 
                 var params = new URLSearchParams(query);
                 var startapp = params.get('startapp') || params.get('tgWebAppStartParam') || params.get('tweet') || params.get('id');
-                if (startapp) {
-                    window.location.href = '../../dashboard/index.html?tweet=' + encodeURIComponent(startapp);
-                    return;
-                }
+                if (startapp) { window.location.href = '../../dashboard/index.html?tweet=' + encodeURIComponent(startapp); return; }
 
                 var routes = {
                     'dashboard': '../../dashboard/index.html',
@@ -903,16 +697,8 @@
                 };
 
                 if (routes[cleanPath]) { window.location.href = routes[cleanPath] + query; return; }
-
-                if (cleanPath.indexOf('profile/other') === 0) {
-                    window.location.href = '../other/index.html' + query;
-                    return;
-                }
-                if (cleanPath.indexOf('profile') === 0) {
-                    window.location.href = '../index.html' + query;
-                    return;
-                }
-
+                if (cleanPath.indexOf('profile/other') === 0) { window.location.href = '../other/index.html' + query; return; }
+                if (cleanPath.indexOf('profile') === 0) { window.location.href = '../index.html' + query; return; }
                 window.location.href = '../../index.html';
             }
 
@@ -942,24 +728,16 @@
                 });
             }
 
-            function openProfileByUsername(username) {
-                window.location.href = '../other/index.html?username=' + encodeURIComponent(username);
-            }
+            function openProfileByUsername(username) { window.location.href = '../other/index.html?username=' + encodeURIComponent(username); }
 
             function openProfileById(userId) {
                 if (!userId) return;
-                if (currentUser && String(userId) === String(currentUser.id)) {
-                    window.location.href = '../index.html';
-                    return;
-                }
+                if (currentUser && String(userId) === String(currentUser.id)) { window.location.href = '../index.html'; return; }
                 window.location.href = '../other/index.html?id=' + encodeURIComponent(userId);
             }
 
             function showProgress() { topProgressFill.style.width = '70%'; }
-            function finishProgress() {
-                topProgressFill.style.width = '100%';
-                setTimeout(function() { topProgressFill.style.width = '0%'; }, 400);
-            }
+            function finishProgress() { topProgressFill.style.width = '100%'; setTimeout(function() { topProgressFill.style.width = '0%'; }, 400); }
 
             function showToast(msg, type) {
                 var toast = document.createElement('div');
@@ -972,21 +750,10 @@
                 setTimeout(function() { toast.remove(); }, 4000);
             }
 
-            function hapticImpact(style) {
-                if (webApp && webApp.HapticFeedback) {
-                    try { webApp.HapticFeedback.impactOccurred(style || 'light'); } catch(e) {}
-                }
-            }
+            function hapticImpact(style) { if (webApp && webApp.HapticFeedback) { try { webApp.HapticFeedback.impactOccurred(style || 'light'); } catch(e) {} } }
+            function hapticNotify(type) { if (webApp && webApp.HapticFeedback) { try { webApp.HapticFeedback.notificationOccurred(type || 'success'); } catch(e) {} } }
 
-            function hapticNotify(type) {
-                if (webApp && webApp.HapticFeedback) {
-                    try { webApp.HapticFeedback.notificationOccurred(type || 'success'); } catch(e) {}
-                }
-            }
-
-            function applyTheme(theme) {
-                document.documentElement.setAttribute('data-theme', theme);
-            }
+            function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); }
 
             function timeAgo(iso) {
                 var d = new Date(iso);
@@ -1036,9 +803,7 @@
                 }
             }
 
-            function cacheTweet(t) {
-                if (t && t.message_number) tweetsCache[t.message_number] = t;
-            }
+            function cacheTweet(t) { if (t && t.message_number) tweetsCache[t.message_number] = t; }
 
             function renderSkeletonTweets(count) {
                 var html = '';
@@ -1162,10 +927,7 @@
                 }
             }
 
-            function closeDropdown() {
-                if (dropdownEl && dropdownEl.parentNode) dropdownEl.parentNode.removeChild(dropdownEl);
-                dropdownEl = null;
-            }
+            function closeDropdown() { if (dropdownEl && dropdownEl.parentNode) dropdownEl.parentNode.removeChild(dropdownEl); dropdownEl = null; }
 
             function openTweetMenu(btn, tweetId) {
                 if (btn._menuOpen) return;
@@ -1292,9 +1054,7 @@
 
             async function updateFollowStats() {
                 var folRes = await apiCall('getUserFollowers', { eitaa_id: targetUserId });
-                if (folRes && folRes.ok && Array.isArray(folRes.data)) {
-                    followersCount.textContent = folRes.data.length;
-                }
+                if (folRes && folRes.ok && Array.isArray(folRes.data)) { followersCount.textContent = folRes.data.length; }
 
                 if (isChannelTarget) {
                     followingStat.style.display = 'none';
@@ -1313,10 +1073,7 @@
             }
 
             async function loadChannels() {
-                if (isChannelTarget) {
-                    channelsSection.style.display = 'none';
-                    return;
-                }
+                if (isChannelTarget) { channelsSection.style.display = 'none'; return; }
                 channelsSection.style.display = '';
                 var res = await apiCall('getUserChannels', { eitaa_id: targetUserId });
                 if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
@@ -1340,7 +1097,6 @@
                 }
             }
 
-            /* ===== تغییر اصلی: پشتیبانی از کانال‌ها ===== */
             async function loadUserTweets() {
                 tweetsList.innerHTML = renderSkeletonTweets(3);
                 var res;
@@ -1573,10 +1329,7 @@
                 if (!text) return;
                 btn.disabled = true;
                 btn.innerHTML = '<span class="mini-spinner white"></span>';
-                var res = await apiCall('addComment', {
-                    message_number: tweetId,
-                    text: text
-                });
+                var res = await apiCall('addComment', { message_number: tweetId, text: text });
                 btn.disabled = false;
                 btn.textContent = 'ارسال';
                 if (res && res.ok) {
@@ -1590,9 +1343,7 @@
                         else if (commentsRes.data && Array.isArray(commentsRes.data.items)) commentsArr = commentsRes.data.items;
                     }
                     renderComments(commentsArr);
-                } else {
-                    showToast('خطا در ارسال کامنت');
-                }
+                } else { showToast('خطا در ارسال کامنت'); }
             }
 
             function renderProfile() {
@@ -1611,30 +1362,20 @@
                 if (userProfile.bio) {
                     profileBio.innerHTML = linkifyText(userProfile.bio);
                     profileBio.style.display = 'block';
-                } else {
-                    profileBio.style.display = 'none';
-                }
+                } else { profileBio.style.display = 'none'; }
 
                 if (userProfile.profile_image) {
                     profileAvatar.innerHTML = '<img src="' + escapeHtml(userProfile.profile_image) + '" alt="">';
-                } else {
-                    profileAvatar.innerHTML = '<i class="bi bi-person-fill"></i>';
-                }
+                } else { profileAvatar.innerHTML = '<i class="bi bi-person-fill"></i>'; }
 
-                if (isChannelTarget) {
-                    followersLabel.textContent = 'عضو';
-                } else {
-                    followersLabel.textContent = 'دنبال‌کننده';
-                }
+                if (isChannelTarget) { followersLabel.textContent = 'عضو'; }
+                else { followersLabel.textContent = 'دنبال‌کننده'; }
 
                 updateFollowButton();
                 followBtn.disabled = false;
 
-                if (isChannelTarget) {
-                    viewChannelBtn.style.display = 'flex';
-                } else {
-                    viewChannelBtn.style.display = 'none';
-                }
+                if (isChannelTarget) { viewChannelBtn.style.display = 'flex'; }
+                else { viewChannelBtn.style.display = 'none'; }
             }
 
             async function resolveUserId(param) {
@@ -1659,7 +1400,6 @@
                 }
                 var foundInPosts = tweets.find(function(t) { return String(t.channel_id) === String(param); });
                 if (foundInPosts) return foundInPosts.channel_id;
-
                 return param;
             }
 
@@ -1748,16 +1488,13 @@
                         if (webApp.requestFullscreen) webApp.requestFullscreen();
                         if (webApp.BackButton) {
                             webApp.BackButton.show();
-                            webApp.BackButton.onClick(function() {
-                                window.location.href = '../index.html';
-                            });
+                            webApp.BackButton.onClick(function() { window.location.href = '../index.html'; });
                         }
                     } catch(e) {}
                 }
 
                 initDataStr = (webApp && webApp.initData) ? webApp.initData : '';
-                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
-                    ? webApp.initDataUnsafe.user : null;
+                currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user ? webApp.initDataUnsafe.user : null;
 
                 var theme = 'light';
                 if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
@@ -1778,67 +1515,37 @@
                 }
 
                 var activeItem = bottomNav.querySelector('.nav-item.active');
-                if (activeItem) {
-                    setTimeout(function() {
-                        moveIndicatorTo(activeItem, false);
-                    }, 50);
-                }
+                if (activeItem) { setTimeout(function() { moveIndicatorTo(activeItem, false); }, 50); }
 
                 if (window.ResizeObserver) {
                     try {
-                        var ro = new ResizeObserver(function() {
-                            repositionIndicator();
-                        });
+                        var ro = new ResizeObserver(function() { repositionIndicator(); });
                         ro.observe(bottomNav);
-                        bottomNav.querySelectorAll('.nav-item').forEach(function(it) {
-                            ro.observe(it);
-                        });
+                        bottomNav.querySelectorAll('.nav-item').forEach(function(it) { ro.observe(it); });
                     } catch(e) {}
                 }
                 window.addEventListener('resize', repositionIndicator);
-                window.addEventListener('orientationchange', function() {
-                    setTimeout(repositionIndicator, 300);
-                });
+                window.addEventListener('orientationchange', function() { setTimeout(repositionIndicator, 300); });
 
                 var urlParams = new URLSearchParams(window.location.search);
                 var idParam = urlParams.get('id') || urlParams.get('user');
                 var usernameParam = urlParams.get('username');
 
-                if (!idParam && !usernameParam) {
-                    window.location.href = '../index.html';
-                    return;
-                }
+                if (!idParam && !usernameParam) { window.location.href = '../index.html'; return; }
 
-                if (idParam && String(idParam) === String(currentUser.id)) {
-                    window.location.href = '../index.html';
-                    return;
-                }
+                if (idParam && String(idParam) === String(currentUser.id)) { window.location.href = '../index.html'; return; }
 
                 showProgress();
 
-                if (idParam) {
-                    targetUserId = idParam;
-                } else if (usernameParam) {
-                    targetUserId = await resolveUserId(usernameParam);
-                }
+                if (idParam) { targetUserId = idParam; }
+                else if (usernameParam) { targetUserId = await resolveUserId(usernameParam); }
 
-                if (!targetUserId) {
-                    renderNotFound('کاربری با این شناسه پیدا نشد');
-                    finishProgress();
-                    return;
-                }
+                if (!targetUserId) { renderNotFound('کاربری با این شناسه پیدا نشد'); finishProgress(); return; }
 
-                if (String(targetUserId) === String(currentUser.id)) {
-                    window.location.href = '../index.html';
-                    return;
-                }
+                if (String(targetUserId) === String(currentUser.id)) { window.location.href = '../index.html'; return; }
 
                 var profRes = await apiCall('getUserProfile', { eitaa_id: targetUserId });
-                if (!profRes || !profRes.ok || !profRes.data) {
-                    renderNotFound();
-                    finishProgress();
-                    return;
-                }
+                if (!profRes || !profRes.ok || !profRes.data) { renderNotFound(); finishProgress(); return; }
 
                 userProfile = profRes.data;
                 isChannelTarget = userProfile.is_channel === true;
@@ -1849,9 +1556,7 @@
                     if (Array.isArray(followRes.data)) followingIds = followRes.data;
                     else if (followRes.data && Array.isArray(followRes.data.items)) followingIds = followRes.data.items;
                 }
-                isFollowing = followingIds.some(function(f) {
-                    return String(f.eitaa_id) === String(targetUserId);
-                });
+                isFollowing = followingIds.some(function(f) { return String(f.eitaa_id) === String(targetUserId); });
 
                 renderProfile();
                 await updateFollowStats();
