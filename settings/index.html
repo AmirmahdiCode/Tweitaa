@@ -460,7 +460,7 @@
         .logout-btn:hover { background: rgba(239, 68, 68, 0.08); border-color: var(--danger); }
         .logout-btn:active { transform: scale(0.98); }
 
-        /* ===== BOTTOM NAV (هماهنگ با داشبورد) ===== */
+        /* ===== BOTTOM NAV ===== */
         .bottom-nav {
             position: fixed;
             bottom: 12px;
@@ -511,6 +511,7 @@
         .nav-item.active { color: var(--primary); }
         .nav-item.active span { color: #fff; }
 
+        /* ===== نشانگر: transition جدا، برای کنترل انیمیشن ===== */
         .nav-indicator {
             position: absolute;
             top: 0;
@@ -520,12 +521,14 @@
             border-radius: 14px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
             z-index: 0;
             pointer-events: none;
             opacity: 0;
             will-change: transform, width, height;
             transform-origin: 0 0;
+        }
+        .nav-indicator.animate {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
         }
         .nav-indicator.visible { opacity: 1; }
 
@@ -1164,10 +1167,16 @@
             var bottomNav = document.getElementById('bottomNav');
             var navIndicator = document.getElementById('navIndicator');
 
-            /* ===== نشانگر ===== */
-            function moveIndicatorTo(navItem) {
+            /* ===== نشانگر: animate اختیاری ===== */
+            function moveIndicatorTo(navItem, animate) {
                 if (!navItem || !navIndicator) return;
                 activeIndicatorItem = navItem;
+
+                if (animate) {
+                    navIndicator.classList.add('animate');
+                } else {
+                    navIndicator.classList.remove('animate');
+                }
 
                 var itemOffsetLeft = navItem.offsetLeft;
                 var itemOffsetTop = navItem.offsetTop;
@@ -1187,7 +1196,7 @@
 
             function repositionIndicator() {
                 if (activeIndicatorItem) {
-                    moveIndicatorTo(activeIndicatorItem);
+                    moveIndicatorTo(activeIndicatorItem, false);
                 }
             }
 
@@ -1208,7 +1217,7 @@
                         it.classList.remove('active');
                     });
                     targetItem.classList.add('active');
-                    moveIndicatorTo(targetItem);
+                    moveIndicatorTo(targetItem, true);
                     setTimeout(function() {
                         window.location.href = routes[page];
                     }, 320);
@@ -1245,9 +1254,7 @@
                 return html;
             }
 
-            /* ===== apiCall با چک eitaa_id ===== */
             async function apiCall(action, params) {
-                // چک eitaa_id قبل از هر درخواست
                 if (!currentUser || !currentUser.id) {
                     console.warn('[توئیتا] apiCall: currentUser موجود نیست', { action: action });
                     return { ok: false, error: 'no_user' };
@@ -1617,15 +1624,14 @@
                     } catch(e) {}
                 }
 
-                // نشانگر: با تاخیر کوتاه تا layout کامل بشه
+                // نشانگر: بی‌انیمیشن روی آیتم فعال (settings)
                 var activeItem = bottomNav.querySelector('.nav-item.active');
                 if (activeItem) {
                     setTimeout(function() {
-                        moveIndicatorTo(activeItem);
+                        moveIndicatorTo(activeItem, false);
                     }, 50);
                 }
 
-                // ResizeObserver
                 if (window.ResizeObserver) {
                     try {
                         var ro = new ResizeObserver(function() {
