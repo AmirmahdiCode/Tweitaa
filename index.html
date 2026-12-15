@@ -917,10 +917,14 @@
                 });
             }
 
+            // ===== apiCall بهبود یافته: خودکار eitaa_id و current_eitaa_id اضافه می‌کنه (مثل داشبورد) =====
             async function apiCall(action, params) {
                 var startTime = Date.now();
                 try {
-                    var payload = { action: action, params: params || {} };
+                    var p = Object.assign({}, params || {});
+                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    var payload = { action: action, params: p };
                     debugLog('API CALL: ' + action, payload);
                     var r = await fetch(API_URL, {
                         method: 'POST',
@@ -1083,7 +1087,6 @@
             async function init() {
                 debugLog('INIT START', { timestamp: new Date().toISOString() });
 
-                // بررسی وضعیت WebApp ایتا
                 debugLog('WEBAPP CHECK', {
                     hasEitaa: !!window.Eitaa,
                     hasWebApp: !!(window.Eitaa && window.Eitaa.WebApp),
@@ -1146,6 +1149,7 @@
                 setProgress(40, 'در حال بررسی وضعیت حساب...');
 
                 var checkResult = await apiCall('registerOrLoginUser', {
+                    eitaa_id: String(currentUser.id),
                     user: {
                         id: currentUser.id,
                         first_name: currentUser.first_name || '',
