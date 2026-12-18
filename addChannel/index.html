@@ -381,10 +381,8 @@
         }
         .channel-inactive-badge i { font-size: 10px; }
 
-        /* منوی سه‌نقطه - کوچیک‌تر شد */
         .channel-menu-btn {
-            width: 26px;
-            height: 26px;
+            width: 26px; height: 26px;
             border-radius: 50%;
             background: transparent;
             border: none;
@@ -428,7 +426,6 @@
         .toast.warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3); }
         @keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* منوی سه‌نقطه - کوچیک‌تر شد */
         .dropdown-menu {
             position: absolute;
             background: var(--card-bg);
@@ -850,13 +847,12 @@
                     var isActive = ch.is_active !== false;
                     var name = ch.name || ch.username || ch.channel_id;
                     var username = ch.username || ch.channel_id;
-                    var eitaaUser = ch.eitaa_username || '';
                     var avatar = ch.image ? '<img src="' + escapeHtml(ch.image) + '" alt="">' : '<i class="bi bi-megaphone-fill"></i>';
 
                     var canManage = status === 'approved' || status === 'official';
                     var inactiveBadge = (!isActive && canManage) ? '<span class="channel-inactive-badge"><i class="bi bi-pause-circle-fill"></i> غیرفعال</span>' : '';
 
-                    var usernameLine = '@' + escapeHtml(username) + (eitaaUser ? ' · ایتا: @' + escapeHtml(eitaaUser) : '');
+                    var usernameLine = '@' + escapeHtml(username);
 
                     return '<div class="channel-list-item' + (!isActive ? ' inactive' : '') + '" data-channel-id="' + escapeHtml(ch.channel_id) + '">' +
                         '<div class="channel-list-avatar">' + avatar + '</div>' +
