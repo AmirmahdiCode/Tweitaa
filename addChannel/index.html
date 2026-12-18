@@ -33,7 +33,6 @@
             --warning: #f59e0b;
             --link-color: #3b82f6;
             --font: 'Kamva', Tahoma, sans-serif;
-            --nav-active-color: #000000;
         }
 
         [data-theme="dark"] {
@@ -46,7 +45,6 @@
             --card-bg: #1e293b;
             --border: 1px solid rgba(255, 255, 255, 0.08);
             --link-color: #60a5fa;
-            --nav-active-color: #ffffff;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -61,7 +59,7 @@
             flex-direction: column;
             overflow-x: hidden;
             transition: background 0.3s ease, color 0.3s ease;
-            padding-bottom: 80px;
+            padding-bottom: 40px;
         }
 
         body::before {
@@ -129,7 +127,7 @@
         .header-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
         .header-typo { height: 26px; object-fit: contain; }
 
-        .main-container { flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding: 60px 12px 100px; }
+        .main-container { flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding: 60px 12px 40px; }
 
         /* ===== کارت محدودیت ===== */
         .limit-card {
@@ -288,15 +286,8 @@
             gap: 8px;
             margin-bottom: 10px;
         }
-        .forward-header i {
-            color: #3b82f6;
-            font-size: 18px;
-        }
-        .forward-header-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--dark);
-        }
+        .forward-header i { color: #3b82f6; font-size: 18px; }
+        .forward-header-title { font-size: 13px; font-weight: 800; color: var(--dark); }
         .forward-text {
             font-size: 11.5px;
             line-height: 1.85;
@@ -304,32 +295,48 @@
             margin-bottom: 12px;
         }
         .forward-text strong { color: var(--primary); font-weight: 800; }
-        .forward-view-btn {
-            width: 100%;
-            padding: 12px 16px;
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
+
+        .forward-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .forward-view-btn, .forward-copy-btn {
+            flex: 1;
+            padding: 12px 10px;
             color: #fff;
             border: none;
             border-radius: 12px;
             font-family: var(--font);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
+        .forward-view-btn { background: linear-gradient(135deg, #3b82f6, #2563eb); }
         .forward-view-btn:active { transform: scale(0.98); }
-        .forward-view-btn i { font-size: 16px; }
+        .forward-view-btn i { font-size: 15px; }
+        .forward-copy-btn {
+            background: var(--bg2);
+            color: var(--text);
+            border: 1.5px solid var(--bg3);
+            box-shadow: none;
+        }
+        .forward-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .forward-copy-btn:active { transform: scale(0.98); }
+        .forward-copy-btn i { font-size: 15px; }
+        .forward-copy-btn.copied { background: var(--success); color: #fff; border-color: var(--success); }
+        .forward-copy-btn.copied i { color: #fff; }
 
         .forward-confirm {
             display: flex;
             align-items: flex-start;
             gap: 8px;
-            margin-top: 12px;
             padding: 10px;
             background: var(--bg2);
             border-radius: 10px;
@@ -386,9 +393,16 @@
             border-radius: 12px;
             margin-bottom: 8px;
             transition: all 0.2s ease;
+            position: relative;
         }
         .channel-list-item:last-child { margin-bottom: 0; }
         .channel-list-item:hover { border-color: var(--primary); }
+        .channel-list-item.inactive {
+            opacity: 0.65;
+        }
+        .channel-list-item.inactive .channel-list-avatar {
+            filter: grayscale(1);
+        }
         .channel-list-avatar {
             width: 42px;
             height: 42px;
@@ -411,6 +425,9 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .channel-list-username {
             font-size: 10.5px;
@@ -434,6 +451,52 @@
         .channel-status.official { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
         .channel-status.rejected { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
         .channel-status i { font-size: 11px; }
+
+        .channel-inactive-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 6px;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+        .channel-inactive-badge i { font-size: 10px; }
+
+        .channel-menu-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 18px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .channel-menu-btn:hover { background: var(--bg3); color: var(--primary); }
+        .channel-menu-btn:active { transform: scale(0.9); }
+
+        .channel-warning {
+            font-size: 10px;
+            line-height: 1.7;
+            color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .channel-warning i { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
 
         .empty-state { text-align: center; padding: 30px 20px; color: var(--text-light); }
         .empty-state i { font-size: 40px; margin-bottom: 10px; display: block; color: var(--primary); opacity: 0.4; }
@@ -460,106 +523,55 @@
         }
         @keyframes skeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        /* ===== Bottom Nav ===== */
-        .bottom-nav {
-            position: fixed;
-            bottom: 12px;
-            left: 8%;
-            right: 8%;
-            max-width: 460px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1.5px solid var(--bg3);
-            border-radius: 22px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 6px;
-            z-index: 200;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-            gap: 3px;
-            overflow: hidden;
-        }
-        [data-theme="dark"] .bottom-nav { background: rgba(30, 41, 59, 0.85); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3); }
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--text-light);
-            padding: 6px 10px;
-            font-family: var(--font);
-            background: none;
-            border: none;
-            transition: all 0.2s ease;
-            border-radius: 14px;
-            flex: 1;
-            min-width: 0;
-            position: relative;
-            z-index: 1;
-        }
-        .nav-item span { font-size: 9px; font-weight: 700; transition: color 0.2s ease; position: relative; z-index: 2; }
-        .nav-item:hover { color: var(--primary); }
-        .nav-item:active { transform: scale(0.92); }
-        .nav-item.active { color: var(--nav-active-color); }
-        .nav-item.active span { color: var(--nav-active-color); }
-        .nav-item:not(.active) i { animation: none !important; }
-
-        .nav-indicator {
-            position: absolute;
-            top: 0; left: 0;
-            height: 46px; width: 56px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0;
-            will-change: transform, width, height;
-            transform-origin: 0 0;
-        }
-        .nav-indicator.animate { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; }
-        .nav-indicator.visible { opacity: 1; }
-
-        .nav-icon {
-            width: 26px; height: 26px;
-            display: flex; align-items: center; justify-content: center;
-            position: relative;
-            transition: transform 0.25s ease;
-            z-index: 2;
-            font-size: 20px;
-        }
-
-        .refresh-fab {
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            background: var(--bg2);
-            border: 1.5px solid var(--bg3);
-            color: var(--primary);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            flex-shrink: 0;
-            margin-right: 6px;
-        }
-        .refresh-fab:hover { border-color: var(--primary); background: rgba(249, 115, 22, 0.08); transform: rotate(15deg); }
-        .refresh-fab:active { transform: scale(0.92); }
-        .refresh-fab.spinning i { animation: spin 1s linear infinite; }
-        .refresh-fab.success { border-color: var(--success); color: var(--success); background: rgba(16, 185, 129, 0.08); }
-        .refresh-fab.success i { animation: checkPop 0.5s ease; }
-        @keyframes checkPop { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }
-
         .toast-container { position: fixed; top: 100px; left: 5%; right: 5%; max-width: 400px; margin: 0 auto; z-index: 3000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
         .toast { background: var(--danger); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3); display: flex; align-items: center; gap: 8px; pointer-events: auto; animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .toast.success { background: var(--success); box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); }
         .toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
         .toast.warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3); }
         @keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* ===== منوی سه‌نقطه (dropdown) ===== */
+        .dropdown-menu {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1.5px solid var(--bg3);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            min-width: 180px;
+            overflow: hidden;
+            animation: dropIn 0.2s ease;
+            direction: rtl;
+            z-index: 2500;
+        }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-6px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            width: 100%;
+            text-align: right;
+            transition: all 0.15s ease;
+        }
+        .dropdown-item:hover { background: var(--bg2); }
+        .dropdown-item:active { background: var(--bg3); }
+        .dropdown-item i { font-size: 15px; color: var(--text-light); }
+        .dropdown-item.danger { color: var(--danger); }
+        .dropdown-item.danger i { color: var(--danger); }
+        .dropdown-item.danger:hover { background: rgba(239, 68, 68, 0.1); }
+        .dropdown-item.warning { color: var(--warning); }
+        .dropdown-item.warning i { color: var(--warning); }
+        .dropdown-item.warning:hover { background: rgba(245, 158, 11, 0.1); }
+        .dropdown-item.success { color: var(--success); }
+        .dropdown-item.success i { color: var(--success); }
+        .dropdown-item.success:hover { background: rgba(16, 185, 129, 0.1); }
     </style>
 </head>
 <body>
@@ -585,11 +597,9 @@
 
     <main class="main-container">
         <div class="limit-card" id="limitCard">
-            <div class="limit-icon">
-                <i class="bi bi-megaphone-fill"></i>
-            </div>
+            <div class="limit-icon"><i class="bi bi-megaphone-fill"></i></div>
             <div class="limit-info">
-                <div class="limit-title" id="limitTitle">
+                <div class="limit-title">
                     <span>محدودیت کانال</span>
                     <span class="limit-badge basic" id="limitBadge">عادی</span>
                 </div>
@@ -612,27 +622,18 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">آیدی کانال <span class="required">*</span></label>
+                <label class="form-label">آیدی نمایشی توئیتا <span class="required">*</span></label>
                 <div class="input-prefix-wrap">
                     <span class="input-prefix">@</span>
-                    <input type="text" class="form-input" id="inputChannelId" placeholder="my_channel" dir="ltr" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" class="form-input" id="inputUsername" placeholder="my_channel" dir="ltr" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                 </div>
-                <div class="form-hint" id="channelIdHint">این همون آیدی‌ایه که کانالت توی ایتا داره (مثلاً my_channel). فقط حروف انگلیسی، عدد و _</div>
+                <div class="form-hint" id="usernameHint">آیدی‌ای که توی توئیتا نمایش داده می‌شه. می‌تونه با آیدی ایتا فرق داشته باشه. فقط حروف انگلیسی، عدد و _</div>
             </div>
 
             <div class="form-group">
                 <label class="form-label">نام کانال <span class="required">*</span></label>
                 <input type="text" class="form-input" id="inputName" placeholder="مثلاً: کانال فناوری من" maxlength="100" autocomplete="off">
                 <div class="form-hint" id="nameHint">اسمی که توی توئیتا نمایش داده می‌شه (۲ تا ۱۰۰ کاراکتر)</div>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">نام کاربری نمایشی <span class="required">*</span></label>
-                <div class="input-prefix-wrap">
-                    <span class="input-prefix">@</span>
-                    <input type="text" class="form-input" id="inputUsername" placeholder="my_channel" dir="ltr" maxlength="32" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                </div>
-                <div class="form-hint" id="usernameHint">معمولاً همون آیدی کانال. اگه فرق داره، اینجا واردش کن</div>
             </div>
 
             <div class="form-group">
@@ -649,10 +650,16 @@
                 <div class="forward-text">
                     قبل از ارسال درخواست، این پیام رو توی کانالت <strong>فوروارد</strong> کن. تیم توئیتا تا <strong>۲۴ الی ۴۸ ساعت</strong> آینده مالکیت کانال رو بررسی می‌کنه. بعد از تأیید، می‌تونی پیام رو از کانالت پاک کنی.
                 </div>
-                <button class="forward-view-btn" id="viewMessageBtn">
-                    <i class="bi bi-box-arrow-up-right"></i>
-                    <span>مشاهده پیام</span>
-                </button>
+                <div class="forward-actions">
+                    <button class="forward-view-btn" id="viewMessageBtn">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span>مشاهده پیام</span>
+                    </button>
+                    <button class="forward-copy-btn" id="copyMessageBtn">
+                        <i class="bi bi-clipboard"></i>
+                        <span>کپی لینک</span>
+                    </button>
+                </div>
                 <label class="forward-confirm">
                     <input type="checkbox" id="forwardConfirmCheckbox">
                     <span class="forward-confirm-text">پیام رو توی کانالم فوروارد کردم و تأیید می‌کنم که مالک این کانالم</span>
@@ -670,7 +677,7 @@
                 <div class="section-header-icon"><i class="bi bi-list-ul"></i></div>
                 <div class="section-header-text">
                     <div class="section-header-title">کانال‌های من</div>
-                    <div class="section-header-subtitle">وضعیت درخواست‌ها</div>
+                    <div class="section-header-subtitle">مدیریت و وضعیت درخواست‌ها</div>
                 </div>
             </div>
             <div id="myChannelsList">
@@ -680,38 +687,11 @@
         </div>
     </main>
 
-    <nav class="bottom-nav" id="bottomNav">
-        <div class="nav-indicator" id="navIndicator"></div>
-        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item" data-page="dashboard">
-            <div class="nav-icon"><i class="fa-solid fa-house fa-bounce"></i></div>
-            <span>داشبورد</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item" data-page="explore">
-            <div class="nav-icon"><i class="fa-solid fa-video fa-float"></i></div>
-            <span>اکسپلور</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item" data-page="search">
-            <div class="nav-icon"><i class="fa-solid fa-magnifying-glass fa-flip-360"></i></div>
-            <span>جستجو</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item active" data-page="profile">
-            <div class="nav-icon"><i class="fa-solid fa-user fa-jello"></i></div>
-            <span>پروفایل</span>
-        </a>
-        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item" data-page="settings">
-            <div class="nav-icon"><i class="fa-solid fa-gear fa-spin-snap-4"></i></div>
-            <span>تنظیمات</span>
-        </a>
-        <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
-            <i class="bi bi-arrow-clockwise"></i>
-        </button>
-    </nav>
-
     <script>
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbzBziKn5FjITXM3hC5omcjA8cY1K0bAQ4ztXQcC-Px-R8VB7kXLwMyFSHGhL88zGhKGtQ/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbznaqUmiueAFXffY0-s08yT3YIcP8O-xP4R_sbmlDXiOVwxb_UPaH6-lhqt0O0cNt6sCQ/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
             var FORWARD_MESSAGE_URL = 'https://eitaa.com/Amirmahdi_code/497';
             var USERNAME_REGEX = /^[a-zA-Z0-9_]{3,32}$/;
@@ -723,80 +703,25 @@
             var limitSubtitle = document.getElementById('limitSubtitle');
             var limitCounter = document.getElementById('limitCounter');
             var formSection = document.getElementById('formSection');
-            var inputChannelId = document.getElementById('inputChannelId');
-            var inputName = document.getElementById('inputName');
             var inputUsername = document.getElementById('inputUsername');
+            var inputName = document.getElementById('inputName');
             var inputBio = document.getElementById('inputBio');
-            var channelIdHint = document.getElementById('channelIdHint');
-            var nameHint = document.getElementById('nameHint');
             var usernameHint = document.getElementById('usernameHint');
+            var nameHint = document.getElementById('nameHint');
             var bioHint = document.getElementById('bioHint');
             var viewMessageBtn = document.getElementById('viewMessageBtn');
+            var copyMessageBtn = document.getElementById('copyMessageBtn');
             var forwardConfirmCheckbox = document.getElementById('forwardConfirmCheckbox');
             var submitBtn = document.getElementById('submitBtn');
             var myChannelsList = document.getElementById('myChannelsList');
-            var refreshFab = document.getElementById('refreshFab');
-            var bottomNav = document.getElementById('bottomNav');
-            var navIndicator = document.getElementById('navIndicator');
 
             var currentUser = null;
             var initDataStr = '';
-            var isRefreshing = false;
-            var activeIndicatorItem = null;
-            var channelIdCheckTimer = null;
-            var usernameCheckTimer = null;
-            var isChannelIdAvailable = false;
-            var isUsernameAvailable = false;
             var channelLimitData = { limit: 1, current: 0, available: 1, has_premium: false, has_supporter: false };
             var myChannels = [];
-
-            function moveIndicatorTo(navItem, animate) {
-                if (!navItem || !navIndicator) return;
-                activeIndicatorItem = navItem;
-                if (animate) navIndicator.classList.add('animate');
-                else navIndicator.classList.remove('animate');
-
-                var itemOffsetLeft = navItem.offsetLeft;
-                var itemOffsetTop = navItem.offsetTop;
-                var itemWidth = navItem.offsetWidth;
-                var itemHeight = navItem.offsetHeight;
-
-                var indicatorWidth = Math.max(40, Math.round(itemWidth * 0.72));
-                var indicatorHeight = Math.max(40, Math.round(itemHeight * 0.86));
-                var left = itemOffsetLeft + (itemWidth - indicatorWidth) / 2;
-                var top = itemOffsetTop + (itemHeight - indicatorHeight) / 2;
-
-                navIndicator.style.width = indicatorWidth + 'px';
-                navIndicator.style.height = indicatorHeight + 'px';
-                navIndicator.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
-                navIndicator.classList.add('visible');
-            }
-
-            function repositionIndicator() { if (activeIndicatorItem) moveIndicatorTo(activeIndicatorItem, false); }
-
-            function navigateTo(page) {
-                var routes = {
-                    'dashboard': '../dashboard/index.html',
-                    'explore': '../explore/index.html',
-                    'search': '../search/index.html',
-                    'profile': '../profile/index.html',
-                    'settings': '../settings/index.html'
-                };
-                if (!routes[page]) return;
-
-                var targetItem = bottomNav.querySelector('.nav-item[data-page="' + page + '"]');
-                if (targetItem) {
-                    bottomNav.querySelectorAll('.nav-item').forEach(function(it) { it.classList.remove('active'); });
-                    targetItem.classList.add('active');
-                    moveIndicatorTo(targetItem, true);
-                    setTimeout(function() { window.location.href = routes[page]; }, 320);
-                } else { window.location.href = routes[page]; }
-            }
-
-            function openEitaaLink(url) {
-                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
-                else window.open(url, '_blank');
-            }
+            var usernameCheckTimer = null;
+            var isUsernameAvailable = false;
+            var activeDropdown = null;
 
             function showProgress() { topProgressFill.style.width = '70%'; }
             function finishProgress() { topProgressFill.style.width = '100%'; setTimeout(function() { topProgressFill.style.width = '0%'; }, 400); }
@@ -823,6 +748,11 @@
                 return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
             }
 
+            function openEitaaLink(url) {
+                if (webApp && webApp.openEitaaLink) webApp.openEitaaLink(url);
+                else window.open(url, '_blank');
+            }
+
             async function apiCall(action, params) {
                 if (!currentUser || !currentUser.id) {
                     console.warn('[توئیتا] apiCall: currentUser موجود نیست', { action: action });
@@ -844,72 +774,12 @@
                 }
             }
 
-            /* ===== چک یوزرنیم کانال ===== */
-            function checkChannelId(val) {
-                var trimmed = val.trim();
-                if (!trimmed) {
-                    inputChannelId.classList.remove('invalid', 'valid');
-                    channelIdHint.classList.remove('error', 'success');
-                    channelIdHint.textContent = 'این همون آیدی‌ایه که کانالت توی ایتا داره (مثلاً my_channel). فقط حروف انگلیسی، عدد و _';
-                    isChannelIdAvailable = false;
-                    updateSubmitBtnState();
-                    return;
-                }
-                if (!USERNAME_REGEX.test(trimmed)) {
-                    inputChannelId.classList.add('invalid');
-                    inputChannelId.classList.remove('valid');
-                    channelIdHint.classList.add('error');
-                    channelIdHint.classList.remove('success');
-                    channelIdHint.textContent = 'آیدی نامعتبر (فقط حروف انگلیسی، عدد و _ بین ۳ تا ۳۲ کاراکتر)';
-                    isChannelIdAvailable = false;
-                    updateSubmitBtnState();
-                    return;
-                }
-                channelIdHint.classList.remove('error', 'success');
-                channelIdHint.textContent = 'در حال بررسی...';
-                if (channelIdCheckTimer) clearTimeout(channelIdCheckTimer);
-                channelIdCheckTimer = setTimeout(async function() {
-                    var res = await apiCall('checkChannelUsernameAvailability', {
-                        username: trimmed,
-                        channel_id: trimmed
-                    });
-                    if (res && res.ok && res.data) {
-                        if (res.data.available) {
-                            inputChannelId.classList.remove('invalid');
-                            inputChannelId.classList.add('valid');
-                            channelIdHint.classList.remove('error');
-                            channelIdHint.classList.add('success');
-                            channelIdHint.textContent = '✓ این آیدی آزاد است';
-                            isChannelIdAvailable = true;
-                            if (!inputUsername.value.trim()) {
-                                inputUsername.value = trimmed;
-                                checkUsername(trimmed);
-                            }
-                        } else {
-                            inputChannelId.classList.add('invalid');
-                            inputChannelId.classList.remove('valid');
-                            channelIdHint.classList.add('error');
-                            channelIdHint.classList.remove('success');
-                            var reason = res.data.reason || '';
-                            if (reason === 'taken_by_user') channelIdHint.textContent = '✗ این آیدی توسط یه کاربر دیگه استفاده شده';
-                            else if (reason === 'taken_by_channel') channelIdHint.textContent = '✗ این آیدی توسط یه کانال دیگه استفاده شده';
-                            else channelIdHint.textContent = '✗ این آیدی در دسترس نیست';
-                            isChannelIdAvailable = false;
-                        }
-                    } else {
-                        channelIdHint.textContent = 'خطا در بررسی';
-                        isChannelIdAvailable = false;
-                    }
-                    updateSubmitBtnState();
-                }, 500);
-            }
-
             function checkUsername(val) {
                 var trimmed = val.trim();
                 if (!trimmed) {
                     inputUsername.classList.remove('invalid', 'valid');
                     usernameHint.classList.remove('error', 'success');
-                    usernameHint.textContent = 'معمولاً همون آیدی کانال. اگه فرق داره، اینجا واردش کن';
+                    usernameHint.textContent = 'آیدی‌ای که توی توئیتا نمایش داده می‌شه. می‌تونه با آیدی ایتا فرق داشته باشه. فقط حروف انگلیسی، عدد و _';
                     isUsernameAvailable = false;
                     updateSubmitBtnState();
                     return;
@@ -924,23 +794,12 @@
                     updateSubmitBtnState();
                     return;
                 }
-                if (trimmed.toLowerCase() === inputChannelId.value.trim().toLowerCase()) {
-                    inputUsername.classList.remove('invalid');
-                    inputUsername.classList.add('valid');
-                    usernameHint.classList.remove('error');
-                    usernameHint.classList.add('success');
-                    usernameHint.textContent = '✓ همون آیدی کانال هست، خوبه';
-                    isUsernameAvailable = true;
-                    updateSubmitBtnState();
-                    return;
-                }
                 usernameHint.classList.remove('error', 'success');
                 usernameHint.textContent = 'در حال بررسی...';
                 if (usernameCheckTimer) clearTimeout(usernameCheckTimer);
                 usernameCheckTimer = setTimeout(async function() {
                     var res = await apiCall('checkChannelUsernameAvailability', {
-                        username: trimmed,
-                        channel_id: inputChannelId.value.trim()
+                        username: trimmed
                     });
                     if (res && res.ok && res.data) {
                         if (res.data.available) {
@@ -948,14 +807,17 @@
                             inputUsername.classList.add('valid');
                             usernameHint.classList.remove('error');
                             usernameHint.classList.add('success');
-                            usernameHint.textContent = '✓ این نام کاربری آزاد است';
+                            usernameHint.textContent = '✓ این آیدی آزاد است';
                             isUsernameAvailable = true;
                         } else {
                             inputUsername.classList.add('invalid');
                             inputUsername.classList.remove('valid');
                             usernameHint.classList.add('error');
                             usernameHint.classList.remove('success');
-                            usernameHint.textContent = '✗ این نام کاربری در دسترس نیست';
+                            var reason = res.data.reason || '';
+                            if (reason === 'taken_by_user') usernameHint.textContent = '✗ این آیدی توسط یه کاربر استفاده شده';
+                            else if (reason === 'taken_by_channel') usernameHint.textContent = '✗ این آیدی توسط یه کانال استفاده شده';
+                            else usernameHint.textContent = '✗ این آیدی در دسترس نیست';
                             isUsernameAvailable = false;
                         }
                     } else {
@@ -967,12 +829,11 @@
             }
 
             function updateSubmitBtnState() {
-                var cid = inputChannelId.value.trim();
-                var nm = inputName.value.trim();
                 var un = inputUsername.value.trim();
+                var nm = inputName.value.trim();
                 var confirmed = forwardConfirmCheckbox.checked;
                 var limitOk = channelLimitData.available > 0;
-                var allValid = cid && nm.length >= 2 && un && isChannelIdAvailable && isUsernameAvailable && confirmed && limitOk;
+                var allValid = un && nm.length >= 2 && isUsernameAvailable && confirmed && limitOk;
                 submitBtn.disabled = !allValid;
             }
 
@@ -1007,27 +868,123 @@
                     var status = ch.status || 'unknown';
                     var statusLabel = 'نامشخص';
                     var statusIcon = 'bi-question-circle';
-                    if (status === 'pending') { statusLabel = 'در انتظار تأیید'; statusIcon = 'bi-hourglass-split'; }
+                    if (status === 'pending') { statusLabel = 'در انتظار'; statusIcon = 'bi-hourglass-split'; }
                     else if (status === 'approved') { statusLabel = 'تأیید شده'; statusIcon = 'bi-check-circle-fill'; }
                     else if (status === 'official') { statusLabel = 'رسمی'; statusIcon = 'bi-patch-check-fill'; }
                     else if (status === 'rejected') { statusLabel = 'رد شده'; statusIcon = 'bi-x-circle-fill'; }
 
-                    var name = ch.name || ch.channel_id;
+                    var isActive = ch.is_active !== false;
+                    var name = ch.name || ch.username || ch.channel_id;
                     var username = ch.username || ch.channel_id;
                     var avatar = ch.image ? '<img src="' + escapeHtml(ch.image) + '" alt="">' : '<i class="bi bi-megaphone-fill"></i>';
 
-                    return '<div class="channel-list-item">' +
+                    var canManage = status === 'approved' || status === 'official';
+                    var inactiveBadge = (!isActive && canManage) ? '<span class="channel-inactive-badge"><i class="bi bi-pause-circle-fill"></i> غیرفعال</span>' : '';
+
+                    return '<div class="channel-list-item' + (!isActive ? ' inactive' : '') + '" data-channel-id="' + escapeHtml(ch.channel_id) + '">' +
                         '<div class="channel-list-avatar">' + avatar + '</div>' +
                         '<div class="channel-list-info">' +
-                            '<div class="channel-list-name">' + escapeHtml(name) + '</div>' +
+                            '<div class="channel-list-name">' + escapeHtml(name) + inactiveBadge + '</div>' +
                             '<div class="channel-list-username">@' + escapeHtml(username) + '</div>' +
                         '</div>' +
                         '<div class="channel-status ' + status + '">' +
                             '<i class="bi ' + statusIcon + '"></i>' +
                             statusLabel +
                         '</div>' +
+                        (canManage ? '<button class="channel-menu-btn" data-channel-id="' + escapeHtml(ch.channel_id) + '" data-active="' + (isActive ? '1' : '0') + '"><i class="bi bi-three-dots-vertical"></i></button>' : '') +
                     '</div>';
                 }).join('');
+
+                myChannelsList.querySelectorAll('.channel-menu-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openChannelMenu(btn);
+                    });
+                });
+            }
+
+            function closeDropdown() {
+                if (activeDropdown && activeDropdown.parentNode) activeDropdown.parentNode.removeChild(activeDropdown);
+                activeDropdown = null;
+            }
+
+            function openChannelMenu(btn) {
+                closeDropdown();
+                var channelId = btn.dataset.channelId;
+                var isActive = btn.dataset.active === '1';
+
+                var rect = btn.getBoundingClientRect();
+                var menu = document.createElement('div');
+                menu.className = 'dropdown-menu';
+
+                var toggleItem = isActive
+                    ? '<button class="dropdown-item warning" data-action="toggle"><i class="bi bi-pause-circle"></i>غیرفعال کردن کانال</button>'
+                    : '<button class="dropdown-item success" data-action="toggle"><i class="bi bi-play-circle"></i>فعال کردن کانال</button>';
+
+                var warningHtml = isActive
+                    ? '<div style="padding: 8px 14px; font-size: 10px; color: var(--warning); background: rgba(245,158,11,0.08); border-top: 1px solid var(--bg3); border-bottom: 1px solid var(--bg3); line-height: 1.7;">' +
+                        '<i class="bi bi-exclamation-triangle-fill"></i> قبل از بارگذاری تبلیغات یا گذاشتن ناشناس توی کانال، حتماً غیرفعالش کن تا از تبلیغات ناخواسته جلوگیری بشه.' +
+                      '</div>'
+                    : '';
+
+                menu.innerHTML =
+                    toggleItem +
+                    warningHtml +
+                    '<button class="dropdown-item" data-action="edit-posts"><i class="bi bi-pencil-square"></i>ویرایش پست‌ها</button>';
+
+                document.body.appendChild(menu);
+                activeDropdown = menu;
+
+                var menuWidth = 200;
+                var top = rect.bottom + window.scrollY + 4;
+                var left = rect.left + window.scrollX;
+                if (left + menuWidth > window.innerWidth - 10) left = window.innerWidth - menuWidth - 10;
+                if (left < 10) left = 10;
+                menu.style.top = top + 'px';
+                menu.style.left = left + 'px';
+
+                menu.querySelectorAll('.dropdown-item').forEach(function(item) {
+                    item.addEventListener('click', function(ev) {
+                        ev.stopPropagation();
+                        var action = item.dataset.action;
+                        closeDropdown();
+                        if (action === 'toggle') toggleChannelActive(channelId);
+                        else if (action === 'edit-posts') window.location.href = '../myChannel/index.html?channel_id=' + encodeURIComponent(channelId);
+                    });
+                });
+
+                setTimeout(function() {
+                    document.addEventListener('click', function onDocClick(e) {
+                        if (activeDropdown && !activeDropdown.contains(e.target)) {
+                            closeDropdown();
+                            document.removeEventListener('click', onDocClick, true);
+                        }
+                    }, true);
+                }, 100);
+            }
+
+            async function toggleChannelActive(channelId) {
+                hapticImpact('light');
+                showProgress();
+                var res = await apiCall('toggleChannelActive', { channel_id: channelId });
+                finishProgress();
+
+                if (res && res.ok && res.data) {
+                    if (res.data.is_active) {
+                        showToast('کانال فعال شد', 'success');
+                        hapticNotify('success');
+                    } else {
+                        showToast('کانال غیرفعال شد', 'info');
+                        hapticNotify('success');
+                    }
+                    await loadData();
+                } else {
+                    var errorMsg = 'خطا در تغییر وضعیت';
+                    if (res && res.error === 'not_owner') errorMsg = 'شما مالک این کانال نیستید';
+                    else if (res && res.error === 'channel_not_approved') errorMsg = 'کانال هنوز تأیید نشده';
+                    else if (res && res.error === 'channel_not_found') errorMsg = 'کانال پیدا نشد';
+                    showToast(errorMsg);
+                }
             }
 
             async function loadData() {
@@ -1052,17 +1009,16 @@
             }
 
             /* ===== رویدادها ===== */
-            inputChannelId.addEventListener('input', function() { checkChannelId(inputChannelId.value); });
             inputUsername.addEventListener('input', function() { checkUsername(inputUsername.value); });
             inputName.addEventListener('input', function() {
                 var val = inputName.value.trim();
                 if (val.length < 2) {
-                    inputName.classList.remove('valid');
-                    nameHint.classList.remove('success');
-                    nameHint.classList.remove('error');
+                    inputName.classList.remove('valid', 'invalid');
+                    nameHint.classList.remove('success', 'error');
                     nameHint.textContent = 'اسمی که توی توئیتا نمایش داده می‌شه (۲ تا ۱۰۰ کاراکتر)';
                 } else {
                     inputName.classList.add('valid');
+                    inputName.classList.remove('invalid');
                     nameHint.classList.remove('error');
                     nameHint.classList.add('success');
                     nameHint.textContent = '✓ خوبه';
@@ -1086,15 +1042,51 @@
                 openEitaaLink(FORWARD_MESSAGE_URL);
             });
 
+            copyMessageBtn.addEventListener('click', function() {
+                hapticImpact('light');
+                var url = FORWARD_MESSAGE_URL;
+                var doCopy = function() {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(function() {
+                            copyMessageBtn.classList.add('copied');
+                            copyMessageBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>کپی شد!</span>';
+                            setTimeout(function() {
+                                copyMessageBtn.classList.remove('copied');
+                                copyMessageBtn.innerHTML = '<i class="bi bi-clipboard"></i><span>کپی لینک</span>';
+                            }, 2000);
+                        }).catch(function() { fallbackCopy(url); });
+                    } else { fallbackCopy(url); }
+                };
+                var fallbackCopy = function(text) {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        copyMessageBtn.classList.add('copied');
+                        copyMessageBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>کپی شد!</span>';
+                        setTimeout(function() {
+                            copyMessageBtn.classList.remove('copied');
+                            copyMessageBtn.innerHTML = '<i class="bi bi-clipboard"></i><span>کپی لینک</span>';
+                        }, 2000);
+                    } catch (e) {
+                        showToast('خطا در کپی');
+                    }
+                    document.body.removeChild(ta);
+                };
+                doCopy();
+            });
+
             submitBtn.addEventListener('click', async function() {
                 if (submitBtn.disabled) return;
-                var cid = inputChannelId.value.trim();
-                var nm = inputName.value.trim();
                 var un = inputUsername.value.trim();
+                var nm = inputName.value.trim();
                 var bio = inputBio.value.trim();
 
-                if (!isChannelIdAvailable) { showToast('آیدی کانال در دسترس نیست'); return; }
-                if (!isUsernameAvailable) { showToast('نام کاربری در دسترس نیست'); return; }
+                if (!isUsernameAvailable) { showToast('آیدی نمایشی در دسترس نیست'); return; }
                 if (!forwardConfirmCheckbox.checked) { showToast('تأیید فوروارد پیام الزامیه'); return; }
                 if (channelLimitData.available <= 0) { showToast('به حد مجاز کانال رسیدی'); return; }
 
@@ -1103,9 +1095,8 @@
                 showProgress();
 
                 var res = await apiCall('requestChannel', {
-                    channel_id: cid,
-                    name: nm,
                     username: un,
+                    name: nm,
                     bio: bio
                 });
 
@@ -1116,19 +1107,14 @@
                 if (res && res.ok) {
                     hapticNotify('success');
                     showToast('درخواست کانال با موفقیت ثبت شد!', 'success');
-                    inputChannelId.value = '';
-                    inputName.value = '';
                     inputUsername.value = '';
+                    inputName.value = '';
                     inputBio.value = '';
                     forwardConfirmCheckbox.checked = false;
-                    inputChannelId.classList.remove('valid', 'invalid');
                     inputUsername.classList.remove('valid', 'invalid');
                     inputName.classList.remove('valid', 'invalid');
-                    isChannelIdAvailable = false;
                     isUsernameAvailable = false;
-                    channelIdHint.textContent = 'این همون آیدی‌ایه که کانالت توی ایتا داره (مثلاً my_channel). فقط حروف انگلیسی، عدد و _';
-                    channelIdHint.className = 'form-hint';
-                    usernameHint.textContent = 'معمولاً همون آیدی کانال. اگه فرق داره، اینجا واردش کن';
+                    usernameHint.textContent = 'آیدی‌ای که توی توئیتا نمایش داده می‌شه. می‌تونه با آیدی ایتا فرق داشته باشه. فقط حروف انگلیسی، عدد و _';
                     usernameHint.className = 'form-hint';
                     nameHint.textContent = 'اسمی که توی توئیتا نمایش داده می‌شه (۲ تا ۱۰۰ کاراکتر)';
                     nameHint.className = 'form-hint';
@@ -1137,37 +1123,16 @@
                     await loadData();
                 } else {
                     var errorMsg = 'خطا در ثبت درخواست';
-                    if (res && res.error === 'channel_already_exists') errorMsg = 'این کانال قبلاً ثبت شده';
-                    else if (res && res.error === 'channel_limit_reached') errorMsg = 'به حد مجاز کانال رسیدی';
-                    else if (res && res.error === 'invalid_channel_id') errorMsg = 'آیدی کانال نامعتبره';
+                    if (res && res.error === 'channel_limit_reached') errorMsg = 'به حد مجاز کانال رسیدی';
+                    else if (res && res.error === 'invalid_username') errorMsg = 'آیدی نامعتبره';
                     else if (res && res.error === 'invalid_name') errorMsg = 'نام کانال نامعتبره';
                     else if (res && res.error === 'invalid_bio') errorMsg = 'بیوگرافی نامعتبره';
-                    else if (res && res.error === 'username_taken_by_channel') errorMsg = 'این نام کاربری توسط کانال دیگه استفاده شده';
-                    else if (res && res.error === 'username_taken_by_user') errorMsg = 'این نام کاربری توسط کاربر دیگه استفاده شده';
+                    else if (res && res.error === 'username_taken_by_channel') errorMsg = 'این آیدی توسط کانال دیگه استفاده شده';
+                    else if (res && res.error === 'username_taken_by_user') errorMsg = 'این آیدی توسط کاربر دیگه استفاده شده';
                     showToast(errorMsg);
                 }
                 updateSubmitBtnState();
             });
-
-            async function doRefresh() {
-                if (isRefreshing) return;
-                isRefreshing = true;
-                refreshFab.classList.add('spinning');
-                try {
-                    await loadData();
-                    refreshFab.classList.remove('spinning');
-                    refreshFab.classList.add('success');
-                    showToast('به‌روزرسانی شد', 'success');
-                    hapticNotify('success');
-                    setTimeout(function() { refreshFab.classList.remove('success'); }, 1500);
-                } catch(e) {
-                    refreshFab.classList.remove('spinning');
-                    showToast('خطا در به‌روزرسانی');
-                }
-                isRefreshing = false;
-            }
-
-            refreshFab.addEventListener('click', doRefresh);
 
             async function init() {
                 if (webApp) {
@@ -1198,23 +1163,8 @@
                     } catch(e) {}
                 }
 
-                var activeItem = bottomNav.querySelector('.nav-item.active');
-                if (activeItem) { setTimeout(function() { moveIndicatorTo(activeItem, false); }, 50); }
-
-                if (window.ResizeObserver) {
-                    try {
-                        var ro = new ResizeObserver(function() { repositionIndicator(); });
-                        ro.observe(bottomNav);
-                        bottomNav.querySelectorAll('.nav-item').forEach(function(it) { ro.observe(it); });
-                    } catch(e) {}
-                }
-                window.addEventListener('resize', repositionIndicator);
-                window.addEventListener('orientationchange', function() { setTimeout(repositionIndicator, 300); });
-
                 await loadData();
             }
-
-            window.navigateTo = navigateTo;
 
             init();
         })();
