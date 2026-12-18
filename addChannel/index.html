@@ -129,7 +129,6 @@
 
         .main-container { flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding: 60px 12px 40px; }
 
-        /* ===== کارت محدودیت ===== */
         .limit-card {
             background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.02));
             border: 1.5px solid rgba(249, 115, 22, 0.25);
@@ -143,55 +142,33 @@
         }
         @keyframes cardIn { 0% { opacity: 0; transform: translateY(15px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
         .limit-icon {
-            width: 48px;
-            height: 48px;
+            width: 48px; height: 48px;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: #fff;
             flex-shrink: 0;
             box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
         }
         .limit-info { flex: 1; min-width: 0; }
         .limit-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--dark);
+            font-size: 13px; font-weight: 800; color: var(--dark);
             margin-bottom: 3px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
         }
         .limit-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            padding: 2px 8px;
-            border-radius: 8px;
-            font-size: 9px;
-            font-weight: 800;
+            display: inline-flex; align-items: center; gap: 3px;
+            padding: 2px 8px; border-radius: 8px;
+            font-size: 9px; font-weight: 800;
         }
         .limit-badge.basic { background: rgba(156, 163, 175, 0.2); color: var(--text-light); }
         .limit-badge.supporter { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
         .limit-badge.premium { background: rgba(251, 191, 36, 0.2); color: #d97706; }
-        .limit-subtitle {
-            font-size: 11px;
-            color: var(--text-light);
-            line-height: 1.6;
-        }
+        .limit-subtitle { font-size: 11px; color: var(--text-light); line-height: 1.6; }
         .limit-counter {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 900;
-            color: var(--primary);
-            direction: ltr;
-            flex-shrink: 0;
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 900; color: var(--primary);
+            direction: ltr; flex-shrink: 0;
         }
         .limit-counter .current { font-size: 20px; }
         .limit-counter .sep { opacity: 0.5; }
@@ -203,7 +180,6 @@
         }
         .limit-card.full .limit-icon { background: linear-gradient(135deg, var(--danger), #b91c1c); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
 
-        /* ===== فرم ===== */
         .section {
             background: var(--card-bg);
             border: 1.5px solid var(--bg3);
@@ -214,23 +190,17 @@
             animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
         }
         .section-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            display: flex; align-items: center; gap: 10px;
             margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 1px dashed var(--bg3);
         }
         .section-header-icon {
-            width: 36px;
-            height: 36px;
+            width: 36px; height: 36px;
             border-radius: 10px;
             background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 18px;
             flex-shrink: 0;
         }
         .section-header-text { flex: 1; }
@@ -263,16 +233,13 @@
         .input-prefix-wrap { position: relative; }
         .input-prefix {
             position: absolute;
-            right: 14px;
-            top: 50%;
+            right: 14px; top: 50%;
             transform: translateY(-50%);
-            color: var(--text-light);
-            font-size: 13px;
+            color: var(--text-light); font-size: 13px;
             pointer-events: none;
         }
         .input-prefix-wrap .form-input { padding-right: 32px; direction: ltr; text-align: left; }
 
-        /* ===== پیام فوروارد ===== */
         .forward-box {
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
             border: 1.5px solid rgba(59, 130, 246, 0.3);
@@ -280,27 +247,13 @@
             padding: 16px;
             margin-top: 8px;
         }
-        .forward-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
+        .forward-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
         .forward-header i { color: #3b82f6; font-size: 18px; }
         .forward-header-title { font-size: 13px; font-weight: 800; color: var(--dark); }
-        .forward-text {
-            font-size: 11.5px;
-            line-height: 1.85;
-            color: var(--text);
-            margin-bottom: 12px;
-        }
+        .forward-text { font-size: 11.5px; line-height: 1.85; color: var(--text); margin-bottom: 12px; }
         .forward-text strong { color: var(--primary); font-weight: 800; }
 
-        .forward-actions {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
+        .forward-actions { display: flex; gap: 8px; margin-bottom: 12px; }
         .forward-view-btn, .forward-copy-btn {
             flex: 1;
             padding: 12px 10px;
@@ -312,9 +265,7 @@
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             gap: 6px;
             box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
@@ -334,9 +285,7 @@
         .forward-copy-btn.copied i { color: #fff; }
 
         .forward-confirm {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
+            display: flex; align-items: flex-start; gap: 8px;
             padding: 10px;
             background: var(--bg2);
             border-radius: 10px;
@@ -345,21 +294,14 @@
         }
         .forward-confirm:hover { background: var(--bg3); }
         .forward-confirm input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 18px; height: 18px;
             margin-top: 2px;
             flex-shrink: 0;
             accent-color: var(--primary);
             cursor: pointer;
         }
-        .forward-confirm-text {
-            font-size: 11.5px;
-            line-height: 1.7;
-            color: var(--text);
-            font-weight: 700;
-        }
+        .forward-confirm-text { font-size: 11.5px; line-height: 1.7; color: var(--text); font-weight: 700; }
 
-        /* ===== دکمه ثبت ===== */
         .submit-btn {
             width: 100%;
             padding: 14px;
@@ -372,9 +314,7 @@
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             gap: 8px;
             box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
             margin-top: 8px;
@@ -382,10 +322,8 @@
         .submit-btn:active { transform: scale(0.98); }
         .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* ===== لیست کانال‌های کاربر ===== */
         .channel-list-item {
-            display: flex;
-            align-items: center;
+            display: flex; align-items: center;
             gap: 12px;
             padding: 12px 14px;
             background: var(--bg2);
@@ -397,53 +335,34 @@
         }
         .channel-list-item:last-child { margin-bottom: 0; }
         .channel-list-item:hover { border-color: var(--primary); }
-        .channel-list-item.inactive {
-            opacity: 0.65;
-        }
-        .channel-list-item.inactive .channel-list-avatar {
-            filter: grayscale(1);
-        }
+        .channel-list-item.inactive { opacity: 0.65; }
+        .channel-list-item.inactive .channel-list-avatar { filter: grayscale(1); }
         .channel-list-avatar {
-            width: 42px;
-            height: 42px;
+            width: 42px; height: 42px;
             border-radius: 10px;
             background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 18px;
             flex-shrink: 0;
             overflow: hidden;
         }
         .channel-list-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .channel-list-info { flex: 1; min-width: 0; }
         .channel-list-name {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--dark);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            font-size: 13px; font-weight: 800; color: var(--dark);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            display: flex; align-items: center; gap: 6px;
         }
         .channel-list-username {
-            font-size: 10.5px;
-            color: var(--text-light);
-            direction: ltr;
-            text-align: right;
+            font-size: 10.5px; color: var(--text-light);
+            direction: ltr; text-align: right;
             margin-top: 2px;
         }
         .channel-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            display: inline-flex; align-items: center; gap: 4px;
             padding: 4px 10px;
             border-radius: 10px;
-            font-size: 10px;
-            font-weight: 800;
+            font-size: 10px; font-weight: 800;
             flex-shrink: 0;
         }
         .channel-status.pending { background: rgba(245, 158, 11, 0.15); color: #d97706; }
@@ -453,58 +372,38 @@
         .channel-status i { font-size: 11px; }
 
         .channel-inactive-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
+            display: inline-flex; align-items: center; gap: 3px;
             padding: 2px 6px;
             background: rgba(239, 68, 68, 0.15);
             color: var(--danger);
             border-radius: 6px;
-            font-size: 9px;
-            font-weight: 800;
+            font-size: 9px; font-weight: 800;
         }
         .channel-inactive-badge i { font-size: 10px; }
 
+        /* منوی سه‌نقطه - کوچیک‌تر شد */
         .channel-menu-btn {
-            width: 32px;
-            height: 32px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: transparent;
             border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             cursor: pointer;
             color: var(--text-light);
-            font-size: 18px;
+            font-size: 15px;
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
         .channel-menu-btn:hover { background: var(--bg3); color: var(--primary); }
         .channel-menu-btn:active { transform: scale(0.9); }
 
-        .channel-warning {
-            font-size: 10px;
-            line-height: 1.7;
-            color: var(--warning);
-            background: rgba(245, 158, 11, 0.08);
-            border: 1px solid rgba(245, 158, 11, 0.2);
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-top: 8px;
-            display: flex;
-            align-items: flex-start;
-            gap: 6px;
-        }
-        .channel-warning i { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
-
         .empty-state { text-align: center; padding: 30px 20px; color: var(--text-light); }
         .empty-state i { font-size: 40px; margin-bottom: 10px; display: block; color: var(--primary); opacity: 0.4; }
         .empty-state p { font-size: 12px; line-height: 1.7; }
 
         .mini-spinner {
-            width: 14px;
-            height: 14px;
+            width: 14px; height: 14px;
             border: 2px solid rgba(255,255,255,0.3);
             border-top-color: #fff;
             border-radius: 50%;
@@ -515,8 +414,7 @@
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .skeleton-line {
-            height: 10px;
-            border-radius: 6px;
+            height: 10px; border-radius: 6px;
             background: linear-gradient(90deg, var(--bg2) 0%, var(--bg3) 50%, var(--bg2) 100%);
             background-size: 200% 100%;
             animation: skeletonShimmer 1.5s ease-in-out infinite;
@@ -530,14 +428,14 @@
         .toast.warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3); }
         @keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* ===== منوی سه‌نقطه (dropdown) ===== */
+        /* منوی سه‌نقطه - کوچیک‌تر شد */
         .dropdown-menu {
             position: absolute;
             background: var(--card-bg);
             border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            min-width: 180px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            min-width: 165px;
             overflow: hidden;
             animation: dropIn 0.2s ease;
             direction: rtl;
@@ -545,16 +443,13 @@
         }
         @keyframes dropIn { from { opacity: 0; transform: translateY(-6px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 14px;
-            font-size: 12px;
+            display: flex; align-items: center; gap: 6px;
+            padding: 9px 12px;
+            font-size: 11px;
             font-weight: 700;
             color: var(--text);
             cursor: pointer;
-            background: none;
-            border: none;
+            background: none; border: none;
             font-family: var(--font);
             width: 100%;
             text-align: right;
@@ -562,7 +457,7 @@
         }
         .dropdown-item:hover { background: var(--bg2); }
         .dropdown-item:active { background: var(--bg3); }
-        .dropdown-item i { font-size: 15px; color: var(--text-light); }
+        .dropdown-item i { font-size: 13px; color: var(--text-light); }
         .dropdown-item.danger { color: var(--danger); }
         .dropdown-item.danger i { color: var(--danger); }
         .dropdown-item.danger:hover { background: rgba(239, 68, 68, 0.1); }
@@ -572,6 +467,20 @@
         .dropdown-item.success { color: var(--success); }
         .dropdown-item.success i { color: var(--success); }
         .dropdown-item.success:hover { background: rgba(16, 185, 129, 0.1); }
+
+        .dropdown-warning {
+            padding: 7px 10px;
+            font-size: 9px;
+            color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+            border-top: 1px solid var(--bg3);
+            border-bottom: 1px solid var(--bg3);
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        .dropdown-warning i { font-size: 11px; flex-shrink: 0; margin-top: 1px; }
     </style>
 </head>
 <body>
@@ -619,6 +528,12 @@
                     <div class="section-header-title">ثبت کانال جدید</div>
                     <div class="section-header-subtitle">اطلاعات کانالت رو وارد کن</div>
                 </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">لینک کانال توی ایتا <span class="required">*</span></label>
+                <input type="url" class="form-input" id="inputEitaaLink" placeholder="https://eitaa.com/my_channel" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="form-hint" id="eitaaLinkHint">لینک کانالت توی ایتا (مثلاً https://eitaa.com/my_channel). برای تأیید مالکیت استفاده می‌شه.</div>
             </div>
 
             <div class="form-group">
@@ -691,10 +606,11 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbznaqUmiueAFXffY0-s08yT3YIcP8O-xP4R_sbmlDXiOVwxb_UPaH6-lhqt0O0cNt6sCQ/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbxCgBaAeBhggQ4ec-ZyeT4UfIsQgsvEyi2FhKoeRG0K5OLGEqMDNfENkce3ZNBhgMngcg/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
             var FORWARD_MESSAGE_URL = 'https://eitaa.com/Amirmahdi_code/497';
             var USERNAME_REGEX = /^[a-zA-Z0-9_]{3,32}$/;
+            var EITAA_LINK_REGEX = /^https?:\/\/eitaa\.com\/([a-zA-Z0-9_]{3,32})\/?$/i;
 
             var topProgressFill = document.getElementById('topProgressFill');
             var toastContainer = document.getElementById('toastContainer');
@@ -703,9 +619,11 @@
             var limitSubtitle = document.getElementById('limitSubtitle');
             var limitCounter = document.getElementById('limitCounter');
             var formSection = document.getElementById('formSection');
+            var inputEitaaLink = document.getElementById('inputEitaaLink');
             var inputUsername = document.getElementById('inputUsername');
             var inputName = document.getElementById('inputName');
             var inputBio = document.getElementById('inputBio');
+            var eitaaLinkHint = document.getElementById('eitaaLinkHint');
             var usernameHint = document.getElementById('usernameHint');
             var nameHint = document.getElementById('nameHint');
             var bioHint = document.getElementById('bioHint');
@@ -719,7 +637,9 @@
             var initDataStr = '';
             var channelLimitData = { limit: 1, current: 0, available: 1, has_premium: false, has_supporter: false };
             var myChannels = [];
+            var eitaaLinkCheckTimer = null;
             var usernameCheckTimer = null;
+            var isEitaaLinkAvailable = false;
             var isUsernameAvailable = false;
             var activeDropdown = null;
 
@@ -772,6 +692,59 @@
                 } catch(e) {
                     return { ok: false, error: 'network' };
                 }
+            }
+
+            function checkEitaaLink(val) {
+                var trimmed = val.trim();
+                if (!trimmed) {
+                    inputEitaaLink.classList.remove('invalid', 'valid');
+                    eitaaLinkHint.classList.remove('error', 'success');
+                    eitaaLinkHint.textContent = 'لینک کانالت توی ایتا (مثلاً https://eitaa.com/my_channel). برای تأیید مالکیت استفاده می‌شه.';
+                    isEitaaLinkAvailable = false;
+                    updateSubmitBtnState();
+                    return;
+                }
+                if (!EITAA_LINK_REGEX.test(trimmed)) {
+                    inputEitaaLink.classList.add('invalid');
+                    inputEitaaLink.classList.remove('valid');
+                    eitaaLinkHint.classList.add('error');
+                    eitaaLinkHint.classList.remove('success');
+                    eitaaLinkHint.textContent = 'لینک نامعتبر. باید با https://eitaa.com/ شروع بشه و بعدش فقط حروف انگلیسی، عدد و _ (۳ تا ۳۲ کاراکتر)';
+                    isEitaaLinkAvailable = false;
+                    updateSubmitBtnState();
+                    return;
+                }
+                eitaaLinkHint.classList.remove('error', 'success');
+                eitaaLinkHint.textContent = 'در حال بررسی...';
+                if (eitaaLinkCheckTimer) clearTimeout(eitaaLinkCheckTimer);
+                eitaaLinkCheckTimer = setTimeout(async function() {
+                    var res = await apiCall('checkEitaaChannelAvailability', {
+                        eitaa_link: trimmed
+                    });
+                    if (res && res.ok && res.data) {
+                        if (res.data.available) {
+                            inputEitaaLink.classList.remove('invalid');
+                            inputEitaaLink.classList.add('valid');
+                            eitaaLinkHint.classList.remove('error');
+                            eitaaLinkHint.classList.add('success');
+                            eitaaLinkHint.textContent = '✓ این کانال ایتا هنوز توی توئیتا ثبت نشده. آزاده';
+                            isEitaaLinkAvailable = true;
+                        } else {
+                            inputEitaaLink.classList.add('invalid');
+                            inputEitaaLink.classList.remove('valid');
+                            eitaaLinkHint.classList.add('error');
+                            eitaaLinkHint.classList.remove('success');
+                            var reason = res.data.reason || '';
+                            if (reason === 'taken') eitaaLinkHint.textContent = '✗ این کانال ایتا قبلاً توی توئیتا ثبت شده';
+                            else eitaaLinkHint.textContent = '✗ این لینک در دسترس نیست';
+                            isEitaaLinkAvailable = false;
+                        }
+                    } else {
+                        eitaaLinkHint.textContent = 'خطا در بررسی';
+                        isEitaaLinkAvailable = false;
+                    }
+                    updateSubmitBtnState();
+                }, 500);
             }
 
             function checkUsername(val) {
@@ -829,11 +802,12 @@
             }
 
             function updateSubmitBtnState() {
+                var link = inputEitaaLink.value.trim();
                 var un = inputUsername.value.trim();
                 var nm = inputName.value.trim();
                 var confirmed = forwardConfirmCheckbox.checked;
                 var limitOk = channelLimitData.available > 0;
-                var allValid = un && nm.length >= 2 && isUsernameAvailable && confirmed && limitOk;
+                var allValid = link && un && nm.length >= 2 && isEitaaLinkAvailable && isUsernameAvailable && confirmed && limitOk;
                 submitBtn.disabled = !allValid;
             }
 
@@ -876,16 +850,19 @@
                     var isActive = ch.is_active !== false;
                     var name = ch.name || ch.username || ch.channel_id;
                     var username = ch.username || ch.channel_id;
+                    var eitaaUser = ch.eitaa_username || '';
                     var avatar = ch.image ? '<img src="' + escapeHtml(ch.image) + '" alt="">' : '<i class="bi bi-megaphone-fill"></i>';
 
                     var canManage = status === 'approved' || status === 'official';
                     var inactiveBadge = (!isActive && canManage) ? '<span class="channel-inactive-badge"><i class="bi bi-pause-circle-fill"></i> غیرفعال</span>' : '';
 
+                    var usernameLine = '@' + escapeHtml(username) + (eitaaUser ? ' · ایتا: @' + escapeHtml(eitaaUser) : '');
+
                     return '<div class="channel-list-item' + (!isActive ? ' inactive' : '') + '" data-channel-id="' + escapeHtml(ch.channel_id) + '">' +
                         '<div class="channel-list-avatar">' + avatar + '</div>' +
                         '<div class="channel-list-info">' +
                             '<div class="channel-list-name">' + escapeHtml(name) + inactiveBadge + '</div>' +
-                            '<div class="channel-list-username">@' + escapeHtml(username) + '</div>' +
+                            '<div class="channel-list-username">' + usernameLine + '</div>' +
                         '</div>' +
                         '<div class="channel-status ' + status + '">' +
                             '<i class="bi ' + statusIcon + '"></i>' +
@@ -918,13 +895,11 @@
                 menu.className = 'dropdown-menu';
 
                 var toggleItem = isActive
-                    ? '<button class="dropdown-item warning" data-action="toggle"><i class="bi bi-pause-circle"></i>غیرفعال کردن کانال</button>'
-                    : '<button class="dropdown-item success" data-action="toggle"><i class="bi bi-play-circle"></i>فعال کردن کانال</button>';
+                    ? '<button class="dropdown-item warning" data-action="toggle"><i class="bi bi-pause-circle"></i>غیرفعال کردن</button>'
+                    : '<button class="dropdown-item success" data-action="toggle"><i class="bi bi-play-circle"></i>فعال کردن</button>';
 
                 var warningHtml = isActive
-                    ? '<div style="padding: 8px 14px; font-size: 10px; color: var(--warning); background: rgba(245,158,11,0.08); border-top: 1px solid var(--bg3); border-bottom: 1px solid var(--bg3); line-height: 1.7;">' +
-                        '<i class="bi bi-exclamation-triangle-fill"></i> قبل از بارگذاری تبلیغات یا گذاشتن ناشناس توی کانال، حتماً غیرفعالش کن تا از تبلیغات ناخواسته جلوگیری بشه.' +
-                      '</div>'
+                    ? '<div class="dropdown-warning"><i class="bi bi-exclamation-triangle-fill"></i><span>قبل از تبلیغات یا گذاشتن ناشناس توی کانال، غیرفعالش کن تا از تبلیغات ناخواسته جلوگیری بشه.</span></div>'
                     : '';
 
                 menu.innerHTML =
@@ -935,7 +910,7 @@
                 document.body.appendChild(menu);
                 activeDropdown = menu;
 
-                var menuWidth = 200;
+                var menuWidth = 175;
                 var top = rect.bottom + window.scrollY + 4;
                 var left = rect.left + window.scrollX;
                 if (left + menuWidth > window.innerWidth - 10) left = window.innerWidth - menuWidth - 10;
@@ -1008,7 +983,7 @@
                 updateSubmitBtnState();
             }
 
-            /* ===== رویدادها ===== */
+            inputEitaaLink.addEventListener('input', function() { checkEitaaLink(inputEitaaLink.value); });
             inputUsername.addEventListener('input', function() { checkUsername(inputUsername.value); });
             inputName.addEventListener('input', function() {
                 var val = inputName.value.trim();
@@ -1045,47 +1020,38 @@
             copyMessageBtn.addEventListener('click', function() {
                 hapticImpact('light');
                 var url = FORWARD_MESSAGE_URL;
-                var doCopy = function() {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(url).then(function() {
-                            copyMessageBtn.classList.add('copied');
-                            copyMessageBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>کپی شد!</span>';
-                            setTimeout(function() {
-                                copyMessageBtn.classList.remove('copied');
-                                copyMessageBtn.innerHTML = '<i class="bi bi-clipboard"></i><span>کپی لینک</span>';
-                            }, 2000);
-                        }).catch(function() { fallbackCopy(url); });
-                    } else { fallbackCopy(url); }
+                var markCopied = function() {
+                    copyMessageBtn.classList.add('copied');
+                    copyMessageBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>کپی شد!</span>';
+                    setTimeout(function() {
+                        copyMessageBtn.classList.remove('copied');
+                        copyMessageBtn.innerHTML = '<i class="bi bi-clipboard"></i><span>کپی لینک</span>';
+                    }, 2000);
                 };
-                var fallbackCopy = function(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(markCopied).catch(function() { fallbackCopy(url); });
+                } else { fallbackCopy(url); }
+                function fallbackCopy(text) {
                     var ta = document.createElement('textarea');
                     ta.value = text;
                     ta.style.position = 'fixed';
                     ta.style.left = '-9999px';
                     document.body.appendChild(ta);
                     ta.select();
-                    try {
-                        document.execCommand('copy');
-                        copyMessageBtn.classList.add('copied');
-                        copyMessageBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>کپی شد!</span>';
-                        setTimeout(function() {
-                            copyMessageBtn.classList.remove('copied');
-                            copyMessageBtn.innerHTML = '<i class="bi bi-clipboard"></i><span>کپی لینک</span>';
-                        }, 2000);
-                    } catch (e) {
-                        showToast('خطا در کپی');
-                    }
+                    try { document.execCommand('copy'); markCopied(); }
+                    catch (e) { showToast('خطا در کپی'); }
                     document.body.removeChild(ta);
-                };
-                doCopy();
+                }
             });
 
             submitBtn.addEventListener('click', async function() {
                 if (submitBtn.disabled) return;
+                var link = inputEitaaLink.value.trim();
                 var un = inputUsername.value.trim();
                 var nm = inputName.value.trim();
                 var bio = inputBio.value.trim();
 
+                if (!isEitaaLinkAvailable) { showToast('لینک کانال ایتا در دسترس نیست'); return; }
                 if (!isUsernameAvailable) { showToast('آیدی نمایشی در دسترس نیست'); return; }
                 if (!forwardConfirmCheckbox.checked) { showToast('تأیید فوروارد پیام الزامیه'); return; }
                 if (channelLimitData.available <= 0) { showToast('به حد مجاز کانال رسیدی'); return; }
@@ -1095,6 +1061,7 @@
                 showProgress();
 
                 var res = await apiCall('requestChannel', {
+                    eitaa_link: link,
                     username: un,
                     name: nm,
                     bio: bio
@@ -1107,13 +1074,18 @@
                 if (res && res.ok) {
                     hapticNotify('success');
                     showToast('درخواست کانال با موفقیت ثبت شد!', 'success');
+                    inputEitaaLink.value = '';
                     inputUsername.value = '';
                     inputName.value = '';
                     inputBio.value = '';
                     forwardConfirmCheckbox.checked = false;
+                    inputEitaaLink.classList.remove('valid', 'invalid');
                     inputUsername.classList.remove('valid', 'invalid');
                     inputName.classList.remove('valid', 'invalid');
+                    isEitaaLinkAvailable = false;
                     isUsernameAvailable = false;
+                    eitaaLinkHint.textContent = 'لینک کانالت توی ایتا (مثلاً https://eitaa.com/my_channel). برای تأیید مالکیت استفاده می‌شه.';
+                    eitaaLinkHint.className = 'form-hint';
                     usernameHint.textContent = 'آیدی‌ای که توی توئیتا نمایش داده می‌شه. می‌تونه با آیدی ایتا فرق داشته باشه. فقط حروف انگلیسی، عدد و _';
                     usernameHint.className = 'form-hint';
                     nameHint.textContent = 'اسمی که توی توئیتا نمایش داده می‌شه (۲ تا ۱۰۰ کاراکتر)';
@@ -1127,6 +1099,9 @@
                     else if (res && res.error === 'invalid_username') errorMsg = 'آیدی نامعتبره';
                     else if (res && res.error === 'invalid_name') errorMsg = 'نام کانال نامعتبره';
                     else if (res && res.error === 'invalid_bio') errorMsg = 'بیوگرافی نامعتبره';
+                    else if (res && res.error === 'invalid_eitaa_link') errorMsg = 'لینک کانال ایتا نامعتبره';
+                    else if (res && res.error === 'missing_eitaa_link') errorMsg = 'لینک کانال ایتا رو وارد کن';
+                    else if (res && res.error === 'eitaa_channel_already_registered') errorMsg = 'این کانال ایتا قبلاً توی توئیتا ثبت شده';
                     else if (res && res.error === 'username_taken_by_channel') errorMsg = 'این آیدی توسط کانال دیگه استفاده شده';
                     else if (res && res.error === 'username_taken_by_user') errorMsg = 'این آیدی توسط کاربر دیگه استفاده شده';
                     showToast(errorMsg);
