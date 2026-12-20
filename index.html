@@ -33,6 +33,7 @@
             --border: 1px solid rgba(0, 0, 0, 0.08);
             --success: #10b981;
             --danger: #ef4444;
+            --warning: #f59e0b;
             --font: 'Kamva', Tahoma, sans-serif;
         }
 
@@ -75,11 +76,8 @@
             z-index: 99;
             pointer-events: none;
         }
-        [data-theme="dark"] body::before {
-            background: rgba(15, 23, 42, 0.85);
-        }
+        [data-theme="dark"] body::before { background: rgba(15, 23, 42, 0.85); }
 
-        /* ===== BACKGROUND BUBBLES ===== */
         .bg-animation {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -87,27 +85,19 @@
             overflow: hidden;
             background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
         }
-        [data-theme="dark"] .bg-animation {
-            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
-        }
+        [data-theme="dark"] .bg-animation { background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%); }
         .bg-bubble {
             position: absolute;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.06) 55%, rgba(249, 115, 22, 0.01) 100%);
-            box-shadow:
-                inset 8px 8px 20px rgba(255, 255, 255, 0.55),
-                inset -8px -8px 24px rgba(249, 115, 22, 0.15),
-                0 12px 28px rgba(249, 115, 22, 0.08);
+            box-shadow: inset 8px 8px 20px rgba(255, 255, 255, 0.55), inset -8px -8px 24px rgba(249, 115, 22, 0.15), 0 12px 28px rgba(249, 115, 22, 0.08);
             animation: bubbleFloat linear infinite;
             will-change: transform;
             pointer-events: none;
         }
         [data-theme="dark"] .bg-bubble {
             background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.22), rgba(249, 115, 22, 0.08) 55%, rgba(249, 115, 22, 0.01) 100%);
-            box-shadow:
-                inset 8px 8px 20px rgba(255, 255, 255, 0.08),
-                inset -8px -8px 24px rgba(249, 115, 22, 0.18),
-                0 12px 28px rgba(0, 0, 0, 0.25);
+            box-shadow: inset 8px 8px 20px rgba(255, 255, 255, 0.08), inset -8px -8px 24px rgba(249, 115, 22, 0.18), 0 12px 28px rgba(0, 0, 0, 0.25);
         }
         @keyframes bubbleFloat {
             0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -125,32 +115,16 @@
         .bg-bubble.b7 { width: 200px; height: 200px; top: 90%; left: 40%; animation-duration: 28s; animation-delay: -14s; }
 
         .header {
-            position: sticky;
-            top: 52px;
-            z-index: 100;
+            position: sticky; top: 52px; z-index: 100;
             background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             padding: 8px 60px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
         }
-        [data-theme="dark"] .header {
-            background: rgba(15, 23, 42, 0.85);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .header-inner {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            animation: logoFadeIn 0.6s ease;
-        }
-        @keyframes logoFadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        [data-theme="dark"] .header { background: rgba(15, 23, 42, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .header-inner { display: flex; align-items: center; gap: 10px; animation: logoFadeIn 0.6s ease; }
+        @keyframes logoFadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
         .header-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; transition: transform 0.3s ease; }
         .header-logo:hover { transform: rotate(-10deg) scale(1.05); }
         .header-typo { height: 26px; object-fit: contain; }
@@ -177,18 +151,19 @@
             margin: auto;
         }
 
-        /* ===== انیمیشن دست‌ساز بالای متن لودینگ ===== */
+        /* ===== انیمیشن باحال شکلک + پرنده ===== */
         .loading-figure {
             position: relative;
-            width: 80px;
-            height: 80px;
+            width: 120px;
+            height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+
         .loading-dots {
             position: absolute;
-            top: -22px;
+            top: -15px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -209,75 +184,232 @@
             0%, 80%, 100% { transform: translateY(0) scale(1); }
             40% { transform: translateY(-12px) scale(1.15); }
         }
+
+        /* شکلک خندان */
         .loading-face {
             position: relative;
-            width: 56px;
-            height: 56px;
+            width: 76px;
+            height: 76px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.45), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
             animation: faceBob 1.6s ease-in-out infinite;
+            transition: all 0.3s ease;
         }
         @keyframes faceBob {
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-4px) rotate(3deg); }
         }
-        .loading-face::before {
-            content: '';
+
+        .loading-face .eye {
             position: absolute;
-            top: 20px;
-            left: 13px;
-            width: 8px;
-            height: 8px;
+            top: 26px;
+            width: 10px;
+            height: 10px;
             background: #fff;
             border-radius: 50%;
-            animation: eyeBlink 2.4s ease-in-out infinite;
+            transition: all 0.2s ease;
+            animation: eyeBlink 3s ease-in-out infinite;
         }
-        .loading-face::after {
-            content: '';
-            position: absolute;
-            top: 20px;
-            right: 13px;
-            width: 8px;
-            height: 8px;
-            background: #fff;
-            border-radius: 50%;
-            animation: eyeBlink 2.4s ease-in-out infinite;
-        }
+        .loading-face .eye.left { left: 16px; }
+        .loading-face .eye.right { right: 16px; }
         @keyframes eyeBlink {
-            0%, 45%, 55%, 100% { transform: scaleY(1); }
+            0%, 40%, 60%, 100% { transform: scaleY(1); }
             50% { transform: scaleY(0.1); }
         }
+
         .loading-face .mouth {
             position: absolute;
-            bottom: 15px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
-            width: 18px;
-            height: 9px;
-            border-bottom: 3px solid #fff;
-            border-left: 3px solid transparent;
-            border-right: 3px solid transparent;
+            width: 24px;
+            height: 12px;
+            border-bottom: 4px solid #fff;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
             border-radius: 0 0 50% 50%;
             animation: mouthOpen 1.6s ease-in-out infinite;
         }
         @keyframes mouthOpen {
-            0%, 100% { height: 9px; }
-            50% { height: 4px; }
+            0%, 100% { height: 12px; }
+            50% { height: 5px; }
         }
+
         .loading-face .cheek {
             position: absolute;
-            top: 30px;
-            width: 7px;
-            height: 7px;
+            top: 38px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.5);
         }
-        .loading-face .cheek.left { left: 7px; }
-        .loading-face .cheek.right { right: 7px; }
+        .loading-face .cheek.left { left: 9px; }
+        .loading-face .cheek.right { right: 9px; }
 
-        .loading-text { font-size: 15px; font-weight: 700; color: var(--text); }
-        .loading-subtext { font-size: 12px; color: var(--text-light); }
+        /* شکلک خوشحال (موفق) */
+        .loading-face.happy {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+            animation: faceHappy 0.6s ease;
+        }
+        @keyframes faceHappy {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(1.15) rotate(-5deg); }
+            60% { transform: scale(1.05) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .loading-face.happy .eye {
+            background: #fff;
+            animation: eyeStar 0.8s ease infinite;
+        }
+        @keyframes eyeStar {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(10deg); }
+        }
+        .loading-face.happy .mouth {
+            border-bottom: 5px solid #fff;
+            width: 30px;
+            height: 15px;
+            animation: mouthBig 0.8s ease;
+        }
+        @keyframes mouthBig {
+            0%, 100% { height: 15px; }
+            50% { height: 8px; }
+        }
+
+        /* شکلک ناراحت (خطا) */
+        .loading-face.sad {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.5), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+            animation: faceSad 0.6s ease;
+        }
+        @keyframes faceSad {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(0.9) rotate(8deg); }
+            60% { transform: scale(0.95) rotate(-8deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .loading-face.sad .eye {
+            background: #fff;
+            top: 28px;
+            animation: eyeSad 2s ease-in-out infinite;
+        }
+        @keyframes eyeSad {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.4) translateY(-2px); }
+        }
+        .loading-face.sad .mouth {
+            border-bottom: none;
+            border-top: 4px solid #fff;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-radius: 50% 50% 0 0;
+            bottom: 14px;
+            width: 24px;
+            height: 12px;
+            animation: mouthSad 1.5s ease-in-out infinite;
+        }
+        @keyframes mouthSad {
+            0%, 100% { height: 12px; }
+            50% { height: 8px; }
+        }
+        .loading-face.sad .cheek {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* شکلک چشمک‌زن (نگاه به این‌ور و اون‌ور) */
+        .loading-face .eye.left {
+            animation: eyeBlink 3s ease-in-out infinite, eyeLookLeft 4s ease-in-out infinite;
+        }
+        .loading-face .eye.right {
+            animation: eyeBlink 3s ease-in-out infinite, eyeLookRight 4s ease-in-out infinite;
+        }
+        @keyframes eyeLookLeft {
+            0%, 30%, 100% { transform: translateX(0) scaleY(1); }
+            35%, 45% { transform: translateX(-4px) scaleY(1); }
+            50%, 60% { transform: translateX(0) scaleY(1); }
+            65%, 75% { transform: translateX(3px) scaleY(1); }
+            80%, 90% { transform: translateX(0) scaleY(1); }
+        }
+        @keyframes eyeLookRight {
+            0%, 30%, 100% { transform: translateX(0) scaleY(1); }
+            35%, 45% { transform: translateX(-4px) scaleY(1); }
+            50%, 60% { transform: translateX(0) scaleY(1); }
+            65%, 75% { transform: translateX(3px) scaleY(1); }
+            80%, 90% { transform: translateX(0) scaleY(1); }
+        }
+
+        /* پرنده (نشان توئیتر) - موقع انتظار */
+        .loading-bird {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            display: none;
+            animation: birdSpin 2.4s ease-in-out infinite;
+        }
+        .loading-bird.visible {
+            display: block;
+        }
+        @keyframes birdSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            25% { transform: translate(-50%, -50%) rotate(90deg) scale(1.08); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1); }
+            75% { transform: translate(-50%, -50%) rotate(270deg) scale(1.08); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+        .bird-body {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            top: 14px;
+            left: 15px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+        .bird-wing {
+            position: absolute;
+            width: 24px;
+            height: 12px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50% 50% 50% 50%;
+            top: 16px;
+            left: 22px;
+            transform-origin: 100% 50%;
+            animation: wingFlap 0.5s ease-in-out infinite;
+            box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+        }
+        .bird-wing.left { left: 22px; transform-origin: 100% 50%; }
+        .bird-wing.right { left: 22px; transform-origin: 100% 50%; animation-direction: reverse; }
+        @keyframes wingFlap {
+            0%, 100% { transform: rotate(-30deg) scaleY(1); }
+            50% { transform: rotate(30deg) scaleY(0.7); }
+        }
+        .bird-beak {
+            position: absolute;
+            top: 30px;
+            left: 42px;
+            width: 0; height: 0;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            border-right: 7px solid var(--primary-dark);
+        }
+        .bird-eye {
+            position: absolute;
+            top: 22px;
+            left: 38px;
+            width: 5px; height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .loading-text { font-size: 15px; font-weight: 700; color: var(--text); transition: all 0.3s ease; }
+        .loading-subtext { font-size: 12px; color: var(--text-light); transition: all 0.3s ease; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -293,10 +425,10 @@
         }
         .register-state.show { display: flex; }
 
-        .register-title { 
-            font-size: 24px; 
-            font-weight: 800; 
-            color: var(--dark); 
+        .register-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
             margin-bottom: 4px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             -webkit-background-clip: text;
@@ -305,18 +437,8 @@
         }
         .register-subtitle { font-size: 13px; color: var(--text-light); margin-bottom: 8px; }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            text-align: right;
-        }
-        .form-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text);
-            padding-right: 4px;
-        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+        .form-label { font-size: 12px; font-weight: 700; color: var(--text); padding-right: 4px; }
         .form-input {
             font-family: var(--font);
             font-size: 14px;
@@ -333,37 +455,18 @@
         .form-input::placeholder { color: var(--text-light); font-size: 12px; }
         .form-input.invalid { border-color: var(--danger); }
         .form-input.valid { border-color: var(--success); }
-        .form-hint {
-            font-size: 10.5px;
-            color: var(--text-light);
-            padding-right: 4px;
-            line-height: 1.7;
-        }
+        .form-hint { font-size: 10.5px; color: var(--text-light); padding-right: 4px; line-height: 1.7; }
         .form-hint.error { color: var(--danger); }
         .form-hint.success { color: var(--success); }
 
         .username-input-wrap { position: relative; }
-        .username-prefix {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-light);
-            font-size: 14px;
-            pointer-events: none;
-        }
-        .username-input-wrap .form-input {
-            padding-right: 32px;
-            direction: ltr;
-            text-align: left;
-        }
+        .username-prefix { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 14px; pointer-events: none; }
+        .username-input-wrap .form-input { padding-right: 32px; direction: ltr; text-align: left; }
 
         .input-with-btn { display: flex; gap: 8px; }
         .input-with-btn .form-input { flex: 1; }
         .upload-btn {
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            display: flex; align-items: center; gap: 4px;
             padding: 0 14px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
@@ -381,108 +484,23 @@
         .upload-btn i { font-size: 14px; }
 
         .suggest-follow-section { margin-top: 8px; text-align: right; }
-        .suggest-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 8px;
-            padding-right: 4px;
-        }
-        .suggest-scroll {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 4px 2px 10px;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
+        .suggest-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; padding-right: 4px; }
+        .suggest-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
         .suggest-scroll::-webkit-scrollbar { height: 4px; }
         .suggest-scroll::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
-        .suggest-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 8px;
-            min-width: 90px;
-            max-width: 90px;
-            background: var(--card-bg);
-            border: 1.5px solid var(--bg3);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            flex-shrink: 0;
-            position: relative;
-        }
+        .suggest-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; min-width: 90px; max-width: 90px; background: var(--card-bg); border: 1.5px solid var(--bg3); border-radius: 12px; cursor: pointer; transition: all 0.25s ease; flex-shrink: 0; position: relative; }
         .suggest-item:hover { border-color: var(--primary); transform: translateY(-2px); }
-        .suggest-item.selected {
-            border-color: var(--primary);
-            background: rgba(249, 115, 22, 0.05);
-            transform: translateY(-2px);
-        }
-        .suggest-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--bg3), var(--primary-light));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: var(--text-light);
-            flex-shrink: 0;
-            overflow: hidden;
-        }
+        .suggest-item.selected { border-color: var(--primary); background: rgba(249, 115, 22, 0.05); transform: translateY(-2px); }
+        .suggest-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--bg3), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text-light); flex-shrink: 0; overflow: hidden; }
         .suggest-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .suggest-info { text-align: center; width: 100%; }
-        .suggest-name {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--dark);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-        }
+        .suggest-name { font-size: 11px; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: center; gap: 2px; }
         .suggest-name .blue-tick { width: 11px; height: 11px; object-fit: contain; }
-        .suggest-username {
-            font-size: 9.5px;
-            color: var(--text-light);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            direction: ltr;
-        }
-        .suggest-check {
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 2px solid var(--bg3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-            color: transparent;
-            background: var(--card-bg);
-        }
+        .suggest-username { font-size: 9.5px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+        .suggest-check { position: absolute; top: 6px; left: 6px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bg3); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; color: transparent; background: var(--card-bg); }
         .suggest-check i { font-size: 10px; }
-        .suggest-item.selected .suggest-check {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #fff;
-            animation: checkPop 0.3s ease;
-        }
-        @keyframes checkPop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-            100% { transform: scale(1); }
-        }
+        .suggest-item.selected .suggest-check { background: var(--primary); border-color: var(--primary); color: #fff; animation: checkPop 0.3s ease; }
+        @keyframes checkPop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
 
         .footer {
             position: fixed;
@@ -501,36 +519,14 @@
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
         }
-        [data-theme="dark"] .footer {
-            background: rgba(30, 41, 59, 0.75);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-        }
+        [data-theme="dark"] .footer { background: rgba(30, 41, 59, 0.75); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3); }
 
         .footer-loading { display: flex; flex-direction: column; gap: 8px; }
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 700;
-        }
+        .progress-info { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
         .progress-label { color: var(--text); }
         .progress-percent { color: var(--primary); direction: ltr; }
-        .progress-track {
-            width: 100%;
-            height: 6px;
-            background: var(--bg3);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light));
-            border-radius: 10px;
-            transition: width 0.5s ease;
-            box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
-        }
+        .progress-track { width: 100%; height: 6px; background: var(--bg3); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 10px; transition: width 0.5s ease; box-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
 
         .footer-register { display: none; }
         .footer-register.show { display: block; }
@@ -548,45 +544,15 @@
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             gap: 8px;
         }
         .submit-btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3); }
         .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .toast-container {
-            position: fixed;
-            top: 100px;
-            left: 5%;
-            right: 5%;
-            max-width: 400px;
-            margin: 0 auto;
-            z-index: 3000;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            pointer-events: none;
-        }
-        .toast {
-            background: var(--danger);
-            color: #fff;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            pointer-events: auto;
-            animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(-20px) scale(0.9); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        .toast-container { position: fixed; top: 100px; left: 5%; right: 5%; max-width: 400px; margin: 0 auto; z-index: 3000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .toast { background: var(--danger); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3); display: flex; align-items: center; gap: 8px; pointer-events: auto; animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
         .error-state {
             display: none;
@@ -598,8 +564,8 @@
             width: 100%;
         }
         .error-state.show { display: flex; }
-        .error-icon { 
-            font-size: 48px; 
+        .error-icon {
+            font-size: 48px;
             color: var(--danger);
             animation: shakeIcon 0.5s ease;
         }
@@ -609,12 +575,7 @@
             40%, 80% { transform: translateX(5px); }
         }
         .error-title { font-size: 18px; font-weight: 800; color: var(--dark); }
-        .error-desc { 
-            font-size: 12px; 
-            color: var(--text-light); 
-            line-height: 1.8;
-            word-break: break-word;
-        }
+        .error-desc { font-size: 12px; color: var(--text-light); line-height: 1.8; word-break: break-word; }
         .error-details {
             margin-top: 16px;
             width: 100%;
@@ -683,14 +644,23 @@
                     <span></span>
                     <span></span>
                 </div>
-                <div class="loading-face">
+                <div class="loading-face" id="loadingFace">
                     <span class="cheek left"></span>
                     <span class="cheek right"></span>
                     <span class="mouth"></span>
+                    <span class="eye left"></span>
+                    <span class="eye right"></span>
+                </div>
+                <div class="loading-bird" id="loadingBird">
+                    <div class="bird-body"></div>
+                    <div class="bird-wing left"></div>
+                    <div class="bird-wing right"></div>
+                    <div class="bird-beak"></div>
+                    <div class="bird-eye"></div>
                 </div>
             </div>
-            <div class="loading-text">در حال آماده‌سازی...</div>
-            <div class="loading-subtext">لطفاً چند لحظه صبر کنید</div>
+            <div class="loading-text" id="loadingText">در حال آماده‌سازی...</div>
+            <div class="loading-subtext" id="loadingSubtext">لطفاً چند لحظه صبر کنید</div>
         </div>
 
         <div class="register-state" id="registerState">
@@ -759,13 +729,17 @@
         (function() {
             'use strict';
 
-            var API_URL = 'https://script.google.com/macros/s/AKfycbye_ktBM5UD9CMwZL9Jsen87HE3DQBMO96kgIcdBE_LUUmozkkAHhk_046ivvISucEGOQ/exec';
+            var API_URL = 'https://script.google.com/macros/s/AKfycbwRcGcpvMWUq-Tj0l-1H8kPyYnxkyIKZWzyicQ2MM8oFWd_rcmuGtWoFSuyp5wZ30Y1HA/exec';
             var webApp = window.Eitaa && window.Eitaa.WebApp;
 
             var IMGURL_REGEX = /^https:\/\/cdn\.imgurl\.ir\/[A-Za-z0-9_\-\.\/]+\.(png|jpg|jpeg|webp)$/i;
             var USERNAME_REGEX = /^[a-zA-Z0-9_]{3,30}$/;
 
             var loadingState = document.getElementById('loadingState');
+            var loadingFace = document.getElementById('loadingFace');
+            var loadingBird = document.getElementById('loadingBird');
+            var loadingText = document.getElementById('loadingText');
+            var loadingSubtext = document.getElementById('loadingSubtext');
             var registerState = document.getElementById('registerState');
             var errorState = document.getElementById('errorState');
             var footerLoading = document.getElementById('footerLoading');
@@ -792,7 +766,6 @@
             var startAppParam = '';
             var lastErrorDetails = '';
 
-            // ===== لاگ همه‌جا =====
             function debugLog(label, data) {
                 try {
                     console.log('[توئیتا] ' + label, data);
@@ -809,8 +782,34 @@
                 if (label) progressLabel.textContent = label;
             }
 
-            function showError(title, desc, details) {
+            function setFaceState(state) {
+                if (!loadingFace || !loadingBird) return;
+                loadingFace.classList.remove('happy', 'sad');
+                if (state === 'loading') {
+                    loadingFace.style.display = '';
+                    loadingBird.classList.remove('visible');
+                    loadingFace.classList.remove('happy', 'sad');
+                } else if (state === 'bird') {
+                    loadingFace.style.display = 'none';
+                    loadingBird.classList.add('visible');
+                } else if (state === 'happy') {
+                    loadingFace.style.display = '';
+                    loadingBird.classList.remove('visible');
+                    loadingFace.classList.add('happy');
+                } else if (state === 'sad') {
+                    loadingFace.style.display = '';
+                    loadingBird.classList.remove('visible');
+                    loadingFace.classList.add('sad');
+                }
+            }
+
+            function showError(title, desc, details, useSadFace) {
                 debugLog('SHOW_ERROR', { title: title, desc: desc, details: details || '(none)' });
+                if (useSadFace !== false) {
+                    setFaceState('sad');
+                    loadingText.textContent = title;
+                    loadingSubtext.textContent = desc;
+                }
                 loadingState.style.display = 'none';
                 registerState.classList.remove('show');
                 errorState.classList.add('show');
@@ -917,35 +916,24 @@
                 });
             }
 
-            // ===== apiCall بهبود یافته: خودکار eitaa_id و current_eitaa_id اضافه می‌کنه (مثل داشبورد) =====
             async function apiCall(action, params) {
-                var startTime = Date.now();
+                if (!currentUser || !currentUser.id) {
+                    console.warn('[توئیتا] apiCall: currentUser موجود نیست', { action: action });
+                    return { ok: false, error: 'no_user' };
+                }
                 try {
                     var p = Object.assign({}, params || {});
-                    if (currentUser && currentUser.id && !p.eitaa_id) p.eitaa_id = String(currentUser.id);
-                    if (currentUser && currentUser.id && !p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
-                    var payload = { action: action, params: p };
-                    debugLog('API CALL: ' + action, payload);
+                    if (!p.eitaa_id) p.eitaa_id = String(currentUser.id);
+                    if (!p.current_eitaa_id) p.current_eitaa_id = String(currentUser.id);
+                    var payload = { action: action, params: p, initData: initDataStr || '' };
                     var r = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
-                    var rawText = await r.text();
-                    var elapsed = Date.now() - startTime;
-                    debugLog('API RESPONSE: ' + action, { httpStatus: r.status, elapsed: elapsed + 'ms', rawLength: rawText.length, rawPreview: rawText.slice(0, 500) });
-
-                    var parsed;
-                    try {
-                        parsed = JSON.parse(rawText);
-                    } catch(parseErr) {
-                        debugLog('API PARSE ERROR: ' + action, { error: parseErr.message, raw: rawText.slice(0, 1000) });
-                        return { ok: false, error: 'not_json', raw: rawText.slice(0, 500), httpStatus: r.status };
-                    }
-                    return parsed;
+                    return await r.json();
                 } catch(e) {
-                    debugLog('API FETCH ERROR: ' + action, { error: e.message, name: e.name });
-                    return { ok: false, error: 'network', message: e.message };
+                    return { ok: false, error: 'network' };
                 }
             }
 
@@ -1028,30 +1016,15 @@
 
             submitBtn.addEventListener('click', async function() {
                 var name = inputName.value.trim();
-                if (!name) {
-                    showToast('لطفاً نام نمایشی خود را وارد کنید');
-                    return;
-                }
+                if (!name) { showToast('لطفاً نام نمایشی خود را وارد کنید'); return; }
 
                 var uname = inputUsername.value.trim();
-                if (!uname) {
-                    showToast('لطفاً نام کاربری خود را وارد کنید');
-                    return;
-                }
-                if (!isValidUsername(uname)) {
-                    showToast('نام کاربری نامعتبر است');
-                    return;
-                }
-                if (!isUsernameAvailable) {
-                    showToast('نام کاربری در دسترس نیست یا هنوز بررسی نشده');
-                    return;
-                }
+                if (!uname) { showToast('لطفاً نام کاربری خود را وارد کنید'); return; }
+                if (!isValidUsername(uname)) { showToast('نام کاربری نامعتبر است'); return; }
+                if (!isUsernameAvailable) { showToast('نام کاربری در دسترس نیست یا هنوز بررسی نشده'); return; }
 
                 var profileUrl = inputProfile.value.trim();
-                if (profileUrl && !isValidProfileUrl(profileUrl)) {
-                    showToast('لینک تصویر پروفایل نامعتبر است');
-                    return;
-                }
+                if (profileUrl && !isValidProfileUrl(profileUrl)) { showToast('لینک تصویر پروفایل نامعتبر است'); return; }
 
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span class="mini-spinner"></span><span>در حال ثبت‌نام...</span>';
@@ -1064,7 +1037,6 @@
                 });
 
                 if (!updateResult || !updateResult.ok) {
-                    debugLog('SUBMIT FAILED', updateResult);
                     showToast('خطا در ثبت‌نام. دوباره تلاش کنید.');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'ثبت‌نام و ورود به توئیتا';
@@ -1079,37 +1051,19 @@
                 }
 
                 setProgress(100, 'در حال ورود...');
-                setTimeout(function() {
-                    goToDashboard();
-                }, 500);
+                setTimeout(function() { goToDashboard(); }, 500);
             });
 
             async function init() {
-                debugLog('INIT START', { timestamp: new Date().toISOString() });
-
-                debugLog('WEBAPP CHECK', {
-                    hasEitaa: !!window.Eitaa,
-                    hasWebApp: !!(window.Eitaa && window.Eitaa.WebApp),
-                    webAppType: typeof webApp,
-                    initDataExists: !!(webApp && webApp.initData),
-                    initDataLength: (webApp && webApp.initData && webApp.initData.length) || 0,
-                    initDataUnsafeExists: !!(webApp && webApp.initDataUnsafe),
-                    userExists: !!(webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user),
-                    colorScheme: webApp && webApp.colorScheme
-                });
-
                 if (webApp) {
                     try {
                         webApp.ready();
                         webApp.expand();
                         if (webApp.requestFullscreen) webApp.requestFullscreen();
                         if (webApp.BackButton && webApp.BackButton.hide) webApp.BackButton.hide();
-                    } catch(e) {
-                        debugLog('WEBAPP READY ERROR', e.message);
-                    }
+                    } catch(e) {}
                 }
 
-                // تم از ایتا
                 var theme = 'light';
                 if (webApp && webApp.colorScheme) theme = webApp.colorScheme;
                 else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
@@ -1128,23 +1082,15 @@
                 setProgress(10, 'در حال دریافت اطلاعات از ایتا...');
 
                 currentUser = webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user
-                    ? webApp.initDataUnsafe.user
-                    : null;
-
-                debugLog('CURRENT USER', currentUser);
+                    ? webApp.initDataUnsafe.user : null;
 
                 if (!currentUser || !currentUser.id) {
-                    showError(
-                        'ورود از ایتا',
-                        'لطفاً این برنامک را از داخل ایتا باز کنید. اگر از داخل ایتا باز کردید و این پیام رو می‌بینید، یعنی WebApp ایتا لود نشده.',
-                        'currentUser: ' + JSON.stringify(currentUser) + '\n' +
-                        'hasEitaa: ' + !!window.Eitaa + '\n' +
-                        'hasWebApp: ' + !!(window.Eitaa && window.Eitaa.WebApp) + '\n' +
-                        'webApp: ' + (typeof webApp) + '\n' +
-                        'initData length: ' + ((webApp && webApp.initData && webApp.initData.length) || 0)
-                    );
+                    showError('ورود از ایتا', 'لطفاً این برنامک را از داخل ایتا باز کنید');
                     return;
                 }
+
+                setFaceState('bird');
+                loadingText.textContent = 'در حال بررسی وضعیت حساب...';
 
                 setProgress(40, 'در حال بررسی وضعیت حساب...');
 
@@ -1158,26 +1104,35 @@
                     }
                 });
 
-                debugLog('CHECK_RESULT', checkResult);
-
                 if (!checkResult || !checkResult.ok) {
-                    showError(
-                        'خطا در احراز هویت',
-                        'مشکلی در تأیید هویت پیش آمد. لطفاً دوباره تلاش کنید.',
-                        'checkResult: ' + JSON.stringify(checkResult, null, 2) + '\n' +
-                        'currentUser.id: ' + currentUser.id + '\n' +
-                        'currentUser: ' + JSON.stringify(currentUser)
-                    );
+                    showError('خطا در احراز هویت', 'مشکلی در تأیید هویت پیش آمد. لطفاً دوباره تلاش کنید.');
                     return;
+                }
+
+                var statusCheckRes = await apiCall('getUserProfile', { eitaa_id: String(currentUser.id) });
+                if (statusCheckRes && statusCheckRes.ok && statusCheckRes.data) {
+                    if (String(statusCheckRes.data.status || '').trim() === 'banned') {
+                        showError(
+                            'حساب کاربری مسدود شده',
+                            'حساب کاربری شما اجازه ورود به توئیتا را ندارد. برای پیگیری با پشتیبانی تماس بگیرید.',
+                            'status: banned\ncurrentUser.id: ' + currentUser.id
+                        );
+                        return;
+                    }
                 }
 
                 if (checkResult.data && checkResult.data.new_user === false && checkResult.data.is_profile_complete === true) {
+                    setFaceState('happy');
+                    loadingText.textContent = 'خوش آمدی! 🎉';
+                    loadingSubtext.textContent = 'در حال ورود به توئیتا...';
                     setProgress(100, 'در حال ورود...');
-                    setTimeout(function() {
-                        goToDashboard();
-                    }, 500);
+                    setTimeout(function() { goToDashboard(); }, 800);
                     return;
                 }
+
+                setFaceState('loading');
+                loadingText.textContent = 'در حال آماده‌سازی...';
+                loadingSubtext.textContent = 'لطفاً چند لحظه صبر کنید';
 
                 setProgress(60, 'در حال آماده‌سازی پیشنهادها...');
 
