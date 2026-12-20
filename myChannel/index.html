@@ -566,6 +566,33 @@
         </div>
     </main>
 
+    <nav class="bottom-nav" id="bottomNav">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="nav-item" data-page="dashboard">
+            <div class="nav-icon"><i class="fa-solid fa-house fa-bounce"></i></div>
+            <span>داشبورد</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('explore')" class="nav-item" data-page="explore">
+            <div class="nav-icon"><i class="fa-solid fa-video fa-float"></i></div>
+            <span>اکسپلور</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('search')" class="nav-item" data-page="search">
+            <div class="nav-icon"><i class="fa-solid fa-magnifying-glass fa-flip-360"></i></div>
+            <span>جستجو</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('profile')" class="nav-item active" data-page="profile">
+            <div class="nav-icon"><i class="fa-solid fa-user fa-jello"></i></div>
+            <span>پروفایل</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('settings')" class="nav-item" data-page="settings">
+            <div class="nav-icon"><i class="fa-solid fa-gear fa-spin-snap-4"></i></div>
+            <span>تنظیمات</span>
+        </a>
+        <button class="refresh-fab" id="refreshFab" aria-label="تازه‌سازی">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
+    </nav>
+
     <div class="modal-overlay" id="editModal">
         <div class="modal-box" style="max-height:90vh;">
             <div class="modal-header">
